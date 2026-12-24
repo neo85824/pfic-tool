@@ -58,7 +58,7 @@ def export_pdf(
         raise
     except Exception as e:
         logger.error("PDF export failed: %s\n%s", e, traceback.format_exc())
-        raise HTTPException(500, f"PDF generation failed: {e}")
+        raise HTTPException(500, "PDF generation failed")
 
 
 @router.get("/export/line16a")
@@ -86,7 +86,7 @@ def export_line16a(
         raise
     except Exception as e:
         logger.error("Line16a export failed: %s\n%s", e, traceback.format_exc())
-        raise HTTPException(500, f"Line 16a generation failed: {e}")
+        raise HTTPException(500, "Line 16a generation failed")
 
 
 @router.get("/export/excel")
@@ -114,4 +114,4 @@ def export_excel(
         raise
     except Exception as e:
         logger.error("Excel export failed: %s\n%s", e, traceback.format_exc())
-        raise HTTPException(500, f"Excel generation failed: {e}")
+        raise HTTPException(500, "Excel generation failed")

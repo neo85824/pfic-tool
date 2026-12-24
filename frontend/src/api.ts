@@ -110,6 +110,7 @@ export const txnsApi = {
 export interface HoldingContext {
   pfic_name: string
   client_code: string
+  rates_through?: string
 }
 
 export const holdingContextApi = {

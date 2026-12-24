@@ -25,14 +25,14 @@ def u(text: str) -> str:
     CID font.  Falls back to latin-1 replacement chars if no CID font loaded.
     """
     s = str(text) if text is not None else ""
+    s_esc = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     try:
         s.encode("latin-1")
-        return s
+        return s_esc
     except (UnicodeEncodeError, UnicodeDecodeError):
-        s_esc = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         if _CJK_FONT:
             return f'<font name="{_CJK_FONT}">{s_esc}</font>'
-        return s.encode("latin-1", errors="replace").decode("latin-1")
+        return s_esc.encode("latin-1", errors="replace").decode("latin-1")
 
 
 def safe_filename(text: str) -> str:

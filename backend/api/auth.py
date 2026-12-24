@@ -72,6 +72,6 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 @router.post("/login", response_model=TokenResponse)
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = db.query(User).filter_by(email=form.username).first()
-    if not user or not verify_password(form.password, user.hashed_password):
+    if not user or user.hashed_password == "no-auth" or not verify_password(form.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Incorrect email or password")
     return TokenResponse(access_token=create_token(user.id))

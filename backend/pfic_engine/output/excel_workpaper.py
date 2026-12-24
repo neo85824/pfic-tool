@@ -11,6 +11,7 @@ from decimal import Decimal
 from io import BytesIO
 
 import openpyxl
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
@@ -137,6 +138,19 @@ def _sheet_summary(wb, full_result, holding_name, client_code):
     ws.cell(r, 1, "Method: §1291 Excess Distribution  |  Currency: USD").font = Font(size=9, color="444444")
     ws.merge_cells(f"A{r}:B{r}")
     r += 2
+
+    # Results saved by earlier versions have no notices.
+    notices = full_result.get("notices") or []
+    for n in notices:
+        text = ILLEGAL_CHARACTERS_RE.sub("", f"{n['title']}: {n['text']}")
+        c = ws.cell(r, 1, text)
+        c.font = Font(size=9, color=RED_TEXT)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells(f"A{r}:B{r}")
+        ws.row_dimensions[r].height = 13 * (len(text) // 55 + 1)  # merged cells do not size themselves
+        r += 1
+    if notices:
+        r += 1
 
     # ── 125% Test ──
     _section_title(ws, r, "125% Test  [IRC §1291(b)(2)(A)]", 2); r += 1
@@ -398,6 +412,7 @@ def _sheet_daily_allocation(wb, full_result):
 # ── Public API ────────────────────────────────────────────────────────────────
 
 def generate_workpapers(full_result: dict, holding_name: str, client_code: str) -> bytes:
+    holding_name, client_code = (ILLEGAL_CHARACTERS_RE.sub("", str(x or "")) for x in (holding_name, client_code))
     wb = openpyxl.Workbook()
     _sheet_summary(wb, full_result, holding_name, client_code)
     _sheet_lot_summary(wb, full_result)

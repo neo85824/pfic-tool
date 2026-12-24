@@ -9,6 +9,7 @@ alembic==1.18.4
 psycopg2-binary==2.9.12
 python-jose[cryptography]==3.5.0
 passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
 python-multipart==0.0.20
 reportlab==4.5.0
 openpyxl==3.1.5

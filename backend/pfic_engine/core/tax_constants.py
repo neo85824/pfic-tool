@@ -17,7 +17,7 @@ class RateEntry(NamedTuple):
     effective_to: date
 
 
-# §6621(a)(2) underpayment rates — non-corporate taxpayers — 1987 Q1 through 2026 Q4
+# §6621(a)(2) underpayment rates — non-corporate taxpayers — 1987 Q1 through 2027 Q1
 # Format: (year, quarter, rate_pct)
 # Source: IRS IRB Rev. Ruls. Verify each entry before production.
 _RAW_6621 = [
@@ -182,6 +182,7 @@ _RAW_6621 = [
     (2026,  2, "0.06"),  # IRS IRB 2026-08
     (2026,  3, "0.07"),  # Rev. Rul. 2026-10
     (2026,  4, "0.07"),  # Rev. Rul. 2026-15, IRB 2026-36
+    (2027,  1, "0.08"),  # Rev. Rul. 2026-25, IRB 2026-50
 ]
 
 # Quarter-to-date-range mapping
@@ -215,11 +216,16 @@ _RATE_INDEX: dict[tuple[int, int], Decimal] = {
 }
 
 
+class MissingRateError(ValueError):
+    """The IRS rate for a quarter is not in the table. The message is shown to the user."""
+
+
 def get_6621_rate(year: int, quarter: int) -> Decimal:
     """Return the §6621 underpayment rate for a given year/quarter."""
     key = (year, quarter)
     if key not in _RATE_INDEX:
-        raise ValueError(f"No §6621 rate found for {year} Q{quarter}. Update tax_constants.py.")
+        from pfic_engine.core.rate_coverage import missing_rate_message
+        raise MissingRateError(missing_rate_message(year, quarter))
     return _RATE_INDEX[key]
 
 

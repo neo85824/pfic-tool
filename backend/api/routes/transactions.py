@@ -1,16 +1,18 @@
 """
 Transaction CRUD + CSV bulk import.
-CSV columns (auto-detected, case-insensitive):
-  date, type, units, amount_usd, notes
+The CSV rules live in api/csv_transactions.py, the value rules in api/transaction_rules.py.
 """
-import csv
-import io
 from datetime import date
 from decimal import Decimal
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Annotated
+from api._types import Text_
+from api.csv_transactions import MAX_BYTES, CSVFileError, ParsedFile, parse_transactions_csv
+from api.transaction_rules import TYPE_LABELS, VALID_TYPES, check_transaction
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from api.db.models import Transaction, PFICHolding, Client, User
@@ -18,15 +20,32 @@ from api.deps import get_db, get_current_user
 
 router = APIRouter(prefix="/holdings/{holding_id}/transactions", tags=["transactions"])
 
-VALID_TYPES = {"purchase", "sale", "distribution", "reinvestment", "return_of_capital"}
+
+def _check(txn_date: date, txn_type: str, units: Optional[float], amount: float) -> None:
+    """400 with a sentence the user can act on, or nothing."""
+    if txn_type not in VALID_TYPES:
+        raise HTTPException(400, f"Unknown type “{txn_type}”. Use {', '.join(TYPE_LABELS)}.")
+    errors, _warnings = check_transaction(
+        txn_date, txn_type, None if units is None else Decimal(str(units)), Decimal(str(amount)))
+    if errors:
+        raise HTTPException(400, " ".join(e["message"] for e in errors))
 
 
 class TxnCreate(BaseModel):
     txn_date: date
     txn_type: str
-    units: Optional[float] = None
-    total_value_usd: float
-    notes: Optional[str] = None
+    units: Optional[Annotated[float, Field(allow_inf_nan=False, gt=-1e12, lt=1e12)]] = None
+    total_value_usd: Annotated[float, Field(allow_inf_nan=False, gt=-1e14, lt=1e14)]
+    notes: Optional[Text_(100000)] = None
+
+
+class TxnUpdate(BaseModel):
+    """Only the fields that are sent change. Send null to clear units or notes."""
+    txn_date: Optional[date] = None
+    txn_type: Optional[str] = None
+    units: Optional[Annotated[float, Field(allow_inf_nan=False, gt=-1e12, lt=1e12)]] = None
+    total_value_usd: Optional[Annotated[float, Field(allow_inf_nan=False, gt=-1e14, lt=1e14)]] = None
+    notes: Optional[Text_(100000)] = None
 
 
 class TxnOut(BaseModel):
@@ -56,16 +75,35 @@ def _get_holding(holding_id: str, user: User, db: Session) -> PFICHolding:
 @router.get("/", response_model=list[TxnOut])
 def list_transactions(holding_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _get_holding(holding_id, user, db)
-    return db.query(Transaction).filter_by(holding_id=holding_id).order_by(Transaction.txn_date).all()
+    return db.query(Transaction).filter_by(holding_id=holding_id).order_by(Transaction.txn_date, Transaction.imported_at, Transaction.id).all()
 
 
 @router.post("/", response_model=TxnOut, status_code=201)
 def create_transaction(holding_id: str, req: TxnCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _get_holding(holding_id, user, db)
-    if req.txn_type not in VALID_TYPES:
-        raise HTTPException(400, f"Invalid txn_type. Valid: {VALID_TYPES}")
+    _check(req.txn_date, req.txn_type, req.units, req.total_value_usd)
     t = Transaction(holding_id=holding_id, **req.model_dump())
     db.add(t)
+    db.commit()
+    db.refresh(t)
+    return t
+
+
+@router.patch("/{txn_id}", response_model=TxnOut)
+def update_transaction(holding_id: str, txn_id: str, req: TxnUpdate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    _get_holding(holding_id, user, db)
+    t = db.query(Transaction).filter_by(id=txn_id, holding_id=holding_id).first()
+    if not t:
+        raise HTTPException(404, "Transaction not found")
+    new = {f: getattr(t, f) for f in TxnUpdate.model_fields}
+    for f in req.model_fields_set:
+        value = getattr(req, f)
+        if value is None and f not in ("units", "notes"):
+            raise HTTPException(400, f"{f} cannot be empty.")
+        new[f] = value
+    _check(new["txn_date"], new["txn_type"], new["units"], new["total_value_usd"])
+    for f in req.model_fields_set:
+        setattr(t, f, new[f])
     db.commit()
     db.refresh(t)
     return t
@@ -90,30 +128,25 @@ def clear_transactions(holding_id: str, db: Session = Depends(get_db), user: Use
 
 # ── CSV import ───────────────────────────────────────────────────────────────
 
-_COL_MAP = {
-    "date": "txn_date", "txn_date": "txn_date",
-    "type": "txn_type", "txn_type": "txn_type", "transaction_type": "txn_type",
-    "units": "units", "shares": "units", "quantity": "units",
-    "amount": "total_value_usd", "amount_usd": "total_value_usd",
-    "total_value_usd": "total_value_usd", "value": "total_value_usd",
-    "notes": "notes", "note": "notes", "description": "notes",
-}
+async def _read_csv(file: UploadFile) -> ParsedFile:
+    try:
+        return parse_transactions_csv(await file.read(MAX_BYTES + 1))
+    except CSVFileError as e:
+        raise HTTPException(400, str(e))
 
 
-def _map_header(raw_headers: list[str]) -> dict[int, str]:
-    mapping = {}
-    for i, h in enumerate(raw_headers):
-        normalized = h.strip().lower().replace(" ", "_")
-        if normalized in _COL_MAP:
-            mapping[i] = _COL_MAP[normalized]
-    return mapping
+def _row_errors(parsed: ParsedFile) -> list[str]:
+    return [f"Row {r.row}: " + " ".join(e["message"] for e in r.errors) for r in parsed.rows if not r.ok]
 
 
 class CSVPreview(BaseModel):
-    preview_rows: list[dict]
+    preview_rows: list[dict]        # the first 10 rows as the file wrote them
     total_rows: int
     detected_columns: dict
-    errors: list[str]
+    errors: list[str]               # one line for every row that would be left out
+    valid_rows: int
+    existing_rows: int              # rows an import would replace
+    notes: list[str]                # how the file was read, for example its encoding
 
 
 @router.post("/csv-preview", response_model=CSVPreview)
@@ -123,36 +156,17 @@ async def csv_preview(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    """Parse CSV and return first 10 rows for user review before committing."""
+    """Say what an import of this file would do. Saves nothing."""
     _get_holding(holding_id, user, db)
-    content = await file.read()
-    text = content.decode("utf-8-sig")
-    reader = csv.reader(io.StringIO(text))
-    headers = next(reader, None)
-    if not headers:
-        raise HTTPException(400, "CSV file is empty")
-
-    col_map = _map_header(headers)
-    detected = {headers[i]: internal for i, internal in col_map.items()}
-
-    rows, errors = [], []
-    for row_num, row in enumerate(reader, start=2):
-        if len(row) == 0:
-            continue
-        parsed = {}
-        for i, val in enumerate(row):
-            internal = col_map.get(i)
-            if internal:
-                parsed[internal] = val.strip()
-        rows.append(parsed)
-        if row_num > 11:
-            break
-
+    parsed = await _read_csv(file)
     return CSVPreview(
-        preview_rows=rows[:10],
-        total_rows=len(rows),
-        detected_columns=detected,
-        errors=errors,
+        preview_rows=[r.raw for r in parsed.rows[:10]],
+        total_rows=len(parsed.rows),
+        detected_columns=parsed.detected_columns,
+        errors=_row_errors(parsed),
+        valid_rows=len(parsed.valid_rows),
+        existing_rows=db.query(Transaction).filter_by(holding_id=holding_id).count(),
+        notes=parsed.file_notes,
     )
 
 
@@ -169,47 +183,24 @@ async def csv_import(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    """Bulk import transactions from CSV. Clears existing transactions first."""
+    """Replace this holding's transactions with the usable rows of the file.
+
+    The whole file is read first. With no usable row nothing is deleted.
+    """
     _get_holding(holding_id, user, db)
-    content = await file.read()
-    text = content.decode("utf-8-sig")
-    reader = csv.reader(io.StringIO(text))
-    headers = next(reader, None)
-    if not headers:
-        raise HTTPException(400, "CSV is empty")
-
-    col_map = _map_header(headers)
-    imported, skipped, errors = 0, 0, []
-
+    parsed = await _read_csv(file)
+    errors = _row_errors(parsed)
+    if not parsed.valid_rows:
+        raise HTTPException(400, "No usable rows, so nothing was changed. " + " ".join(errors[:5]))
+    # One import at a time per holding: two at once would both delete the old rows and both add theirs.
+    db.execute(select(PFICHolding.id).where(PFICHolding.id == holding_id).with_for_update())
     db.query(Transaction).filter_by(holding_id=holding_id).delete()
-
-    for row_num, row in enumerate(reader, start=2):
-        if not any(v.strip() for v in row):
-            continue
-        parsed = {col_map[i]: row[i].strip() for i in col_map if i < len(row)}
-        try:
-            txn_date = date.fromisoformat(parsed["txn_date"])
-            txn_type = parsed["txn_type"].lower().replace(" ", "_")
-            if txn_type not in VALID_TYPES:
-                errors.append(f"Row {row_num}: unknown type '{txn_type}'")
-                skipped += 1
-                continue
-            units_raw = parsed.get("units", "").strip()
-            units = Decimal(units_raw) if units_raw else None
-            value = Decimal(parsed["total_value_usd"])
-
-            db.add(Transaction(
-                holding_id=holding_id,
-                txn_date=txn_date,
-                txn_type=txn_type,
-                units=units,
-                total_value_usd=value,
-                notes=parsed.get("notes"),
-            ))
-            imported += 1
-        except Exception as e:
-            errors.append(f"Row {row_num}: {e}")
-            skipped += 1
-
+    db.add_all([
+        Transaction(
+            holding_id=holding_id, txn_date=r.txn_date, txn_type=r.txn_type,
+            units=r.units, total_value_usd=r.total_value_usd, notes=r.notes,
+        )
+        for r in parsed.valid_rows
+    ])
     db.commit()
-    return CSVImportResult(imported=imported, skipped=skipped, errors=errors)
+    return CSVImportResult(imported=len(parsed.valid_rows), skipped=len(errors), errors=errors)

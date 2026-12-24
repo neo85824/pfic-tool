@@ -77,7 +77,10 @@ class UUIDType(TypeDecorator):
     def process_bind_param(self, value, dialect):
         if value is None:
             return None
-        return str(value)
+        try:
+            return str(uuid.UUID(str(value)))
+        except ValueError:
+            return str(uuid.UUID(int=0))   # malformed id: matches nothing -> the route's own 404
 
     def process_result_value(self, value, dialect):
         if value is None:
@@ -252,7 +255,7 @@ class FXRateCache(Base):
 
 def get_engine(url: str = DATABASE_URL):
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    engine = create_engine(url, connect_args=connect_args)
+    engine = create_engine(url, connect_args=connect_args, pool_pre_ping=True)
 
     # Enable WAL mode and foreign keys for SQLite
     if url.startswith("sqlite"):

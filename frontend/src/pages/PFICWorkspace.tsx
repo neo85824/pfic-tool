@@ -1,6 +1,15 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import api, { txnsApi, calcApi, holdingContextApi, type Holding, type Transaction, type CalculationDetail, type HoldingContext } from '../api'
+import {
+  blobErrorMessage, errorMessage, expectData, isNotFound, noAnswer, NO_ANSWER_SAVE, UNREADABLE,
+} from '../lib/errors'
+import { longDate, plural } from '../lib/format'
+import { downloadText } from '../lib/download'
+import { TEMPLATE_CSV, transactionsToCsv } from '../lib/transactionsCsv'
+import {
+  defaultInterestEnd, effectiveInterestEnd, isTaxYear, loadPrefs, saveInterestEnd, saveTaxYear,
+} from '../lib/holdingPrefs'
 
 type Step = 1 | 2 | 3 | 4 | 5
 
@@ -11,6 +20,50 @@ function fmt(v?: number | null) {
   return v.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
+/** What an import of a file would do, as /csv-preview tells it. */
+interface CsvPreview {
+  valid_rows: number
+  existing_rows: number
+  errors: string[]
+}
+
+/** The question before an import that removes rows or leaves some of the file out. */
+function replaceQuestion({ valid_rows, existing_rows, errors }: CsvPreview, fileName: string): string {
+  const question = `Replace the ${plural(existing_rows, 'transaction')} of this holding with ${plural(valid_rows, 'row')} from ${fileName}?`
+  if (errors.length === 0) return question
+  return `${question}\n${plural(errors.length, 'row')} will be left out: ${errors.slice(0, 3).join('\n')}`
+}
+
+interface ShownNotice {
+  severity: 'error' | 'warning'
+  title: string
+  text: string
+}
+
+/** full_result.notices, whatever a stored result has there: objects, plain strings or nothing. */
+function readNotices(result: CalculationDetail | null): ShownNotice[] {
+  const raw: unknown = result?.full_result?.notices
+  if (!Array.isArray(raw)) return []
+  return raw.flatMap((n): ShownNotice[] => {
+    if (typeof n === 'string') return n ? [{ severity: 'warning', title: '', text: n }] : []
+    if (typeof n?.text !== 'string') return []
+    return [{
+      severity: n.severity === 'error' ? 'error' : 'warning',
+      title: typeof n.title === 'string' ? n.title : '',
+      text: n.text,
+    }]
+  })
+}
+
+function Notices({ notices }: { notices: ShownNotice[] }) {
+  return notices.map((n, i) => (
+    <div key={i} className={`border px-4 py-3 rounded-lg text-sm ${n.severity === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-amber-50 border-amber-300 text-amber-800'}`}>
+      {n.title && <strong className="mr-2">{n.title}</strong>}
+      {n.text}
+    </div>
+  ))
+}
+
 export default function PFICWorkspace() {
   const { holdingId } = useParams<{ holdingId: string }>()
   const nav = useNavigate()
@@ -19,126 +72,208 @@ export default function PFICWorkspace() {
   const [_holding, _setHolding] = useState<Holding | null>(null)
   const [context, setContext] = useState<HoldingContext | null>(null)
   const [txns, setTxns] = useState<Transaction[]>([])
-  const [taxYear, setTaxYear] = useState<number>(() => {
-    const stored = holdingId ? localStorage.getItem(`pfic_taxYear_${holdingId}`) : null
-    return stored ? parseInt(stored) : new Date().getFullYear() - 1
-  })
+  const [prefs] = useState(() => loadPrefs(holdingId ?? ''))
+  // What is in the year field. Only a valid year is used, stored or sent.
+  const [taxYearText, setTaxYearText] = useState(() => String(prefs.taxYear))
+  const taxYear = Number(taxYearText)
+  const validYear = isTaxYear(taxYear)
   const [calcResult, setCalcResult] = useState<CalculationDetail | null>(null)
-  const [interestEndDate, setInterestEndDate] = useState<string>(() => {
-    const stored = holdingId ? localStorage.getItem(`pfic_interestEnd_${holdingId}`) : null
-    if (stored) return stored
-    const y = new Date().getFullYear() - 1
-    return `${y + 1}-04-15`
-  })
-  const [loading, setLoading] = useState(false)
+  // The date the user chose, or the April 15 default. The interim date is derived from it, never stored.
+  const [interestEndDate, setInterestEndDate] = useState(prefs.interestEnd)
+  // True once a date is typed here: it is then used as typed, even when it equals the default.
+  // Not stored: after a reload a stored April 15 counts as the default again.
+  const [endTyped, setEndTyped] = useState(false)
+  const interestEnd = endTyped ? interestEndDate : effectiveInterestEnd(interestEndDate, taxYear, context?.rates_through)
+  const endsEarly = validYear && interestEnd !== '' && interestEnd < defaultInterestEnd(taxYear)
+  const ratesThrough = context?.rates_through
+  // Early because the next rate is not published yet, not because an earlier date was chosen.
+  const isInterim = endsEarly && !!ratesThrough && ratesThrough < defaultInterestEnd(taxYear) && interestEnd <= ratesThrough
+  const notices = readNotices(calcResult)
+  const [loading, setLoading] = useState(true) // the holding and its transactions
+  const [loadError, setLoadError] = useState<{ message: string; gone: boolean } | null>(null)
+  const ready = !loading && !loadError
+  const [calculating, setCalculating] = useState(false)
   const [error, setError] = useState('')
   const [csvStatus, setCsvStatus] = useState('')
   const [showMethodology, setShowMethodology] = useState(false)
   const [exportError, setExportError] = useState('')
   const [showRawJson, setShowRawJson] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const importBusy = useRef(false)
+  const [importing, setImporting] = useState(false)
+  // False once the page is left: an import then asks and changes nothing.
+  const onPage = useRef(true)
+  useEffect(() => {
+    onPage.current = true
+    return () => { onPage.current = false }
+  }, [])
 
-  const updateTaxYear = (year: number) => {
-    setTaxYear(year)
-    const defaultEnd = `${year + 1}-04-15`
-    setInterestEndDate(defaultEnd)
+  const updateTaxYear = (text: string) => {
+    setTaxYearText(text)
+    const year = Number(text)
+    if (!isTaxYear(year)) return
+    setInterestEndDate(defaultInterestEnd(year))
+    setEndTyped(false)
     if (holdingId) {
-      localStorage.setItem(`pfic_taxYear_${holdingId}`, String(year))
-      localStorage.setItem(`pfic_interestEnd_${holdingId}`, defaultEnd)
+      saveTaxYear(holdingId, year)
+      saveInterestEnd(holdingId, defaultInterestEnd(year))
     }
   }
 
   // Manual txn form
   const [txnForm, setTxnForm] = useState({ txn_date: '', txn_type: 'purchase', units: '', total_value_usd: '', notes: '' })
 
-  useEffect(() => {
-    if (!holdingId) return
-    holdingContextApi.get(holdingId).then((r) => setContext(r.data)).catch(() => {})
-    txnsApi.list(holdingId).then((r) => setTxns(r.data)).catch(() => {})
+  const latestLoad = useRef(0)
+  // Also run after every change, so that a list that cannot be re-read is not shown as current.
+  const load = useCallback(() => {
+    if (!holdingId) return Promise.resolve()
+    const mine = ++latestLoad.current // an older answer that arrives late is dropped
+    return Promise.all([holdingContextApi.get(holdingId), txnsApi.list(holdingId)])
+      .then(([info, list]) => {
+        expectData(typeof info.data?.pfic_name === 'string' && Array.isArray(list.data))
+        if (mine !== latestLoad.current) return
+        setContext(info.data)
+        setTxns(list.data)
+        setLoadError(null)
+      })
+      .catch((err) => {
+        if (mine === latestLoad.current) setLoadError({ message: errorMessage(err, UNREADABLE), gone: isNotFound(err) })
+      })
+      .finally(() => setLoading(false))
   }, [holdingId])
 
-  const loadTxns = () => txnsApi.list(holdingId!).then((r) => setTxns(r.data))
+  useEffect(() => { load() }, [load])
+
+  const retry = () => {
+    setLoading(true)
+    setLoadError(null)
+    load()
+  }
+
+  const addBusy = useRef(false)
+  const [adding, setAdding] = useState(false)
 
   const addTxn = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (addBusy.current) return
+    addBusy.current = true
+    setAdding(true)
     setError('')
     try {
-      await txnsApi.create(holdingId!, {
+      const res = await txnsApi.create(holdingId!, {
         txn_date: txnForm.txn_date,
         txn_type: txnForm.txn_type,
         units: txnForm.units ? parseFloat(txnForm.units) : undefined,
         total_value_usd: parseFloat(txnForm.total_value_usd),
         notes: txnForm.notes || undefined,
       })
+      expectData(typeof res.data?.id === 'string')
       setTxnForm({ txn_date: '', txn_type: 'purchase', units: '', total_value_usd: '', notes: '' })
-      await loadTxns()
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to add transaction')
+      await load()
+    } catch (err) {
+      setError(noAnswer(err) ? NO_ANSWER_SAVE : errorMessage(err, 'Failed to add transaction'))
+      await load() // it may have been saved all the same
+    } finally {
+      addBusy.current = false
+      setAdding(false)
     }
   }
 
   const deleteTxn = async (id: string) => {
     if (!window.confirm('Delete this transaction?')) return
-    await txnsApi.delete(holdingId!, id)
-    await loadTxns()
+    setError('')
+    try {
+      await txnsApi.delete(holdingId!, id)
+      await load()
+    } catch (err) {
+      setError(errorMessage(err, 'Failed to delete transaction'))
+      if (isNotFound(err)) await load() // already deleted elsewhere
+    }
   }
 
-  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+  // Anything but the expected answer stops the import before it starts.
+  const previewCsv = async (file: File): Promise<CsvPreview> => {
+    const { data } = await txnsApi.previewCsv(holdingId!, file)
+    if (typeof data?.valid_rows !== 'number' || typeof data.existing_rows !== 'number' || !Array.isArray(data.errors)) {
+      throw new Error('unreadable')
+    }
+    return data
+  }
+
+  const importCsv = async (file: File) => {
+    let preview = await previewCsv(file)
+    for (;;) {
+      if (!onPage.current) return
+      const { valid_rows, existing_rows, errors } = preview
+      if (valid_rows === 0) {
+        setCsvStatus(`Import failed: No usable rows, so nothing was changed. ${errors.slice(0, 5).join(' ')}`)
+        return
+      }
+      if (existing_rows === 0 && errors.length === 0) break
+      if (!window.confirm(replaceQuestion(preview, file.name))) {
+        setCsvStatus('')
+        await load()
+        return
+      }
+      // The list can have changed, in another tab, while the question was open: then ask again.
+      const again = await previewCsv(file)
+      const same = again.existing_rows === existing_rows && again.valid_rows === valid_rows
+        && again.errors.length === errors.length
+      preview = again
+      if (same) break
+    }
     setCsvStatus('Uploading…')
     try {
       const res = await txnsApi.importCsv(holdingId!, file)
       const { imported, skipped, errors } = res.data
+      if (typeof imported !== 'number') throw new Error('unreadable')
       setCsvStatus(`✓ Imported ${imported} rows${skipped ? `, ${skipped} skipped` : ''}${errors?.length ? ` — ${errors[0]}` : ''}`)
-      await loadTxns()
-    } catch (err: any) {
-      setCsvStatus('Import failed: ' + (err.response?.data?.detail || err.message))
+    } catch (err) {
+      if (!noAnswer(err)) throw err
+      setCsvStatus('')
+      setError(NO_ANSWER_SAVE)
+    } finally {
+      await load() // also after a failure: show what the server has now
     }
-    e.target.value = ''
+  }
+
+  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = '' // the same file can be chosen again
+    if (!file || importBusy.current) return
+    importBusy.current = true
+    setImporting(true)
+    setError('')
+    setCsvStatus('Checking…')
+    try {
+      await importCsv(file)
+    } catch (err) {
+      setCsvStatus('Import failed: ' + errorMessage(err, UNREADABLE))
+    } finally {
+      importBusy.current = false
+      setImporting(false)
+    }
   }
 
   const runCalc = async () => {
-    setLoading(true)
+    if (!validYear) return
+    setCalculating(true)
     setError('')
     try {
-      const res = await calcApi.run(holdingId!, taxYear, interestEndDate)
+      const res = await calcApi.run(holdingId!, taxYear, interestEnd)
+      if (!res.data?.full_result) throw new Error('unreadable')
       setCalcResult(res.data)
       setStep(4)
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Calculation failed')
+    } catch (err) {
+      setError(errorMessage(err, `Calculation failed. ${UNREADABLE}`))
     } finally {
-      setLoading(false)
+      setCalculating(false)
     }
   }
 
-  const exportTxnsCsv = () => {
-    const header = 'date,type,units,amount_usd,notes'
-    const rows = txns.map(t =>
-      [t.txn_date, t.txn_type, t.units ?? '', t.total_value_usd, t.notes ?? ''].join(',')
-    )
-    const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `transactions_${holdingId}_${taxYear}.csv`
-    a.click()
-  }
+  const exportTxnsCsv = () => downloadText(transactionsToCsv(txns), `transactions_${holdingId}_${taxYearText}.csv`)
 
-  const downloadTemplate = () => {
-    const csv = [
-      'date,type,units,amount_usd,notes',
-      '2020-01-15,purchase,100,10000.00,Initial purchase',
-      '2021-06-30,distribution,,500.00,Annual distribution',
-      '2022-06-30,distribution,,800.00,Annual distribution',
-      '2023-06-30,distribution,,2500.00,Current year distribution',
-      '2024-12-31,sale,100,18000.00,Full exit',
-    ].join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = 'pfic_transactions_template.csv'
-    a.click()
-  }
+  const downloadTemplate = () => downloadText(TEMPLATE_CSV, 'pfic_transactions_template.csv')
 
   const downloadExport = async (type: 'pdf' | 'line16a' | 'excel') => {
     const exportTaxYear = (calcResult as any)?.tax_year ?? taxYear
@@ -146,22 +281,16 @@ export default function PFICWorkspace() {
     setExportError('')
     try {
       const r = await api.get(path, { responseType: 'blob' })
+      if (r.data.type.startsWith('text/html')) {
+        setExportError('Export failed: the server sent a web page instead of the file. Try again shortly.')
+        return
+      }
       const a = document.createElement('a')
       a.href = URL.createObjectURL(r.data)
       a.download = `Form8621_${type}_${exportTaxYear}.${type === 'excel' ? 'xlsx' : 'pdf'}`
       a.click()
-    } catch (err: any) {
-      if (err.response?.data instanceof Blob) {
-        try {
-          const text = await err.response.data.text()
-          const j = JSON.parse(text)
-          setExportError(j.detail || `Export failed (${err.response.status})`)
-        } catch {
-          setExportError(`Export failed (${err.response?.status ?? 'unknown'})`)
-        }
-      } else {
-        setExportError('Export failed: ' + (err.response?.data?.detail || err.message))
-      }
+    } catch (err) {
+      setExportError(await blobErrorMessage(err, 'Export failed'))
     }
   }
 
@@ -495,8 +624,28 @@ export default function PFICWorkspace() {
       <main className="max-w-4xl mx-auto px-6 py-8">
         {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">{error}</div>}
 
+        {/* A holding that did not load must not look empty: no step content, so no add, import, delete or Run. */}
+        {loading && <p className="text-slate-500">Loading…</p>}
+        {!loading && loadError && (
+          <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
+            {loadError.gone ? (
+              <>
+                <p className="text-slate-600">This holding no longer exists.</p>
+                <Link to="/" className="inline-block mt-4 text-blue-600 text-sm hover:underline">← Back to clients</Link>
+              </>
+            ) : (
+              <>
+                <p role="alert" className="text-slate-600">Could not load this holding. {loadError.message}</p>
+                <button onClick={retry} className="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700">
+                  Retry
+                </button>
+              </>
+            )}
+          </div>
+        )}
+
         {/* Step 1 — Info */}
-        {step === 1 && (
+        {ready && step === 1 && (
           <div className="bg-white rounded-xl border border-slate-200 p-6">
             <h2 className="font-semibold text-slate-800 mb-4">Step 1: PFIC Information</h2>
             <div className="space-y-4 max-w-md">
@@ -509,10 +658,11 @@ export default function PFICWorkspace() {
                 <label className="block text-sm font-medium text-slate-700 mb-1">Tax Year to Calculate</label>
                 <input
                   type="number"
-                  value={taxYear}
-                  onChange={(e) => updateTaxYear(parseInt(e.target.value))}
+                  value={taxYearText}
+                  onChange={(e) => updateTaxYear(e.target.value)}
                   className="border border-slate-300 rounded-lg px-3 py-2 text-sm w-32"
                 />
+                {!validYear && <p className="text-xs text-red-500 mt-1">Enter a tax year from 1987 to 2099.</p>}
               </div>
               <button
                 onClick={() => setStep(2)}
@@ -525,7 +675,7 @@ export default function PFICWorkspace() {
         )}
 
         {/* Step 2 — Transactions */}
-        {step === 2 && (
+        {ready && step === 2 && (
           <div className="space-y-6">
             {/* CSV Import */}
             <div className="bg-white rounded-xl border border-slate-200 p-6">
@@ -537,7 +687,8 @@ export default function PFICWorkspace() {
               <div className="flex items-center gap-3 flex-wrap">
                 <button
                   onClick={() => fileRef.current?.click()}
-                  className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm px-4 py-2 rounded-lg"
+                  disabled={importing}
+                  className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm px-4 py-2 rounded-lg disabled:opacity-50"
                 >
                   Upload CSV
                 </button>
@@ -585,7 +736,7 @@ export default function PFICWorkspace() {
                   <input value={txnForm.notes} onChange={(e) => setTxnForm({ ...txnForm, notes: e.target.value })}
                     className="border border-slate-300 rounded px-2 py-1.5 text-sm w-32" />
                 </div>
-                <button type="submit" className="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700">Add</button>
+                <button type="submit" disabled={adding} className="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700 disabled:opacity-50">Add</button>
               </form>
             </div>
 
@@ -649,13 +800,13 @@ export default function PFICWorkspace() {
         )}
 
         {/* Step 3 — Parameters */}
-        {step === 3 && (
+        {ready && step === 3 && (
           <div className="bg-white rounded-xl border border-slate-200 p-6 max-w-lg">
             <h2 className="font-semibold text-slate-800 mb-4">Step 3: Confirm Parameters</h2>
             <div className="space-y-3 mb-6">
               <div className="flex justify-between text-sm">
                 <span className="text-slate-600">Tax year</span>
-                <span className="font-medium">{taxYear}</span>
+                <span className="font-medium">{taxYearText || '—'}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-slate-600">Method</span>
@@ -677,36 +828,45 @@ export default function PFICWorkspace() {
                 <span className="text-slate-600">Interest accrual through</span>
                 <input
                   type="date"
-                  value={interestEndDate}
+                  value={interestEnd}
                   onChange={(e) => {
                     setInterestEndDate(e.target.value)
-                    if (holdingId) localStorage.setItem(`pfic_interestEnd_${holdingId}`, e.target.value)
+                    setEndTyped(true)
+                    if (holdingId) saveInterestEnd(holdingId, e.target.value)
                   }}
                   className="border border-slate-300 rounded px-2 py-0.5 text-sm font-mono w-40"
                 />
               </div>
+              {endsEarly && (
+                <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg px-4 py-3 text-amber-800 text-xs">
+                  {isInterim
+                    ? `Interim: IRS rates are published through ${longDate(ratesThrough)}. Recalculate when the next rate is out.`
+                    : `Interest is calculated only through ${longDate(interestEnd)}, before the April 15 due date.`}
+                </div>
+              )}
               <div className="flex justify-between text-sm">
                 <span className="text-slate-600">Lot matching</span>
                 <span className="font-medium">FIFO (required by IRS)</span>
               </div>
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 mb-6">
-              <strong>Before running:</strong> Ensure all transactions for tax year {taxYear} and prior years
+              <strong>Before running:</strong> Ensure all transactions for tax year {taxYearText || '—'} and prior years
               are loaded. Missing prior-year distributions will affect the 125% test.
             </div>
             <button
               onClick={runCalc}
-              disabled={loading || txns.length === 0}
+              disabled={calculating || txns.length === 0 || !validYear}
               className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2"
             >
-              {loading ? '⏳ Calculating…' : '▶ Run Calculation'}
+              {calculating ? '⏳ Calculating…' : '▶ Run Calculation'}
             </button>
             {txns.length === 0 && <p className="text-xs text-red-500 mt-2">Add transactions in Step 2 first.</p>}
+            {!validYear && <p className="text-xs text-red-500 mt-2">Enter a tax year from 1987 to 2099.</p>}
           </div>
         )}
 
         {/* Step 4 — Results */}
-        {step === 4 && calcResult && (() => {
+        {ready && step === 4 && calcResult && (() => {
           const fr = calcResult.full_result as any
           const yearBuckets: Record<string, any> = fr.year_buckets || {}
 
@@ -734,6 +894,8 @@ export default function PFICWorkspace() {
 
           return (
             <div className="space-y-5">
+              <Notices notices={notices} />
+
               {/* Warnings */}
               {calcResult.warnings?.length > 0 && (
                 <div className="bg-amber-50 border border-amber-300 rounded-xl p-4">
@@ -996,7 +1158,7 @@ export default function PFICWorkspace() {
           )
         })()}
 
-        {step === 4 && !calcResult && (
+        {ready && step === 4 && !calcResult && (
           <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
             <p className="text-slate-500">No results yet. Go to Step 3 to run the calculation.</p>
             <button onClick={() => setStep(3)} className="mt-4 text-blue-600 text-sm hover:underline">← Step 3</button>
@@ -1004,7 +1166,7 @@ export default function PFICWorkspace() {
         )}
 
         {/* Step 5 — Export */}
-        {step === 5 && (
+        {ready && step === 5 && (
           <div className="bg-white rounded-xl border border-slate-200 p-6">
             <h2 className="font-semibold text-slate-800 mb-1">Step 5: Export</h2>
             <p className="text-sm text-slate-500 mb-6">Download all documents needed for filing and audit.</p>
@@ -1017,6 +1179,11 @@ export default function PFICWorkspace() {
             {exportError && (
               <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700 mb-4">
                 {exportError}
+              </div>
+            )}
+            {notices.length > 0 && (
+              <div className="space-y-3 mb-4">
+                <Notices notices={notices} />
               </div>
             )}
 

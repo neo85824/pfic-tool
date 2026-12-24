@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { clientsApi, type Client } from '../api'
 import { useNavigate, Link } from 'react-router-dom'
+import { errorMessage, expectData, UNREADABLE } from '../lib/errors'
 
 export default function Dashboard() {
   const [clients, setClients] = useState<Client[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [problem, setProblem] = useState('') // a delete that did not work
   const [showNew, setShowNew] = useState(false)
   const [newCode, setNewCode] = useState('')
   const [newYear, setNewYear] = useState('')
@@ -15,24 +18,57 @@ export default function Dashboard() {
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [renamingVal, setRenamingVal] = useState('')
   const nav = useNavigate()
+  const latestLoad = useRef(0)
+  const createBusy = useRef(false)
+  const [creating, setCreating] = useState(false)
+  const renameBusy = useRef(new Set<string>())
 
-  const load = () => clientsApi.list().then((r) => { setClients(r.data); setLoading(false) })
+  // Also run after every change, also a failed one. Gives the list, or null when it could not be read.
+  const load = useCallback(() => {
+    const mine = ++latestLoad.current // an older answer that arrives late is dropped
+    return clientsApi.list()
+      .then((r) => {
+        expectData(Array.isArray(r.data))
+        if (mine === latestLoad.current) { setClients(r.data); setLoadError('') }
+        return r.data
+      })
+      .catch((err) => {
+        if (mine === latestLoad.current) setLoadError(errorMessage(err, UNREADABLE))
+        return null
+      })
+      .finally(() => setLoading(false))
+  }, [])
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [load])
+
+  const retry = () => {
+    setLoading(true)
+    setLoadError('')
+    load()
+  }
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (createBusy.current) return
+    createBusy.current = true
+    setCreating(true)
     setError('')
     try {
-      await clientsApi.create({ client_code: newCode, tax_year_start: newYear ? parseInt(newYear) : undefined })
+      const r = await clientsApi.create({ client_code: newCode, tax_year_start: newYear ? parseInt(newYear) : undefined })
+      expectData(typeof r.data?.id === 'string')
       setShowNew(false)
       setNewCode('')
       setNewYear('')
-      load()
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to create client')
+    } catch (err) {
+      setError(errorMessage(err, 'Failed to create client'))
+    } finally {
+      await load()
+      createBusy.current = false
+      setCreating(false)
     }
   }
+
+  const remove = async (id: string) => expectData((await clientsApi.delete(id)).status === 204)
 
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
@@ -49,6 +85,7 @@ export default function Dashboard() {
   const exitEditMode = () => {
     setEditMode(false)
     setSelected(new Set())
+    setProblem('')
   }
 
   const deleteSelected = async () => {
@@ -56,13 +93,18 @@ export default function Dashboard() {
     const names = clients.filter((c) => selected.has(c.id)).map((c) => c.client_code).join(', ')
     if (!confirm(`Delete ${selected.size} client(s)?\n${names}\n\nThis will remove all associated holdings and transactions.`)) return
     setDeleting(true)
-    try {
-      await Promise.all([...selected].map((id) => clientsApi.delete(id)))
-      exitEditMode()
-      load()
-    } finally {
-      setDeleting(false)
+    setProblem('')
+    const ids = [...selected]
+    const results = await Promise.allSettled(ids.map(remove))
+    const now = await load()
+    // The reloaded list says what is gone, also when the answer to a delete was lost.
+    const failed = ids.filter((id, i) => (now ? now.some((c) => c.id === id) : results[i].status === 'rejected'))
+    if (failed.length === 0) exitEditMode()
+    else {
+      setSelected(new Set(failed))
+      setProblem(`${ids.length - failed.length} deleted, ${failed.length} could not be deleted.`)
     }
+    setDeleting(false)
   }
 
   const startRename = (e: React.MouseEvent, c: Client) => {
@@ -72,23 +114,34 @@ export default function Dashboard() {
   }
 
   const saveRename = async (id: string) => {
+    if (renameBusy.current.has(id)) return // Enter, then leaving the field, or Enter twice
     const val = renamingVal.trim()
     if (val && val !== clients.find((c) => c.id === id)?.client_code) {
+      renameBusy.current.add(id)
       try {
-        await clientsApi.update(id, { client_code: val })
-        load()
-      } catch (err: any) {
-        alert(err.response?.data?.detail || 'Rename failed')
+        const r = await clientsApi.update(id, { client_code: val })
+        expectData(typeof r.data?.id === 'string')
+      } catch (err) {
+        alert(errorMessage(err, 'Rename failed'))
       }
+      await load()
+      renameBusy.current.delete(id)
     }
-    setRenamingId(null)
+    setRenamingId((current) => (current === id ? null : current))
   }
 
   const deleteSingle = async (e: React.MouseEvent, c: Client) => {
     e.stopPropagation()
     if (!confirm(`Delete client "${c.client_code}"?\n\nThis will remove all associated holdings and transactions.`)) return
-    await clientsApi.delete(c.id)
-    load()
+    setProblem('')
+    let failure = ''
+    try {
+      await remove(c.id)
+    } catch (err) {
+      failure = errorMessage(err, `Could not delete ${c.client_code}`)
+    }
+    const now = await load()
+    if (failure && (!now || now.some((x) => x.id === c.id))) setProblem(failure)
   }
 
   return (
@@ -128,7 +181,7 @@ export default function Dashboard() {
               </>
             ) : (
               <>
-                {clients.length > 0 && (
+                {!loadError && clients.length > 0 && (
                   <button
                     onClick={() => setEditMode(true)}
                     className="text-sm text-slate-600 px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-100"
@@ -171,15 +224,24 @@ export default function Dashboard() {
                   placeholder="e.g. 2020"
                 />
               </div>
-              <button type="submit" className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700">Create</button>
+              <button type="submit" disabled={creating} className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700 disabled:opacity-50">Create</button>
               <button type="button" onClick={() => setShowNew(false)} className="text-sm text-slate-500 hover:text-slate-800">Cancel</button>
             </form>
             {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
           </div>
         )}
 
+        {problem && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">{problem}</div>}
+
         {loading ? (
           <p className="text-slate-500">Loading…</p>
+        ) : loadError ? (
+          <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
+            <p role="alert" className="text-slate-600">Could not load the client list. {loadError}</p>
+            <button onClick={retry} className="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700">
+              Retry
+            </button>
+          </div>
         ) : clients.length === 0 ? (
           <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
             <p className="text-slate-500">No clients yet.</p>

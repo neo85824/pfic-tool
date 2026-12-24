@@ -1,0 +1,4749 @@
+{
+ "cindy_bot|2019|default": {
+  "full_result": {
+   "current_year_distribution": "9203.350000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-09-15",
+     "grand_total": "3083.85",
+     "lot_excess": "9203.35",
+     "ordinary_income": "2136.491964285714285714285715",
+     "total_deferred_tax": "2742.774384502551020408163266",
+     "total_interest": "341.0794324921992911328279220",
+     "units": "996.81900000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "633.9042091836734693877551020",
+       "classification": "prior_pfic",
+       "interest": "53.11442741185521062484556303",
+       "interest_end": "2020-07-15",
+       "interest_start": "2016-04-18",
+       "tax": "251.0260668367346938775510204",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "2148.230931122448979591836735",
+       "classification": "prior_pfic",
+       "interest": "139.5868031855075636831508044",
+       "interest_end": "2020-07-15",
+       "interest_start": "2017-04-18",
+       "tax": "850.6994487244897959183673471",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "2142.361447704081632653061224",
+       "classification": "prior_pfic",
+       "interest": "100.1720538746054675015348053",
+       "interest_end": "2020-07-15",
+       "interest_start": "2018-04-17",
+       "tax": "848.3751332908163265306122447",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "2142.361447704081632653061224",
+       "classification": "prior_pfic",
+       "interest": "48.20614802023104932329674932",
+       "interest_end": "2020-07-15",
+       "interest_start": "2019-04-15",
+       "tax": "792.6737356505102040816326529",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "2136.491964285714285714285715",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2019
+      }
+     }
+    }
+   ],
+   "excess_distribution": "9203.35",
+   "grand_total": "3083.853816994750311540991188",
+   "interest_end_date": "2020-07-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2019,
+   "total_deferred_tax": "2742.774384502551020408163266",
+   "total_interest": "341.0794324921992911328279220",
+   "total_ordinary_income": "2136.491964285714285714285715",
+   "warnings": [],
+   "year_buckets": {
+    "2015": {
+     "amount": "633.9042091836734693877551020",
+     "classification": "prior_pfic",
+     "days": 108
+    },
+    "2016": {
+     "amount": "2148.230931122448979591836735",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "2142.361447704081632653061224",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "2142.361447704081632653061224",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "2136.491964285714285714285715",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "7ce3783dea8ef3f5498b42212776a79d81acbbf15d5b2afef3b87efac139b3fe",
+  "status": 200,
+  "summary": {
+   "additional_tax": 2742.77,
+   "grand_total": 3083.85,
+   "ordinary_income": 2136.49,
+   "total_excess_dist": 9203.35,
+   "total_interest": 341.08
+  }
+ },
+ "cindy_bot|2020|default": {
+  "full_result": {
+   "current_year_distribution": "14533.190000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-09-15",
+     "grand_total": "1060.76",
+     "lot_excess": "3029.00",
+     "ordinary_income": "571.657187176835573940020681",
+     "total_deferred_tax": "943.3815801447776628748707345",
+     "total_interest": "117.3743110157596993330393907",
+     "units": "996.81900000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "169.1478800413650465356773527",
+       "classification": "prior_pfic",
+       "interest": "16.23970339767516431494874580",
+       "interest_end": "2021-05-17",
+       "interest_start": "2016-04-18",
+       "tax": "66.98256049638055842812823167",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "573.2233712512926577042399174",
+       "classification": "prior_pfic",
+       "interest": "43.97655037372769276380844803",
+       "interest_end": "2021-05-17",
+       "interest_start": "2017-04-18",
+       "tax": "226.9964550155118924508790073",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "571.6571871768355739400206827",
+       "classification": "prior_pfic",
+       "interest": "33.17565774817270222084905730",
+       "interest_end": "2021-05-17",
+       "interest_start": "2018-04-17",
+       "tax": "226.3762461220268872802481903",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "571.6571871768355739400206827",
+       "classification": "prior_pfic",
+       "interest": "18.57763399767529866639200622",
+       "interest_end": "2021-05-17",
+       "interest_start": "2019-04-15",
+       "tax": "211.5131592554291623578076526",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "571.6571871768355739400206827",
+       "classification": "prior_pfic",
+       "interest": "5.404765498508841367041133253",
+       "interest_end": "2021-05-17",
+       "interest_start": "2020-07-15",
+       "tax": "211.5131592554291623578076526",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "571.657187176835573940020681",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2020
+      }
+     }
+    }
+   ],
+   "excess_distribution": "3029.00",
+   "grand_total": "1060.755891160537362207910125",
+   "interest_end_date": "2021-05-17",
+   "non_excess_ordinary": "11504.19",
+   "prior_3yr_average": "9203.350000",
+   "tax_year": 2020,
+   "total_deferred_tax": "943.3815801447776628748707345",
+   "total_interest": "117.3743110157596993330393907",
+   "total_ordinary_income": "12075.84718717683557394002068",
+   "warnings": [],
+   "year_buckets": {
+    "2015": {
+     "amount": "169.1478800413650465356773527",
+     "classification": "prior_pfic",
+     "days": 108
+    },
+    "2016": {
+     "amount": "573.2233712512926577042399174",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "571.6571871768355739400206827",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "571.6571871768355739400206827",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "571.6571871768355739400206827",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "571.657187176835573940020681",
+     "classification": "current_year",
+     "days": 365
+    }
+   }
+  },
+  "full_result_sha256": "ba698c13956371131af859fd9d47e9eac4e87e5b89eb27933deac8474cbc1b07",
+  "status": 200,
+  "summary": {
+   "additional_tax": 943.38,
+   "grand_total": 1060.76,
+   "ordinary_income": 12075.85,
+   "total_excess_dist": 3029.0,
+   "total_interest": 117.37
+  }
+ },
+ "cindy_bot|2021|default": {
+  "full_result": {
+   "current_year_distribution": "17747.520000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-09-15",
+     "grand_total": "1058.83",
+     "lot_excess": "2912.18",
+     "ordinary_income": "461.084610700304480208786429",
+     "total_deferred_tax": "934.5374360678555893866898650",
+     "total_interest": "124.2930623383755692360780837",
+     "units": "996.81900000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "136.8053240539364941278816877",
+       "classification": "prior_pfic",
+       "interest": "15.05333186582093662073144009",
+       "interest_end": "2022-04-18",
+       "interest_start": "2016-04-18",
+       "tax": "54.17490832535885167464114833",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "463.6180426272292301000434971",
+       "classification": "prior_pfic",
+       "interest": "41.81549835477899173787220342",
+       "interest_end": "2022-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "183.5927448803827751196172249",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "462.3513266637668551544149629",
+       "classification": "prior_pfic",
+       "interest": "32.81650202891515661572652991",
+       "interest_end": "2022-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "183.0911253588516746411483253",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "462.3513266637668551544149629",
+       "classification": "prior_pfic",
+       "interest": "20.33048246667213813716714651",
+       "interest_end": "2022-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "171.0699908655937364071335363",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "462.3513266637668551544149629",
+       "classification": "prior_pfic",
+       "interest": "9.372663467323121016209575720",
+       "interest_end": "2022-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "171.0699908655937364071335363",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "463.6180426272292301000434971",
+       "classification": "prior_pfic",
+       "interest": "4.904584154865225108371188130",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "171.5386757720748151370160939",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "461.084610700304480208786429",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "excess_distribution": "2912.18",
+   "grand_total": "1058.830498406231158622767949",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "14835.34",
+   "prior_3yr_average": "11868.270000",
+   "tax_year": 2021,
+   "total_deferred_tax": "934.5374360678555893866898650",
+   "total_interest": "124.2930623383755692360780837",
+   "total_ordinary_income": "15296.42461070030448020878643",
+   "warnings": [],
+   "year_buckets": {
+    "2015": {
+     "amount": "136.8053240539364941278816877",
+     "classification": "prior_pfic",
+     "days": 108
+    },
+    "2016": {
+     "amount": "463.6180426272292301000434971",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "462.3513266637668551544149629",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "462.3513266637668551544149629",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "462.3513266637668551544149629",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "463.6180426272292301000434971",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "461.084610700304480208786429",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "c2ec683b72fc1c44481388064fd28b99f35a0738c03b4cfaec368f877f962b5a",
+  "status": 200,
+  "summary": {
+   "additional_tax": 934.54,
+   "grand_total": 1058.83,
+   "ordinary_income": 15296.42,
+   "total_excess_dist": 2912.18,
+   "total_interest": 124.29
+  }
+ },
+ "cindy_bot|2022|2026-10-14": {
+  "full_result": {
+   "current_year_distribution": "18013.710000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-09-15",
+     "grand_total": "362.46",
+     "lot_excess": "728.69",
+     "ordinary_income": "99.5657507507507507507507509",
+     "total_deferred_tax": "238.7428054279279279279279279",
+     "total_interest": "123.7207923582905894339127344",
+     "units": "996.81900000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "29.54148648648648648648648649",
+       "classification": "prior_pfic",
+       "interest": "8.703493900413196627288920588",
+       "interest_end": "2026-10-14",
+       "interest_start": "2016-04-18",
+       "tax": "11.69842864864864864864864865",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "100.1128153153153153153153153",
+       "classification": "prior_pfic",
+       "interest": "26.78430711855671690070245093",
+       "interest_end": "2026-10-14",
+       "interest_start": "2017-04-18",
+       "tax": "39.64467486486486486486486486",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "24.09274498450031860528993006",
+       "interest_end": "2026-10-14",
+       "interest_start": "2018-04-17",
+       "tax": "39.53635608108108108108108108",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "19.46618054303429227774609776",
+       "interest_end": "2026-10-14",
+       "interest_start": "2019-04-15",
+       "tax": "36.94053472222222222222222222",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "16.23685427511277490531515553",
+       "interest_end": "2026-10-14",
+       "interest_start": "2020-07-15",
+       "tax": "36.94053472222222222222222222",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "100.1128153153153153153153153",
+       "classification": "prior_pfic",
+       "interest": "14.95700499210017333826604488",
+       "interest_end": "2026-10-14",
+       "interest_start": "2021-05-17",
+       "tax": "37.04174166666666666666666666",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "13.48020654457311677930413460",
+       "interest_end": "2026-10-14",
+       "interest_start": "2022-04-18",
+       "tax": "36.94053472222222222222222222",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "99.5657507507507507507507509",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "728.69",
+   "grand_total": "362.4635977862185173618406623",
+   "interest_end_date": "2026-10-14",
+   "non_excess_ordinary": "17285.03",
+   "prior_3yr_average": "13828.020000",
+   "tax_year": 2022,
+   "total_deferred_tax": "238.7428054279279279279279279",
+   "total_interest": "123.7207923582905894339127344",
+   "total_ordinary_income": "17384.59575075075075075075075",
+   "warnings": [],
+   "year_buckets": {
+    "2015": {
+     "amount": "29.54148648648648648648648649",
+     "classification": "prior_pfic",
+     "days": 108
+    },
+    "2016": {
+     "amount": "100.1128153153153153153153153",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "100.1128153153153153153153153",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "99.5657507507507507507507509",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "130f247af0b9f09176a5c799d41931ef6182e4f33ed91086d34684b1215b25de",
+  "status": 200,
+  "summary": {
+   "additional_tax": 238.74,
+   "grand_total": 362.46,
+   "ordinary_income": 17384.6,
+   "total_excess_dist": 728.69,
+   "total_interest": 123.72
+  }
+ },
+ "cindy_bot|2022|default": {
+  "full_result": {
+   "current_year_distribution": "18013.710000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-09-15",
+     "grand_total": "281.01",
+     "lot_excess": "728.69",
+     "ordinary_income": "99.5657507507507507507507509",
+     "total_deferred_tax": "238.7428054279279279279279279",
+     "total_interest": "42.26270662071422908979026498",
+     "units": "996.81900000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "29.54148648648648648648648649",
+       "classification": "prior_pfic",
+       "interest": "4.118477456381032454407136861",
+       "interest_end": "2023-04-18",
+       "interest_start": "2016-04-18",
+       "tax": "11.69842864864864864864864865",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "100.1128153153153153153153153",
+       "classification": "prior_pfic",
+       "interest": "11.85542117548612496215138250",
+       "interest_end": "2023-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "39.64467486486486486486486486",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "9.793088959284670129942824032",
+       "interest_end": "2023-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "39.53635608108108108108108108",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "6.789643985113981534358461031",
+       "interest_end": "2023-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "36.94053472222222222222222222",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "4.286058833303407976824339827",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "36.94053472222222222222222222",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "100.1128153153153153153153153",
+       "classification": "prior_pfic",
+       "interest": "3.271091180488742134737049728",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "37.04174166666666666666666666",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "99.83928303303303303303303304",
+       "classification": "prior_pfic",
+       "interest": "2.148925030656269897369071004",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "36.94053472222222222222222222",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "99.5657507507507507507507509",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "728.69",
+   "grand_total": "281.0055120486421570177181929",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "17285.03",
+   "prior_3yr_average": "13828.020000",
+   "tax_year": 2022,
+   "total_deferred_tax": "238.7428054279279279279279279",
+   "total_interest": "42.26270662071422908979026498",
+   "total_ordinary_income": "17384.59575075075075075075075",
+   "warnings": [],
+   "year_buckets": {
+    "2015": {
+     "amount": "29.54148648648648648648648649",
+     "classification": "prior_pfic",
+     "days": 108
+    },
+    "2016": {
+     "amount": "100.1128153153153153153153153",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "100.1128153153153153153153153",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "99.83928303303303303303303304",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "99.5657507507507507507507509",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "a4e11ce6c5f5eb193a3e2f512e57b5f90d54c60d1cf480b0716b29d029afedb4",
+  "status": 200,
+  "summary": {
+   "additional_tax": 238.74,
+   "grand_total": 281.01,
+   "ordinary_income": 17384.6,
+   "total_excess_dist": 728.69,
+   "total_interest": 42.26
+  }
+ },
+ "cindy_bot|2023|default": {
+  "full_result": {
+   "current_year_distribution": "18599.680000",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2024-04-15",
+   "non_excess_ordinary": "18599.68",
+   "prior_3yr_average": "16764.80666666666666666666667",
+   "tax_year": 2023,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "18599.68",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "0cf3095c73e742533619fe415367ce870b1435f1cdf949c6e86fbdef7e9b3297",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 18599.68,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "cindy_bot|2025|default": {
+  "full_result": {
+   "current_year_distribution": "22486.620000",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2026-04-15",
+   "non_excess_ordinary": "22486.62",
+   "prior_3yr_average": "19197.040000",
+   "tax_year": 2025,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "22486.62",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "6b9717ef7fbb34408c055ad0a951db9df2b6385b6474780e2198a812191657cb",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 22486.62,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "gap_years|2014|default": {
+  "full_result": {
+   "current_year_distribution": "440.000000",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2015-04-15",
+   "non_excess_ordinary": "440.00",
+   "prior_3yr_average": "410.000000",
+   "tax_year": 2014,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "440.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "29cdd1e288cfa2867ebdfdafd7b971c26e87021a8a9b624d3829fb8ad6439a30",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 440.0,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "gap_years|2022|default": {
+  "full_result": {
+   "current_year_distribution": "3000.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2012-01-10",
+     "grand_total": "1086.29",
+     "lot_excess": "2475.00",
+     "ordinary_income": "224.775449101796407185628741",
+     "total_deferred_tax": "857.4911676646706586826347303",
+     "total_interest": "228.7976553118469533229011863",
+     "units": "500.00000000",
+     "year_results": {
+      "2012": {
+       "allocated_amount": "220.4528443113772455089820359",
+       "classification": "prior_pfic",
+       "interest": "37.07873994644858989245811426",
+       "interest_end": "2023-04-18",
+       "interest_start": "2013-04-15",
+       "tax": "77.15849550898203592814371256",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "38.98664993172515193729121688",
+       "interest_end": "2023-04-18",
+       "interest_start": "2014-04-15",
+       "tax": "89.25561377245508982035928144",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "35.19667167723970209145991551",
+       "interest_end": "2023-04-18",
+       "interest_start": "2015-04-15",
+       "tax": "89.25561377245508982035928144",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "31.42278712960068467261631222",
+       "interest_end": "2023-04-18",
+       "interest_start": "2016-04-18",
+       "tax": "89.25561377245508982035928144",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "226.0104790419161676646706587",
+       "classification": "prior_pfic",
+       "interest": "26.76429996175916440508521903",
+       "interest_end": "2023-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "89.50014970059880239520958085",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "22.10846553477585033406714956",
+       "interest_end": "2023-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "89.25561377245508982035928144",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "15.32801454805279375536452550",
+       "interest_end": "2023-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "83.39539670658682634730538922",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "9.676026061855720880075472645",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "83.39539670658682634730538922",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "226.0104790419161676646706587",
+       "classification": "prior_pfic",
+       "interest": "7.384677799376090478875396254",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "83.62387724550898203592814372",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "225.3929640718562874251497006",
+       "classification": "prior_pfic",
+       "interest": "4.851322721013204875607864524",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "83.39539670658682634730538922",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "224.775449101796407185628741",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "2475.00",
+   "grand_total": "1086.288822976517612005535917",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "525.00",
+   "prior_3yr_average": "420.000000",
+   "tax_year": 2022,
+   "total_deferred_tax": "857.4911676646706586826347303",
+   "total_interest": "228.7976553118469533229011863",
+   "total_ordinary_income": "749.775449101796407185628741",
+   "warnings": [],
+   "year_buckets": {
+    "2012": {
+     "amount": "220.4528443113772455089820359",
+     "classification": "prior_pfic",
+     "days": 357
+    },
+    "2013": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "226.0104790419161676646706587",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "226.0104790419161676646706587",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "225.3929640718562874251497006",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "224.775449101796407185628741",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "9bf112707c1844cef3c46a2a5bb5916d8f46193f820690b12d2b94c3012ddc02",
+  "status": 200,
+  "summary": {
+   "additional_tax": 857.49,
+   "grand_total": 1086.29,
+   "ordinary_income": 749.78,
+   "total_excess_dist": 2475.0,
+   "total_interest": 228.8
+  }
+ },
+ "long_hold_all_rates|2025|2026-12-31": {
+  "full_result": {
+   "current_year_distribution": "100000.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "1987-01-01",
+     "grand_total": "131046.07",
+     "lot_excess": "100000.00",
+     "ordinary_income": "2555.46194889076102218477960",
+     "total_deferred_tax": "35530.80595338388093232238135",
+     "total_interest": "95515.26079605073345422906983",
+     "units": "10.00000000",
+     "year_results": {
+      "1987": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "10669.48128839789185325735330",
+       "interest_end": "2026-12-31",
+       "interest_start": "1988-04-18",
+       "tax": "989.1182252176354956472900870",
+       "year": 1987
+      },
+      "1988": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "6908.571148930155533070791723",
+       "interest_end": "2026-12-31",
+       "interest_start": "1989-04-18",
+       "tax": "719.4608256107834877843302443",
+       "year": 1988
+      },
+      "1989": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "6068.529459438347699585496147",
+       "interest_end": "2026-12-31",
+       "interest_start": "1990-04-17",
+       "tax": "717.4950856500982869980342600",
+       "year": 1989
+      },
+      "1990": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5367.755799228524360893084017",
+       "interest_end": "2026-12-31",
+       "interest_start": "1991-04-15",
+       "tax": "717.4950856500982869980342600",
+       "year": 1990
+      },
+      "1991": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5320.050020383109279869372159",
+       "interest_end": "2026-12-31",
+       "interest_start": "1992-04-15",
+       "tax": "794.3695591126088177478236450",
+       "year": 1991
+      },
+      "1992": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "4893.756258575283851819551364",
+       "interest_end": "2026-12-31",
+       "interest_start": "1993-04-15",
+       "tax": "796.5459140690817186183656276",
+       "year": 1992
+      },
+      "1993": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5744.264033392313535309900073",
+       "interest_end": "2026-12-31",
+       "interest_start": "1994-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1993
+      },
+      "1994": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5216.975702840009525588160699",
+       "interest_end": "2026-12-31",
+       "interest_start": "1995-04-17",
+       "tax": "1014.743049705139005897219882",
+       "year": 1994
+      },
+      "1995": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "4684.271588126195004301408262",
+       "interest_end": "2026-12-31",
+       "interest_start": "1996-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1995
+      },
+      "1996": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "4216.338954903976488535283845",
+       "interest_end": "2026-12-31",
+       "interest_start": "1997-04-15",
+       "tax": "1017.523167649536647009267060",
+       "year": 1996
+      },
+      "1997": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "3757.459972014845926695364397",
+       "interest_end": "2026-12-31",
+       "interest_start": "1998-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1997
+      },
+      "1998": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "3401.467825656520242050723577",
+       "interest_end": "2026-12-31",
+       "interest_start": "1999-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1998
+      },
+      "1999": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "3056.500792086519489773590934",
+       "interest_end": "2026-12-31",
+       "interest_start": "2000-04-18",
+       "tax": "1014.743049705139005897219882",
+       "year": 1999
+      },
+      "2000": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "2716.923247097462880244076221",
+       "interest_end": "2026-12-31",
+       "interest_start": "2001-04-16",
+       "tax": "1017.523167649536647009267060",
+       "year": 2000
+      },
+      "2001": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "2398.924163113247117408948426",
+       "interest_end": "2026-12-31",
+       "interest_start": "2002-04-15",
+       "tax": "989.1182252176354956472900870",
+       "year": 2001
+      },
+      "2002": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "2210.738721885803942095743123",
+       "interest_end": "2026-12-31",
+       "interest_start": "2003-04-15",
+       "tax": "989.1182252176354956472900870",
+       "year": 2002
+      },
+      "2003": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1876.551703508772074445720859",
+       "interest_end": "2026-12-31",
+       "interest_start": "2004-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2003
+      },
+      "2004": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "1751.728653463068714473767804",
+       "interest_end": "2026-12-31",
+       "interest_start": "2005-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2004
+      },
+      "2005": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1578.709565274342973661145672",
+       "interest_end": "2026-12-31",
+       "interest_start": "2006-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2005
+      },
+      "2006": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1393.097698592794674932612398",
+       "interest_end": "2026-12-31",
+       "interest_start": "2007-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2006
+      },
+      "2007": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1224.421892499257134706478243",
+       "interest_end": "2026-12-31",
+       "interest_start": "2008-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2007
+      },
+      "2008": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "1115.470526272346903518212546",
+       "interest_end": "2026-12-31",
+       "interest_start": "2009-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2008
+      },
+      "2009": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1033.641571046406087337333585",
+       "interest_end": "2026-12-31",
+       "interest_start": "2010-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2009
+      },
+      "2010": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "957.3395699125164348668160157",
+       "interest_end": "2026-12-31",
+       "interest_start": "2011-04-18",
+       "tax": "896.8688570626228587475428250",
+       "year": 2010
+      },
+      "2011": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "894.3773893587630869469240769",
+       "interest_end": "2026-12-31",
+       "interest_start": "2012-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2011
+      },
+      "2012": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "844.0320649807877953205333610",
+       "interest_end": "2026-12-31",
+       "interest_start": "2013-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "894.2186926046242918492241275",
+       "interest_end": "2026-12-31",
+       "interest_start": "2014-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "837.8026306682283029507549409",
+       "interest_end": "2026-12-31",
+       "interest_start": "2015-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "781.6261330515378369612716726",
+       "interest_end": "2026-12-31",
+       "interest_start": "2016-04-18",
+       "tax": "1014.743049705139005897219882",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "713.1417472189774661202125938",
+       "interest_end": "2026-12-31",
+       "interest_start": "2017-04-18",
+       "tax": "1017.523167649536647009267060",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "642.9769618149365146937888809",
+       "interest_end": "2026-12-31",
+       "interest_start": "2018-04-17",
+       "tax": "1014.743049705139005897219882",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "521.4377050890226204890028813",
+       "interest_end": "2026-12-31",
+       "interest_start": "2019-04-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "437.3045224978782258618629615",
+       "interest_end": "2026-12-31",
+       "interest_start": "2020-07-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "403.9999346478802972951343692",
+       "interest_end": "2026-12-31",
+       "interest_start": "2021-05-17",
+       "tax": "950.7160909856781802864363943",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "365.4859672912435959897599900",
+       "interest_end": "2026-12-31",
+       "interest_start": "2022-04-18",
+       "tax": "948.1185060376298792474024150",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "293.5092416404244787510710490",
+       "interest_end": "2026-12-31",
+       "interest_start": "2023-04-18",
+       "tax": "948.1185060376298792474024150",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "203.7867356183384871188016269",
+       "interest_end": "2026-12-31",
+       "interest_start": "2024-04-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2023
+      },
+      "2024": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "118.5909129283787254397919187",
+       "interest_end": "2026-12-31",
+       "interest_start": "2025-04-15",
+       "tax": "950.7160909856781802864363943",
+       "year": 2024
+      },
+      "2025": {
+       "allocated_amount": "2555.46194889076102218477960",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2025
+      }
+     }
+    }
+   ],
+   "excess_distribution": "100000.00",
+   "grand_total": "131046.0667494346143865514512",
+   "interest_end_date": "2026-12-31",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2025,
+   "total_deferred_tax": "35530.80595338388093232238135",
+   "total_interest": "95515.26079605073345422906983",
+   "total_ordinary_income": "2555.46194889076102218477960",
+   "warnings": [],
+   "year_buckets": {
+    "1987": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1988": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1989": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1990": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1991": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1992": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1993": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1994": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1995": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1996": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1997": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1998": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1999": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2000": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2001": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2002": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2003": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2004": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2005": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2006": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2007": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2008": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2009": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2010": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2011": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2012": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2013": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2024": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2025": {
+     "amount": "2555.46194889076102218477960",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "72ec136b38c6881a860c7af0890b89d5e60fe3669cfdba6712f418c5d3a44f16",
+  "status": 200,
+  "summary": {
+   "additional_tax": 35530.81,
+   "grand_total": 131046.07,
+   "ordinary_income": 2555.46,
+   "total_excess_dist": 100000.0,
+   "total_interest": 95515.26
+  }
+ },
+ "long_hold_all_rates|2025|default": {
+  "full_result": {
+   "current_year_distribution": "100000.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "1987-01-01",
+     "grand_total": "124932.36",
+     "lot_excess": "100000.00",
+     "ordinary_income": "2555.46194889076102218477960",
+     "total_deferred_tax": "35530.80595338388093232238135",
+     "total_interest": "89401.55819907849093150011147",
+     "units": "10.00000000",
+     "year_results": {
+      "1987": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "10125.57171605082183523459970",
+       "interest_end": "2026-04-15",
+       "interest_start": "1988-04-18",
+       "tax": "989.1182252176354956472900870",
+       "year": 1987
+      },
+      "1988": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "6552.699965236353854753988075",
+       "interest_end": "2026-04-15",
+       "interest_start": "1989-04-18",
+       "tax": "719.4608256107834877843302443",
+       "year": 1988
+      },
+      "1989": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5751.940515462250776897048593",
+       "interest_end": "2026-04-15",
+       "interest_start": "1990-04-17",
+       "tax": "717.4950856500982869980342600",
+       "year": 1989
+      },
+      "1990": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5083.860104676741236578222398",
+       "interest_end": "2026-04-15",
+       "interest_start": "1991-04-15",
+       "tax": "717.4950856500982869980342600",
+       "year": 1990
+      },
+      "1991": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5034.793516396489790240353222",
+       "interest_end": "2026-04-15",
+       "interest_start": "1992-04-15",
+       "tax": "794.3695591126088177478236450",
+       "year": 1991
+      },
+      "1992": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "4628.286137774403388161664349",
+       "interest_end": "2026-04-15",
+       "interest_start": "1993-04-15",
+       "tax": "796.5459140690817186183656276",
+       "year": 1992
+      },
+      "1993": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "5428.935537223885346945197956",
+       "interest_end": "2026-04-15",
+       "interest_start": "1994-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1993
+      },
+      "1994": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "4926.246831183888094789795190",
+       "interest_end": "2026-04-15",
+       "interest_start": "1995-04-17",
+       "tax": "1014.743049705139005897219882",
+       "year": 1994
+      },
+      "1995": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "4418.395003992527568514207433",
+       "interest_end": "2026-04-15",
+       "interest_start": "1996-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1995
+      },
+      "1996": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "3972.163168140135137330940694",
+       "interest_end": "2026-04-15",
+       "interest_start": "1997-04-15",
+       "tax": "1017.523167649536647009267060",
+       "year": 1996
+      },
+      "1997": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "3534.822004078321564918877169",
+       "interest_end": "2026-04-15",
+       "interest_start": "1998-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1997
+      },
+      "1998": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "3195.437987698090078852145449",
+       "interest_end": "2026-04-15",
+       "interest_start": "1999-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 1998
+      },
+      "1999": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "2866.564728640522936525160329",
+       "interest_end": "2026-04-15",
+       "interest_start": "2000-04-18",
+       "tax": "1014.743049705139005897219882",
+       "year": 1999
+      },
+      "2000": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "2542.699820859521902782652941",
+       "interest_end": "2026-04-15",
+       "interest_start": "2001-04-16",
+       "tax": "1017.523167649536647009267060",
+       "year": 2000
+      },
+      "2001": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "2240.861551529523851302068537",
+       "interest_end": "2026-04-15",
+       "interest_start": "2002-04-15",
+       "tax": "989.1182252176354956472900870",
+       "year": 2001
+      },
+      "2002": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "2061.455540690818767734075598",
+       "interest_end": "2026-04-15",
+       "interest_start": "2003-04-15",
+       "tax": "989.1182252176354956472900870",
+       "year": 2002
+      },
+      "2003": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1747.163093043401473708446793",
+       "interest_end": "2026-04-15",
+       "interest_start": "2004-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2003
+      },
+      "2004": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "1628.048787921561873557220701",
+       "interest_end": "2026-04-15",
+       "interest_start": "2005-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2004
+      },
+      "2005": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1463.216207823267447278296222",
+       "interest_end": "2026-04-15",
+       "interest_start": "2006-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2005
+      },
+      "2006": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1286.263706352043123185639847",
+       "interest_end": "2026-04-15",
+       "interest_start": "2007-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2006
+      },
+      "2007": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "1125.457146084343358652398139",
+       "interest_end": "2026-04-15",
+       "interest_start": "2008-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2007
+      },
+      "2008": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "1021.474061851060207609497997",
+       "interest_end": "2026-04-15",
+       "interest_start": "2009-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2008
+      },
+      "2009": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "943.5773141742089902610185377",
+       "interest_end": "2026-04-15",
+       "interest_start": "2010-04-15",
+       "tax": "896.8688570626228587475428250",
+       "year": 2009
+      },
+      "2010": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "870.8350363808022201454785389",
+       "interest_end": "2026-04-15",
+       "interest_start": "2011-04-18",
+       "tax": "896.8688570626228587475428250",
+       "year": 2010
+      },
+      "2011": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "810.8102354547680522990502015",
+       "interest_end": "2026-04-15",
+       "interest_start": "2012-04-17",
+       "tax": "896.8688570626228587475428250",
+       "year": 2011
+      },
+      "2012": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "762.6990407288987373911816091",
+       "interest_end": "2026-04-15",
+       "interest_start": "2013-04-15",
+       "tax": "899.3260320134793597304128054",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "805.1597482885392817237332945",
+       "interest_end": "2026-04-15",
+       "interest_start": "2014-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "751.3756693862543042031340976",
+       "interest_end": "2026-04-15",
+       "interest_start": "2015-04-15",
+       "tax": "1014.743049705139005897219882",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "697.8199783903733655699407366",
+       "interest_end": "2026-04-15",
+       "interest_start": "2016-04-18",
+       "tax": "1014.743049705139005897219882",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "632.4008990045000219207612738",
+       "interest_end": "2026-04-15",
+       "interest_start": "2017-04-18",
+       "tax": "1017.523167649536647009267060",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "565.6392179903827941597322580",
+       "interest_end": "2026-04-15",
+       "interest_start": "2018-04-17",
+       "tax": "1014.743049705139005897219882",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "452.8783820416525858950810358",
+       "interest_end": "2026-04-15",
+       "interest_start": "2019-04-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "372.6702715236937722385531320",
+       "interest_end": "2026-04-15",
+       "interest_start": "2020-07-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "340.7982599275550124991730821",
+       "interest_end": "2026-04-15",
+       "interest_start": "2021-05-17",
+       "tax": "950.7160909856781802864363943",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "304.2022730973487031209780378",
+       "interest_end": "2026-04-15",
+       "interest_start": "2022-04-18",
+       "tax": "948.1185060376298792474024150",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "235.5834833651585209134307196",
+       "interest_end": "2026-04-15",
+       "interest_start": "2023-04-18",
+       "tax": "948.1185060376298792474024150",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "2562.482448750351024992979500",
+       "classification": "prior_pfic",
+       "interest": "150.0468085677739101391463904",
+       "interest_end": "2026-04-15",
+       "interest_start": "2024-04-15",
+       "tax": "948.1185060376298792474024150",
+       "year": 2023
+      },
+      "2024": {
+       "allocated_amount": "2569.502948609941027801179444",
+       "classification": "prior_pfic",
+       "interest": "68.70444804660704346722118400",
+       "interest_end": "2026-04-15",
+       "interest_start": "2025-04-15",
+       "tax": "950.7160909856781802864363943",
+       "year": 2024
+      },
+      "2025": {
+       "allocated_amount": "2555.46194889076102218477960",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2025
+      }
+     }
+    }
+   ],
+   "excess_distribution": "100000.00",
+   "grand_total": "124932.3641524623718638224928",
+   "interest_end_date": "2026-04-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2025,
+   "total_deferred_tax": "35530.80595338388093232238135",
+   "total_interest": "89401.55819907849093150011147",
+   "total_ordinary_income": "2555.46194889076102218477960",
+   "warnings": [],
+   "year_buckets": {
+    "1987": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1988": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1989": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1990": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1991": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1992": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1993": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1994": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1995": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1996": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1997": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1998": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1999": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2000": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2001": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2002": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2003": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2004": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2005": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2006": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2007": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2008": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2009": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2010": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2011": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2012": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2013": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2017": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "2562.482448750351024992979500",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2024": {
+     "amount": "2569.502948609941027801179444",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2025": {
+     "amount": "2555.46194889076102218477960",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "c7a0413e45a2fed8958007c9c3b00d8b69bbf7b7cfd2605ddda910a801625ed6",
+  "status": 200,
+  "summary": {
+   "additional_tax": 35530.81,
+   "grand_total": 124932.36,
+   "ordinary_income": 2555.46,
+   "total_excess_dist": 100000.0,
+   "total_interest": 89401.56
+  }
+ },
+ "missing_rate_quarter|2022|2035-01-15": {
+  "detail": "Calculation failed: No \u00a76621 rate found for 2027 Q1. Update tax_constants.py.",
+  "status": 400
+ },
+ "multi_lot_fifo|2019|default": {
+  "full_result": {
+   "current_year_distribution": "100.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2012-07-15",
+     "grand_total": "19.19",
+     "lot_excess": "47.78",
+     "ordinary_income": "6.38235596330275229357798166",
+     "total_deferred_tax": "16.08995445137614678899082568",
+     "total_interest": "3.098327235205827907115538413",
+     "units": "30.50000000",
+     "year_results": {
+      "2012": {
+       "allocated_amount": "2.980770642201834862385321100",
+       "classification": "prior_pfic",
+       "interest": "0.3408764544010068525377794224",
+       "interest_end": "2020-07-15",
+       "interest_start": "2013-04-15",
+       "tax": "1.043269724770642201834862385",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "6.399889908256880733944954127",
+       "classification": "prior_pfic",
+       "interest": "0.7287012243819196690719082625",
+       "interest_end": "2020-07-15",
+       "interest_start": "2014-04-15",
+       "tax": "2.534356403669724770642201834",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "6.399889908256880733944954127",
+       "classification": "prior_pfic",
+       "interest": "0.6322672010245677346593830101",
+       "interest_end": "2020-07-15",
+       "interest_start": "2015-04-15",
+       "tax": "2.534356403669724770642201834",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "6.399889908256880733944954127",
+       "classification": "prior_pfic",
+       "interest": "0.5362426736584127063702466033",
+       "interest_end": "2020-07-15",
+       "interest_start": "2016-04-18",
+       "tax": "2.534356403669724770642201834",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "6.417423853211009174311926604",
+       "classification": "prior_pfic",
+       "interest": "0.4169885403745203303316716070",
+       "interest_end": "2020-07-15",
+       "interest_start": "2017-04-18",
+       "tax": "2.541299845871559633027522935",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "6.399889908256880733944954127",
+       "classification": "prior_pfic",
+       "interest": "0.2992446103660487808599087055",
+       "interest_end": "2020-07-15",
+       "interest_start": "2018-04-17",
+       "tax": "2.534356403669724770642201834",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "6.399889908256880733944954127",
+       "classification": "prior_pfic",
+       "interest": "0.1440065309993518332846408029",
+       "interest_end": "2020-07-15",
+       "interest_start": "2019-04-15",
+       "tax": "2.367959266055045871559633027",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "6.38235596330275229357798166",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2019
+      }
+     }
+    },
+    {
+     "acquisition_date": "2016-02-29",
+     "grand_total": "16.64",
+     "lot_excess": "52.22",
+     "ordinary_income": "13.56750892219842969307637401",
+     "total_deferred_tax": "14.95266212705210563882940757",
+     "total_interest": "1.685789532796404320888817373",
+     "units": "33.33333333",
+     "year_results": {
+      "2016": {
+       "allocated_amount": "11.44292648108493932905067809",
+       "classification": "prior_pfic",
+       "interest": "0.7435334364852747549944818558",
+       "interest_end": "2020-07-15",
+       "interest_start": "2017-04-18",
+       "tax": "4.531398886509635974304068524",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "13.60478229835831548893647395",
+       "classification": "prior_pfic",
+       "interest": "0.6361293454024431883698240247",
+       "interest_end": "2020-07-15",
+       "interest_start": "2018-04-17",
+       "tax": "5.387493790149892933618843684",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "13.60478229835831548893647395",
+       "classification": "prior_pfic",
+       "interest": "0.3061267509086863775245114930",
+       "interest_end": "2020-07-15",
+       "interest_start": "2019-04-15",
+       "tax": "5.033769450392576730906495362",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "13.56750892219842969307637401",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2019
+      }
+     }
+    }
+   ],
+   "excess_distribution": "100.00",
+   "grand_total": "35.82673334643048465582458904",
+   "interest_end_date": "2020-07-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2019,
+   "total_deferred_tax": "31.04261657842825242782023325",
+   "total_interest": "4.784116768002232228004355786",
+   "total_ordinary_income": "19.94986488550118198665435567",
+   "warnings": [],
+   "year_buckets": {
+    "2012": {
+     "amount": "2.980770642201834862385321100",
+     "classification": "prior_pfic",
+     "days": 170
+    },
+    "2013": {
+     "amount": "6.399889908256880733944954127",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "6.399889908256880733944954127",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "6.399889908256880733944954127",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "17.86035033429594850336260469",
+     "classification": "prior_pfic",
+     "days": 673
+    },
+    "2017": {
+     "amount": "20.00467220661519622288142808",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2018": {
+     "amount": "20.00467220661519622288142808",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2019": {
+     "amount": "19.94986488550118198665435567",
+     "classification": "current_year",
+     "days": 728
+    }
+   }
+  },
+  "full_result_sha256": "0b116a0b654e25adf832d16c76eeb2cb35961994d8b3679141c95b0045f1acc8",
+  "status": 200,
+  "summary": {
+   "additional_tax": 31.04,
+   "grand_total": 35.83,
+   "ordinary_income": 19.95,
+   "total_excess_dist": 100.0,
+   "total_interest": 4.78
+  }
+ },
+ "multi_lot_fifo|2021|default": {
+  "full_result": {
+   "current_year_distribution": "125.550000",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "125.55",
+   "prior_3yr_average": "125.000000",
+   "tax_year": 2021,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "125.55",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "9e4d22352a820878926b5c12b62a4731153a5db3498460ea8ab411bb61808f6c",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 125.55,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "multi_lot_fifo|2022|2025-06-15": {
+  "full_result": {
+   "current_year_distribution": "9999.990000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2012-07-15",
+     "grand_total": "2083.86",
+     "lot_excess": "4066.28",
+     "ordinary_income": "387.366113582831719445171419",
+     "total_deferred_tax": "1408.103491881706359591729915",
+     "total_interest": "675.7541575138599896635004394",
+     "units": "30.50000000",
+     "year_results": {
+      "2012": {
+       "allocated_amount": "180.9127453546192096309866528",
+       "classification": "prior_pfic",
+       "interest": "47.11853697923493446473588088",
+       "interest_end": "2025-06-15",
+       "interest_start": "2013-04-15",
+       "tax": "63.31946087411672337084532848",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "106.5338337496225921453291747",
+       "interest_end": "2025-06-15",
+       "interest_start": "2014-04-15",
+       "tax": "153.8184012562156503533106517",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "98.83957383344607671267914289",
+       "interest_end": "2025-06-15",
+       "interest_start": "2015-04-15",
+       "tax": "153.8184012562156503533106517",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "91.17798670723732650862301892",
+       "interest_end": "2025-06-15",
+       "interest_start": "2016-04-18",
+       "tax": "153.8184012562156503533106517",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "389.4944988222978277937712642",
+       "classification": "prior_pfic",
+       "interest": "81.79554190273762327726632395",
+       "interest_end": "2025-06-15",
+       "interest_start": "2017-04-18",
+       "tax": "154.2398215336299398063334206",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "72.26842932161904066792418383",
+       "interest_end": "2025-06-15",
+       "interest_start": "2018-04-17",
+       "tax": "153.8184012562156503533106517",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "56.70504642363652663958947875",
+       "interest_end": "2025-06-15",
+       "interest_start": "2019-04-15",
+       "tax": "143.7192132949489662392043968",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "45.23060896358796130609033388",
+       "interest_end": "2025-06-15",
+       "interest_start": "2020-07-15",
+       "tax": "143.7192132949489662392043968",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "389.4944988222978277937712642",
+       "classification": "prior_pfic",
+       "interest": "40.64890742862023733952793415",
+       "interest_end": "2025-06-15",
+       "interest_start": "2021-05-17",
+       "tax": "144.1129645642501962836953678",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "35.43569220411767060173496738",
+       "interest_end": "2025-06-15",
+       "interest_start": "2022-04-18",
+       "tax": "143.7192132949489662392043968",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "387.366113582831719445171419",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    },
+    {
+     "acquisition_date": "2016-02-29",
+     "grand_total": "1969.01",
+     "lot_excess": "4444.02",
+     "ordinary_income": "647.826704044853824589507408",
+     "total_deferred_tax": "1435.687201297557068482178614",
+     "total_interest": "533.3224194662938607879357600",
+     "units": "33.33333333",
+     "year_results": {
+      "2016": {
+       "allocated_amount": "546.3813135762915498598317982",
+       "classification": "prior_pfic",
+       "interest": "114.7424566062802450483403552",
+       "interest_end": "2025-06-15",
+       "interest_start": "2017-04-18",
+       "tax": "216.3670001762114537444933921",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "120.8609032444749922149760681",
+       "interest_end": "2025-06-15",
+       "interest_start": "2018-04-17",
+       "tax": "257.2441533039647577092511014",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "94.83287783633068518638493871",
+       "interest_end": "2025-06-15",
+       "interest_start": "2019-04-15",
+       "tax": "240.3543856627953544253103725",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "75.64315849883228855229098847",
+       "interest_end": "2025-06-15",
+       "interest_start": "2020-07-15",
+       "tax": "240.3543856627953544253103725",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "651.3861914297156587905486585",
+       "classification": "prior_pfic",
+       "interest": "67.98077270864958685719869664",
+       "interest_end": "2025-06-15",
+       "interest_start": "2021-05-17",
+       "tax": "241.0128908289947937525030036",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "59.26225057172606292874471290",
+       "interest_end": "2025-06-15",
+       "interest_start": "2022-04-18",
+       "tax": "240.3543856627953544253103725",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "647.826704044853824589507408",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    },
+    {
+     "acquisition_date": "2022-08-01",
+     "grand_total": "0.00",
+     "lot_excess": "1333.21",
+     "ordinary_income": "1333.21",
+     "total_deferred_tax": "0",
+     "total_interest": "0",
+     "units": "10.00000000",
+     "year_results": {
+      "2022": {
+       "allocated_amount": "1333.21",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "9843.51",
+   "grand_total": "4052.867270159417278525344728",
+   "interest_end_date": "2025-06-15",
+   "non_excess_ordinary": "156.48",
+   "prior_3yr_average": "125.1833333333333333333333333",
+   "tax_year": 2022,
+   "total_deferred_tax": "2843.790693179263428073908529",
+   "total_interest": "1209.076576980153850451436199",
+   "total_ordinary_income": "2524.882817627685544034678827",
+   "warnings": [],
+   "year_buckets": {
+    "2012": {
+     "amount": "180.9127453546192096309866528",
+     "classification": "prior_pfic",
+     "days": 170
+    },
+    "2013": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "935.8758123985893776536030624",
+     "classification": "prior_pfic",
+     "days": 673
+    },
+    "2017": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2018": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2019": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2020": {
+     "amount": "1040.880690252013486584319923",
+     "classification": "prior_pfic",
+     "days": 732
+    },
+    "2021": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2022": {
+     "amount": "2368.402817627685544034678827",
+     "classification": "current_year",
+     "days": 880
+    }
+   }
+  },
+  "full_result_sha256": "b21bb7fba7644699bf001df8cc8e0e2ca6872b9a4a1602579374651373681613",
+  "status": 200,
+  "summary": {
+   "additional_tax": 2843.79,
+   "grand_total": 4052.87,
+   "ordinary_income": 2524.88,
+   "total_excess_dist": 9843.51,
+   "total_interest": 1209.08
+  }
+ },
+ "multi_lot_fifo|2022|default": {
+  "full_result": {
+   "current_year_distribution": "9999.990000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2012-07-15",
+     "grand_total": "1768.93",
+     "lot_excess": "4066.28",
+     "ordinary_income": "387.366113582831719445171419",
+     "total_deferred_tax": "1408.103491881706359591729915",
+     "total_interest": "360.8265842444447481592910373",
+     "units": "30.50000000",
+     "year_results": {
+      "2012": {
+       "allocated_amount": "180.9127453546192096309866528",
+       "classification": "prior_pfic",
+       "interest": "30.42835150961946571350179103",
+       "interest_end": "2023-04-18",
+       "interest_start": "2013-04-15",
+       "tax": "63.31946087411672337084532848",
+       "year": 2012
+      },
+      "2013": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "67.18752926983273256880034746",
+       "interest_end": "2023-04-18",
+       "interest_start": "2014-04-15",
+       "tax": "153.8184012562156503533106517",
+       "year": 2013
+      },
+      "2014": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "60.65608131646396795258633909",
+       "interest_end": "2023-04-18",
+       "interest_start": "2015-04-15",
+       "tax": "153.8184012562156503533106517",
+       "year": 2014
+      },
+      "2015": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "54.15236840577515639608115305",
+       "interest_end": "2023-04-18",
+       "interest_start": "2016-04-18",
+       "tax": "153.8184012562156503533106517",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "389.4944988222978277937712642",
+       "classification": "prior_pfic",
+       "interest": "46.12417815371154482154563983",
+       "interest_end": "2023-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "154.2398215336299398063334206",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "38.10055949485658633370750798",
+       "interest_end": "2023-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "153.8184012562156503533106517",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "26.41548909432414759262736345",
+       "interest_end": "2023-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "143.7192132949489662392043968",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "16.67515124754471109911309251",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "143.7192132949489662392043968",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "389.4944988222978277937712642",
+       "classification": "prior_pfic",
+       "interest": "12.72636291301652091110585750",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "144.1129645642501962836953678",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "388.4303062025647736194713428",
+       "classification": "prior_pfic",
+       "interest": "8.360512839299914770221945542",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "143.7192132949489662392043968",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "387.366113582831719445171419",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    },
+    {
+     "acquisition_date": "2016-02-29",
+     "grand_total": "1671.44",
+     "lot_excess": "4444.02",
+     "ordinary_income": "647.826704044853824589507408",
+     "total_deferred_tax": "1435.687201297557068482178614",
+     "total_interest": "235.7515072731538665069505202",
+     "units": "33.33333333",
+     "year_results": {
+      "2016": {
+       "allocated_amount": "546.3813135762915498598317982",
+       "classification": "prior_pfic",
+       "interest": "64.70281126807296425322324685",
+       "interest_end": "2023-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "216.3670001762114537444933921",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "63.71894446709224956033983160",
+       "interest_end": "2023-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "257.2441533039647577092511014",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "44.17696498392738059504099142",
+       "interest_end": "2023-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "240.3543856627953544253103725",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "27.88733421266691865511920031",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "240.3543856627953544253103725",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "651.3861914297156587905486585",
+       "classification": "prior_pfic",
+       "interest": "21.28342529542201366627537830",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "241.0128908289947937525030036",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "649.6064477372847416900280338",
+       "classification": "prior_pfic",
+       "interest": "13.98202704597233977695187184",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "240.3543856627953544253103725",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "647.826704044853824589507408",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    },
+    {
+     "acquisition_date": "2022-08-01",
+     "grand_total": "0.00",
+     "lot_excess": "1333.21",
+     "ordinary_income": "1333.21",
+     "total_deferred_tax": "0",
+     "total_interest": "0",
+     "units": "10.00000000",
+     "year_results": {
+      "2022": {
+       "allocated_amount": "1333.21",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "9843.51",
+   "grand_total": "3440.368784696862042740150086",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "156.48",
+   "prior_3yr_average": "125.1833333333333333333333333",
+   "tax_year": 2022,
+   "total_deferred_tax": "2843.790693179263428073908529",
+   "total_interest": "596.5780915175986146662415575",
+   "total_ordinary_income": "2524.882817627685544034678827",
+   "warnings": [],
+   "year_buckets": {
+    "2012": {
+     "amount": "180.9127453546192096309866528",
+     "classification": "prior_pfic",
+     "days": 170
+    },
+    "2013": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2014": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2015": {
+     "amount": "388.4303062025647736194713428",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2016": {
+     "amount": "935.8758123985893776536030624",
+     "classification": "prior_pfic",
+     "days": 673
+    },
+    "2017": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2018": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2019": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2020": {
+     "amount": "1040.880690252013486584319923",
+     "classification": "prior_pfic",
+     "days": 732
+    },
+    "2021": {
+     "amount": "1038.036753939849515309499377",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2022": {
+     "amount": "2368.402817627685544034678827",
+     "classification": "current_year",
+     "days": 880
+    }
+   }
+  },
+  "full_result_sha256": "a93a3c0972d74f89754ed6d7d24b766638b4c5b347169e74b13e669744a29418",
+  "status": 200,
+  "summary": {
+   "additional_tax": 2843.79,
+   "grand_total": 3440.37,
+   "ordinary_income": 2524.88,
+   "total_excess_dist": 9843.51,
+   "total_interest": 596.58
+  }
+ },
+ "no_distribution_year|2020|default": {
+  "full_result": {
+   "current_year_distribution": "0",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2021-05-17",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2020,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "0.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "b734133f4f9df9aa0e008cc23c89d253be2810f46c632864fc295794c480e518",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 0.0,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "no_distribution_year|2022|default": {
+  "full_result": {
+   "current_year_distribution": "0",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "90.000000",
+   "tax_year": 2022,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "0.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "4a6e04829e3006137c483531ed281062fc3ba3db9c839180e48bbec2cbfe3f5b",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 0.0,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "pre_1987_lot|1995|default": {
+  "full_result": {
+   "current_year_distribution": "250.250000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "1984-05-20",
+     "grand_total": "85.23",
+     "lot_excess": "250.25",
+     "ordinary_income": "77.87128712871287128712871290",
+     "total_deferred_tax": "56.83778052805280528052805282",
+     "total_interest": "28.39490766215204833909261867",
+     "units": "1000.00000000",
+     "year_results": {
+      "1984": {
+       "allocated_amount": "13.33250825082508250825082508",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1984
+      },
+      "1985": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1985
+      },
+      "1986": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1986
+      },
+      "1987": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "9.135922150128290742219815729",
+       "interest_end": "1996-04-15",
+       "interest_start": "1988-04-18",
+       "tax": "8.311580033003300330033003301",
+       "year": 1987
+      },
+      "1988": {
+       "allocated_amount": "21.59158415841584158415841584",
+       "classification": "prior_pfic",
+       "interest": "5.369973240506873374359831481",
+       "interest_end": "1996-04-15",
+       "interest_start": "1989-04-18",
+       "tax": "6.045643564356435643564356435",
+       "year": 1988
+      },
+      "1989": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "4.126397806773588912998590245",
+       "interest_end": "1996-04-15",
+       "interest_start": "1990-04-17",
+       "tax": "6.029125412541254125412541255",
+       "year": 1989
+      },
+      "1990": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "3.077665499594414854643138329",
+       "interest_end": "1996-04-15",
+       "interest_start": "1991-04-15",
+       "tax": "6.029125412541254125412541255",
+       "year": 1990
+      },
+      "1991": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "2.475339749120913901493342586",
+       "interest_end": "1996-04-15",
+       "interest_start": "1992-04-15",
+       "tax": "6.675103135313531353135313532",
+       "year": 1991
+      },
+      "1992": {
+       "allocated_amount": "21.59158415841584158415841584",
+       "classification": "prior_pfic",
+       "interest": "1.822345253317532617055928249",
+       "interest_end": "1996-04-15",
+       "interest_start": "1993-04-15",
+       "tax": "6.693391089108910891089108910",
+       "year": 1992
+      },
+      "1993": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "1.588184701332734402533196397",
+       "interest_end": "1996-04-15",
+       "interest_start": "1994-04-15",
+       "tax": "8.526905940594059405940594060",
+       "year": 1993
+      },
+      "1994": {
+       "allocated_amount": "21.53259075907590759075907591",
+       "classification": "prior_pfic",
+       "interest": "0.7990792613776995337887756448",
+       "interest_end": "1996-04-15",
+       "interest_start": "1995-04-17",
+       "tax": "8.526905940594059405940594060",
+       "year": 1994
+      },
+      "1995": {
+       "allocated_amount": "21.4735973597359735973597360",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 1995
+      }
+     }
+    }
+   ],
+   "excess_distribution": "250.25",
+   "grand_total": "85.23268819020485361962067149",
+   "interest_end_date": "1996-04-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 1995,
+   "total_deferred_tax": "56.83778052805280528052805282",
+   "total_interest": "28.39490766215204833909261867",
+   "total_ordinary_income": "77.87128712871287128712871290",
+   "warnings": [],
+   "year_buckets": {
+    "1984": {
+     "amount": "13.33250825082508250825082508",
+     "classification": "pre_pfic",
+     "days": 226
+    },
+    "1985": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1986": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1987": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1988": {
+     "amount": "21.59158415841584158415841584",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1989": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1990": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1991": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1992": {
+     "amount": "21.59158415841584158415841584",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1993": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1994": {
+     "amount": "21.53259075907590759075907591",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1995": {
+     "amount": "21.4735973597359735973597360",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "e7d8dbb0cc19c2cfd436e53ceb23fc0085145720f922d01d4d1700bcc2501336",
+  "status": 200,
+  "summary": {
+   "additional_tax": 56.84,
+   "grand_total": 85.23,
+   "ordinary_income": 77.87,
+   "total_excess_dist": 250.25,
+   "total_interest": 28.39
+  }
+ },
+ "pre_1987_lot|1998|2005-04-15": {
+  "full_result": {
+   "current_year_distribution": "7500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "1984-05-20",
+     "grand_total": "4697.89",
+     "lot_excess": "7141.56",
+     "ordinary_income": "1765.990857999250655676283254",
+     "total_deferred_tax": "1869.643818388909704008992131",
+     "total_interest": "2828.241201277478562531564143",
+     "units": "1000.00000000",
+     "year_results": {
+      "1984": {
+       "allocated_amount": "302.3590408392656425627575871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1984
+      },
+      "1985": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1985
+      },
+      "1986": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1986
+      },
+      "1987": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "565.3186874737519530995838436",
+       "interest_end": "2005-04-15",
+       "interest_start": "1988-04-18",
+       "tax": "188.4927666541775946047208692",
+       "year": 1987
+      },
+      "1988": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "356.1014613768055151876005785",
+       "interest_end": "2005-04-15",
+       "interest_start": "1989-04-18",
+       "tax": "137.1051084301236418134132634",
+       "year": 1988
+      },
+      "1989": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "302.0342910774508721887966142",
+       "interest_end": "2005-04-15",
+       "interest_start": "1990-04-17",
+       "tax": "136.7305043087298613713001124",
+       "year": 1989
+      },
+      "1990": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "256.7242852572493196787707183",
+       "interest_end": "2005-04-15",
+       "interest_start": "1991-04-15",
+       "tax": "136.7305043087298613713001124",
+       "year": 1990
+      },
+      "1991": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "243.9605521209635313191127154",
+       "interest_end": "2005-04-15",
+       "interest_start": "1992-04-15",
+       "tax": "151.3802011989509179467965530",
+       "year": 1991
+      },
+      "1992": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "216.1236022716029887937737029",
+       "interest_end": "2005-04-15",
+       "interest_start": "1993-04-15",
+       "tax": "151.7949414762083177219932559",
+       "year": 1992
+      },
+      "1993": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "243.6419251848615475433925894",
+       "interest_end": "2005-04-15",
+       "interest_start": "1994-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1993
+      },
+      "1994": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "209.5489809393604261199843187",
+       "interest_end": "2005-04-15",
+       "interest_start": "1995-04-17",
+       "tax": "193.3759989509179467965530161",
+       "year": 1994
+      },
+      "1995": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "175.1058676937779902316605342",
+       "interest_end": "2005-04-15",
+       "interest_start": "1996-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1995
+      },
+      "1996": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "144.5006489825967899989781067",
+       "interest_end": "2005-04-15",
+       "interest_start": "1997-04-15",
+       "tax": "193.9057962083177219932559011",
+       "year": 1996
+      },
+      "1997": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "115.1808988990576283699104222",
+       "interest_end": "2005-04-15",
+       "interest_start": "1998-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1997
+      },
+      "1998": {
+       "allocated_amount": "486.985357811914574747096293",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 1998
+      }
+     }
+    }
+   ],
+   "excess_distribution": "7141.56",
+   "grand_total": "4697.885019666388266540556274",
+   "interest_end_date": "2005-04-15",
+   "non_excess_ordinary": "358.44",
+   "prior_3yr_average": "286.750000",
+   "tax_year": 1998,
+   "total_deferred_tax": "1869.643818388909704008992131",
+   "total_interest": "2828.241201277478562531564143",
+   "total_ordinary_income": "2124.430857999250655676283254",
+   "warnings": [],
+   "year_buckets": {
+    "1984": {
+     "amount": "302.3590408392656425627575871",
+     "classification": "pre_pfic",
+     "days": 226
+    },
+    "1985": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1986": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1987": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1988": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1989": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1990": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1991": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1992": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1993": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1994": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1995": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1996": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1997": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1998": {
+     "amount": "486.985357811914574747096293",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "947d1d981eeaed90c9b4521122d981d41dadac6aff8f5934b7df2ed0f7c00917",
+  "status": 200,
+  "summary": {
+   "additional_tax": 1869.64,
+   "grand_total": 4697.89,
+   "ordinary_income": 2124.43,
+   "total_excess_dist": 7141.56,
+   "total_interest": 2828.24
+  }
+ },
+ "pre_1987_lot|1998|default": {
+  "full_result": {
+   "current_year_distribution": "7500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "1984-05-20",
+     "grand_total": "3182.25",
+     "lot_excess": "7141.56",
+     "ordinary_income": "1765.990857999250655676283254",
+     "total_deferred_tax": "1869.643818388909704008992131",
+     "total_interest": "1312.603870505678335668787006",
+     "units": "1000.00000000",
+     "year_results": {
+      "1984": {
+       "allocated_amount": "302.3590408392656425627575871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1984
+      },
+      "1985": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1985
+      },
+      "1986": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "pre_pfic",
+       "interest": null,
+       "tax": null,
+       "year": 1986
+      },
+      "1987": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "322.1231270339186763996084006",
+       "interest_end": "1999-04-15",
+       "interest_start": "1988-04-18",
+       "tax": "188.4927666541775946047208692",
+       "year": 1987
+      },
+      "1988": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "196.9825630104139092488208269",
+       "interest_end": "1999-04-15",
+       "interest_start": "1989-04-18",
+       "tax": "137.1051084301236418134132634",
+       "year": 1988
+      },
+      "1989": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "160.4794636323614634462153844",
+       "interest_end": "1999-04-15",
+       "interest_start": "1990-04-17",
+       "tax": "136.7305043087298613713001124",
+       "year": 1989
+      },
+      "1990": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "129.7874265344897179276020056",
+       "interest_end": "1999-04-15",
+       "interest_start": "1991-04-15",
+       "tax": "136.7305043087298613713001124",
+       "year": 1990
+      },
+      "1991": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "116.4152414974058549360575485",
+       "interest_end": "1999-04-15",
+       "interest_start": "1992-04-15",
+       "tax": "151.3802011989509179467965530",
+       "year": 1991
+      },
+      "1992": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "97.42527797183549656780844456",
+       "interest_end": "1999-04-15",
+       "interest_start": "1993-04-15",
+       "tax": "151.7949414762083177219932559",
+       "year": 1992
+      },
+      "1993": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "102.6506754493322053441824667",
+       "interest_end": "1999-04-15",
+       "interest_start": "1994-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1993
+      },
+      "1994": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "79.55683799296926452522585874",
+       "interest_end": "1999-04-15",
+       "interest_start": "1995-04-17",
+       "tax": "193.3759989509179467965530161",
+       "year": 1994
+      },
+      "1995": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "56.22580348164084830857730661",
+       "interest_end": "1999-04-15",
+       "interest_start": "1996-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1995
+      },
+      "1996": {
+       "allocated_amount": "489.6611015361558636193330835",
+       "classification": "prior_pfic",
+       "interest": "35.32355351133428931338845031",
+       "interest_end": "1999-04-15",
+       "interest_start": "1997-04-15",
+       "tax": "193.9057962083177219932559011",
+       "year": 1996
+      },
+      "1997": {
+       "allocated_amount": "488.3232296740352191832146871",
+       "classification": "prior_pfic",
+       "interest": "15.63390038997660965130031238",
+       "interest_end": "1999-04-15",
+       "interest_start": "1998-04-15",
+       "tax": "193.3759989509179467965530161",
+       "year": 1997
+      },
+      "1998": {
+       "allocated_amount": "486.985357811914574747096293",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 1998
+      }
+     }
+    }
+   ],
+   "excess_distribution": "7141.56",
+   "grand_total": "3182.247688894588039677779137",
+   "interest_end_date": "1999-04-15",
+   "non_excess_ordinary": "358.44",
+   "prior_3yr_average": "286.750000",
+   "tax_year": 1998,
+   "total_deferred_tax": "1869.643818388909704008992131",
+   "total_interest": "1312.603870505678335668787006",
+   "total_ordinary_income": "2124.430857999250655676283254",
+   "warnings": [],
+   "year_buckets": {
+    "1984": {
+     "amount": "302.3590408392656425627575871",
+     "classification": "pre_pfic",
+     "days": 226
+    },
+    "1985": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1986": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "pre_pfic",
+     "days": 365
+    },
+    "1987": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1988": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1989": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1990": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1991": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1992": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1993": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1994": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1995": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1996": {
+     "amount": "489.6611015361558636193330835",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "1997": {
+     "amount": "488.3232296740352191832146871",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "1998": {
+     "amount": "486.985357811914574747096293",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "af01481d493f7c536e6c304a4081a6fc814553e37e4fab71576bb3e902ad73a3",
+  "status": 200,
+  "summary": {
+   "additional_tax": 1869.64,
+   "grand_total": 3182.25,
+   "ordinary_income": 2124.43,
+   "total_excess_dist": 7141.56,
+   "total_interest": 1312.6
+  }
+ },
+ "reinvest_and_roc|2018|default": {
+  "full_result": {
+   "current_year_distribution": "55.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2017-04-03",
+     "grand_total": "9.84",
+     "lot_excess": "55.00",
+     "ordinary_income": "31.42857142857142857142857143",
+     "total_deferred_tax": "9.334285714285714285714285714",
+     "total_interest": "0.5054626182005726538508563117",
+     "units": "200.00000000",
+     "year_results": {
+      "2017": {
+       "allocated_amount": "23.57142857142857142857142857",
+       "classification": "prior_pfic",
+       "interest": "0.5054626182005726538508563117",
+       "interest_end": "2019-04-15",
+       "interest_start": "2018-04-17",
+       "tax": "9.334285714285714285714285714",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "31.42857142857142857142857143",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2018
+      }
+     }
+    }
+   ],
+   "excess_distribution": "55.00",
+   "grand_total": "9.839748332486286939565142026",
+   "interest_end_date": "2019-04-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2018,
+   "total_deferred_tax": "9.334285714285714285714285714",
+   "total_interest": "0.5054626182005726538508563117",
+   "total_ordinary_income": "31.42857142857142857142857143",
+   "warnings": [],
+   "year_buckets": {
+    "2017": {
+     "amount": "23.57142857142857142857142857",
+     "classification": "prior_pfic",
+     "days": 273
+    },
+    "2018": {
+     "amount": "31.42857142857142857142857143",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "c443fb2852ed485777975d1a0316e99e41cf0bb26538ae863188309fc9d5731f",
+  "status": 200,
+  "summary": {
+   "additional_tax": 9.33,
+   "grand_total": 9.84,
+   "ordinary_income": 31.43,
+   "total_excess_dist": 55.0,
+   "total_interest": 0.51
+  }
+ },
+ "reinvest_and_roc|2019|default": {
+  "full_result": {
+   "current_year_distribution": "66.000000",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2020-07-15",
+   "non_excess_ordinary": "66.00",
+   "prior_3yr_average": "55.000000",
+   "tax_year": 2019,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "66.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "4ccaaa4c337a433dce14352f9bcb4a4061bae98668348693da4b4d55f70ff3ed",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 66.0,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "reinvest_and_roc|2020|default": {
+  "full_result": {
+   "current_year_distribution": "700.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2017-04-03",
+     "grand_total": "186.84",
+     "lot_excess": "624.38",
+     "ordinary_income": "166.5926169590643274853801169",
+     "total_deferred_tax": "172.6209876023391812865497076",
+     "total_interest": "14.22014649576592673197226384",
+     "units": "200.00000000",
+     "year_results": {
+      "2017": {
+       "allocated_amount": "124.6021491228070175438596491",
+       "classification": "prior_pfic",
+       "interest": "7.231183910063029691187901972",
+       "interest_end": "2021-05-17",
+       "interest_start": "2018-04-17",
+       "tax": "49.34245105263157894736842104",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "166.5926169590643274853801170",
+       "classification": "prior_pfic",
+       "interest": "5.413903181843564057646560873",
+       "interest_end": "2021-05-17",
+       "interest_start": "2019-04-15",
+       "tax": "61.63926827485380116959064329",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "166.5926169590643274853801170",
+       "classification": "prior_pfic",
+       "interest": "1.575059403859332983137800998",
+       "interest_end": "2021-05-17",
+       "interest_start": "2020-07-15",
+       "tax": "61.63926827485380116959064329",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "166.5926169590643274853801169",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2020
+      }
+     }
+    }
+   ],
+   "excess_distribution": "624.38",
+   "grand_total": "186.8411340981051080185219714",
+   "interest_end_date": "2021-05-17",
+   "non_excess_ordinary": "75.63",
+   "prior_3yr_average": "60.500000",
+   "tax_year": 2020,
+   "total_deferred_tax": "172.6209876023391812865497076",
+   "total_interest": "14.22014649576592673197226384",
+   "total_ordinary_income": "242.2226169590643274853801169",
+   "warnings": [],
+   "year_buckets": {
+    "2017": {
+     "amount": "124.6021491228070175438596491",
+     "classification": "prior_pfic",
+     "days": 273
+    },
+    "2018": {
+     "amount": "166.5926169590643274853801170",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "166.5926169590643274853801170",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "166.5926169590643274853801169",
+     "classification": "current_year",
+     "days": 365
+    }
+   }
+  },
+  "full_result_sha256": "54caaad14b89bd566c5d56fbd3add034313fd7bcdb42a4eab3c45d2ae4a22969",
+  "status": 200,
+  "summary": {
+   "additional_tax": 172.62,
+   "grand_total": 186.84,
+   "ordinary_income": 242.22,
+   "total_excess_dist": 624.38,
+   "total_interest": 14.22
+  }
+ },
+ "reinvest_and_roc|2021|default": {
+  "full_result": {
+   "current_year_distribution": "710.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2017-04-03",
+     "grand_total": "118.96",
+     "lot_excess": "367.92",
+     "ordinary_income": "77.2780611656087709174841316",
+     "total_deferred_tax": "109.0444395614541257934218119",
+     "total_interest": "9.914024378243729731854696053",
+     "units": "200.00000000",
+     "year_results": {
+      "2017": {
+       "allocated_amount": "57.95854587420657818811309866",
+       "classification": "prior_pfic",
+       "interest": "4.113747768387070514371241072",
+       "interest_end": "2022-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "22.95158416618580496249278707",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "77.49036353144835545297172532",
+       "classification": "prior_pfic",
+       "interest": "3.407401225557295931657269983",
+       "interest_end": "2022-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "28.67143450663589151759953837",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "77.49036353144835545297172532",
+       "classification": "prior_pfic",
+       "interest": "1.570864097182466716014661438",
+       "interest_end": "2022-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "28.67143450663589151759953837",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "77.70266589728793998845931909",
+       "classification": "prior_pfic",
+       "interest": "0.8220112871168965698115235603",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "28.74998638199653779572994806",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "77.2780611656087709174841316",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "excess_distribution": "367.92",
+   "grand_total": "118.9584639396978555252765080",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "342.08",
+   "prior_3yr_average": "273.6666666666666666666666667",
+   "tax_year": 2021,
+   "total_deferred_tax": "109.0444395614541257934218119",
+   "total_interest": "9.914024378243729731854696053",
+   "total_ordinary_income": "419.3580611656087709174841316",
+   "warnings": [],
+   "year_buckets": {
+    "2017": {
+     "amount": "57.95854587420657818811309866",
+     "classification": "prior_pfic",
+     "days": 273
+    },
+    "2018": {
+     "amount": "77.49036353144835545297172532",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "77.49036353144835545297172532",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "77.70266589728793998845931909",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "77.2780611656087709174841316",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "af8be8554fa2393d286ca1522ab54598da478b68cb928129853728212309d48e",
+  "status": 200,
+  "summary": {
+   "additional_tax": 109.04,
+   "grand_total": 118.96,
+   "ordinary_income": 419.36,
+   "total_excess_dist": 367.92,
+   "total_interest": 9.91
+  }
+ },
+ "sale_after_tax_year|2021|default": {
+  "full_result": {
+   "current_year_distribution": "5000.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2016-01-05",
+     "grand_total": "1759.37",
+     "lot_excess": "4937.50",
+     "ordinary_income": "821.787837219935985368084133",
+     "total_deferred_tax": "1565.487768632830361225422954",
+     "total_interest": "193.8826903828327367982969343",
+     "units": "50.00000000",
+     "year_results": {
+      "2016": {
+       "allocated_amount": "817.2725194330132601737540010",
+       "classification": "prior_pfic",
+       "interest": "73.71295883589087138082532067",
+       "interest_end": "2022-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "323.6399176954732510288065844",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "824.0454961133973479652491999",
+       "classification": "prior_pfic",
+       "interest": "58.48861922870508654524250058",
+       "interest_end": "2022-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "326.3220164609053497942386832",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "824.0454961133973479652491999",
+       "classification": "prior_pfic",
+       "interest": "36.23487496264271411288270402",
+       "interest_end": "2022-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "304.8968335619570187471422040",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "824.0454961133973479652491999",
+       "classification": "prior_pfic",
+       "interest": "16.70483174032485115112784124",
+       "interest_end": "2022-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "304.8968335619570187471422040",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "826.3031550068587105624142662",
+       "classification": "prior_pfic",
+       "interest": "8.741405615269213608218567880",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "305.7321673525377229080932785",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "821.787837219935985368084133",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "excess_distribution": "4937.50",
+   "grand_total": "1759.370459015663098023719888",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "62.50",
+   "prior_3yr_average": "50.000000",
+   "tax_year": 2021,
+   "total_deferred_tax": "1565.487768632830361225422954",
+   "total_interest": "193.8826903828327367982969343",
+   "total_ordinary_income": "884.287837219935985368084133",
+   "warnings": [],
+   "year_buckets": {
+    "2016": {
+     "amount": "817.2725194330132601737540010",
+     "classification": "prior_pfic",
+     "days": 362
+    },
+    "2017": {
+     "amount": "824.0454961133973479652491999",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2018": {
+     "amount": "824.0454961133973479652491999",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2019": {
+     "amount": "824.0454961133973479652491999",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2020": {
+     "amount": "826.3031550068587105624142662",
+     "classification": "prior_pfic",
+     "days": 366
+    },
+    "2021": {
+     "amount": "821.787837219935985368084133",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "6f2479dd5a09e2f83ea23b16a844baeb913cc22ba5568f81e3c0be09f3e85d10",
+  "status": 200,
+  "summary": {
+   "additional_tax": 1565.49,
+   "grand_total": 1759.37,
+   "ordinary_income": 884.29,
+   "total_excess_dist": 4937.5,
+   "total_interest": 193.88
+  }
+ },
+ "same_year_purchase|2021|default": {
+  "full_result": {
+   "current_year_distribution": "90.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2021-02-02",
+     "grand_total": "0.00",
+     "lot_excess": "90.00",
+     "ordinary_income": "90.00",
+     "total_deferred_tax": "0",
+     "total_interest": "0",
+     "units": "40.00000000",
+     "year_results": {
+      "2021": {
+       "allocated_amount": "90.00",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "excess_distribution": "90.00",
+   "grand_total": "0",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2021,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "90.00",
+   "warnings": [],
+   "year_buckets": {
+    "2021": {
+     "amount": "90.00",
+     "classification": "current_year",
+     "days": 332
+    }
+   }
+  },
+  "full_result_sha256": "4a7e4d35f6d6b3d4e97760f7253a04d15fc36c3bbb2bbadfe0e352b9d422f81c",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 90.0,
+   "total_excess_dist": 90.0,
+   "total_interest": 0.0
+  }
+ },
+ "template_csv|2021|default": {
+  "full_result": {
+   "current_year_distribution": "500.000000",
+   "deferred_tax_results": [],
+   "excess_distribution": "500.00",
+   "grand_total": "0",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2021,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "0.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "32229d3b42acdd1a1d4ae5f9b5e529a3dede47fc6e7d23790d8bd1cb94727768",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 0.0,
+   "total_excess_dist": 500.0,
+   "total_interest": 0.0
+  }
+ },
+ "template_csv|2022|default": {
+  "full_result": {
+   "current_year_distribution": "800.000000",
+   "deferred_tax_results": [],
+   "excess_distribution": "175.00",
+   "grand_total": "0",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "625.00",
+   "prior_3yr_average": "500.000000",
+   "tax_year": 2022,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "625.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "12c3fb36dc69d9cce2d6dea52f45fcb2638bc5451f2a3c1c3a5c6d6d1c3f171e",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 625.0,
+   "total_excess_dist": 175.0,
+   "total_interest": 0.0
+  }
+ },
+ "template_csv|2023|default": {
+  "full_result": {
+   "current_year_distribution": "2500.000000",
+   "deferred_tax_results": [],
+   "excess_distribution": "1687.50",
+   "grand_total": "0",
+   "interest_end_date": "2024-04-15",
+   "non_excess_ordinary": "812.50",
+   "prior_3yr_average": "650.000000",
+   "tax_year": 2023,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "812.50",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "5af107f4c1ddf8bda704b67a7b99717bd98fd20307823f63d9294c23c1a8f761",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 812.5,
+   "total_excess_dist": 1687.5,
+   "total_interest": 0.0
+  }
+ },
+ "template_csv|2024|default": {
+  "full_result": {
+   "current_year_distribution": "0",
+   "deferred_tax_results": [],
+   "excess_distribution": "0.00",
+   "grand_total": "0",
+   "interest_end_date": "2025-04-15",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "1266.666666666666666666666667",
+   "tax_year": 2024,
+   "total_deferred_tax": "0",
+   "total_interest": "0",
+   "total_ordinary_income": "0.00",
+   "warnings": [],
+   "year_buckets": {}
+  },
+  "full_result_sha256": "751df87135a6f9e0c7853b4e9b0861622fa18890ee0cbefb9c227d8210615a19",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.0,
+   "grand_total": 0.0,
+   "ordinary_income": 0.0,
+   "total_excess_dist": 0.0,
+   "total_interest": 0.0
+  }
+ },
+ "template_without_sale|2021|default": {
+  "full_result": {
+   "current_year_distribution": "500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "93.55",
+     "lot_excess": "500.00",
+     "ordinary_income": "254.1899441340782122905027933",
+     "total_deferred_tax": "90.94972067039106145251396648",
+     "total_interest": "2.600408082210665609682518646",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "245.8100558659217877094972067",
+       "classification": "prior_pfic",
+       "interest": "2.600408082210665609682518646",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "90.94972067039106145251396648",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "254.1899441340782122905027933",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "excess_distribution": "500.00",
+   "grand_total": "93.55012875260172706219648513",
+   "interest_end_date": "2022-04-18",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2021,
+   "total_deferred_tax": "90.94972067039106145251396648",
+   "total_interest": "2.600408082210665609682518646",
+   "total_ordinary_income": "254.1899441340782122905027933",
+   "warnings": [],
+   "year_buckets": {
+    "2020": {
+     "amount": "245.8100558659217877094972067",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "254.1899441340782122905027933",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "34506b72d47629e4293e46c08bbfa55e1ed3997d7e6e781c98fad5f43838c5c2",
+  "status": 200,
+  "summary": {
+   "additional_tax": 90.95,
+   "grand_total": 93.55,
+   "ordinary_income": 254.19,
+   "total_excess_dist": 500.0,
+   "total_interest": 2.6
+  }
+ },
+ "template_without_sale|2022|default": {
+  "full_result": {
+   "current_year_distribution": "800.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "46.08",
+     "lot_excess": "175.00",
+     "ordinary_income": "58.9269195189639222941720629",
+     "total_deferred_tax": "42.94703977798334875115633674",
+     "total_interest": "3.133725223166931122737547491",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "56.98427382053654024051803887",
+       "classification": "prior_pfic",
+       "interest": "1.861907038912298992087342881",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "21.08418131359851988899167438",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "59.08880666049953746530989826",
+       "classification": "prior_pfic",
+       "interest": "1.271818184254632130650204610",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "21.86285846438482886216466236",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "58.9269195189639222941720629",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "175.00",
+   "grand_total": "46.08076500115027987389388423",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "625.00",
+   "prior_3yr_average": "500.000000",
+   "tax_year": 2022,
+   "total_deferred_tax": "42.94703977798334875115633674",
+   "total_interest": "3.133725223166931122737547491",
+   "total_ordinary_income": "683.9269195189639222941720629",
+   "warnings": [],
+   "year_buckets": {
+    "2020": {
+     "amount": "56.98427382053654024051803887",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "59.08880666049953746530989826",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "58.9269195189639222941720629",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "bf266acbafaf6b00bc1e1f198d723f23a4b0adebc68f11f778ab58b4349ce89f",
+  "status": 200,
+  "summary": {
+   "additional_tax": 42.95,
+   "grand_total": 46.08,
+   "ordinary_income": 683.93,
+   "total_excess_dist": 175.0,
+   "total_interest": 3.13
+  }
+ },
+ "template_without_sale|2023|2020-01-01": {
+  "full_result": {
+   "current_year_distribution": "2500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "467.20",
+     "lot_excess": "1687.50",
+     "ordinary_income": "424.792531120331950207468880",
+     "total_deferred_tax": "467.2017634854771784232365146",
+     "total_interest": "0",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "410.7883817427385892116182572",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2020-01-01",
+       "interest_start": "2021-05-17",
+       "tax": "151.9917012448132780082987552",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2020-01-01",
+       "interest_start": "2022-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2020-01-01",
+       "interest_start": "2023-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "424.792531120331950207468880",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "excess_distribution": "1687.50",
+   "grand_total": "467.2017634854771784232365146",
+   "interest_end_date": "2020-01-01",
+   "non_excess_ordinary": "812.50",
+   "prior_3yr_average": "650.000000",
+   "tax_year": 2023,
+   "total_deferred_tax": "467.2017634854771784232365146",
+   "total_interest": "0",
+   "total_ordinary_income": "1237.292531120331950207468880",
+   "warnings": [
+    "Prior PFIC years present but total_interest is zero. Verify interest calculation and filing deadlines."
+   ],
+   "year_buckets": {
+    "2020": {
+     "amount": "410.7883817427385892116182572",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "424.792531120331950207468880",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "1e7dc8406038d6dda24aea4b260aa89662844cdd5a532d9f702d4f076e98c8c6",
+  "status": 200,
+  "summary": {
+   "additional_tax": 467.2,
+   "grand_total": 467.2,
+   "ordinary_income": 1237.29,
+   "total_excess_dist": 1687.5,
+   "total_interest": 0.0
+  }
+ },
+ "template_without_sale|2023|2026-12-31": {
+  "full_result": {
+   "current_year_distribution": "2500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "641.33",
+     "lot_excess": "1687.50",
+     "ordinary_income": "424.792531120331950207468880",
+     "total_deferred_tax": "467.2017634854771784232365146",
+     "total_interest": "174.1320568021337456453806318",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "410.7883817427385892116182572",
+       "classification": "prior_pfic",
+       "interest": "64.58777541701429477728470870",
+       "interest_end": "2026-12-31",
+       "interest_start": "2021-05-17",
+       "tax": "151.9917012448132780082987552",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "60.75445936575241705329781080",
+       "interest_end": "2026-12-31",
+       "interest_start": "2022-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "48.78982201936703381479811230",
+       "interest_end": "2026-12-31",
+       "interest_start": "2023-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "424.792531120331950207468880",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "excess_distribution": "1687.50",
+   "grand_total": "641.3338202876109240686171464",
+   "interest_end_date": "2026-12-31",
+   "non_excess_ordinary": "812.50",
+   "prior_3yr_average": "650.000000",
+   "tax_year": 2023,
+   "total_deferred_tax": "467.2017634854771784232365146",
+   "total_interest": "174.1320568021337456453806318",
+   "total_ordinary_income": "1237.292531120331950207468880",
+   "warnings": [],
+   "year_buckets": {
+    "2020": {
+     "amount": "410.7883817427385892116182572",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "424.792531120331950207468880",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "2bef2b5d1230e85a6a1575c3679b17fbfa6990ac1d0b3ec17722c3f400bc7786",
+  "status": 200,
+  "summary": {
+   "additional_tax": 467.2,
+   "grand_total": 641.33,
+   "ordinary_income": 1237.29,
+   "total_excess_dist": 1687.5,
+   "total_interest": 174.13
+  }
+ },
+ "template_without_sale|2023|default": {
+  "full_result": {
+   "current_year_distribution": "2500.000000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "527.99",
+     "lot_excess": "1687.50",
+     "ordinary_income": "424.792531120331950207468880",
+     "total_deferred_tax": "467.2017634854771784232365146",
+     "total_interest": "60.78761888283467321252013948",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "410.7883817427385892116182572",
+       "classification": "prior_pfic",
+       "interest": "26.31117394902679816708434141",
+       "interest_end": "2024-04-15",
+       "interest_start": "2021-05-17",
+       "tax": "151.9917012448132780082987552",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "22.16327185845626525739923058",
+       "interest_end": "2024-04-15",
+       "interest_start": "2022-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "12.31317307535160978803656749",
+       "interest_end": "2024-04-15",
+       "interest_start": "2023-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "424.792531120331950207468880",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "excess_distribution": "1687.50",
+   "grand_total": "527.9893823683118516357566541",
+   "interest_end_date": "2024-04-15",
+   "non_excess_ordinary": "812.50",
+   "prior_3yr_average": "650.000000",
+   "tax_year": 2023,
+   "total_deferred_tax": "467.2017634854771784232365146",
+   "total_interest": "60.78761888283467321252013948",
+   "total_ordinary_income": "1237.292531120331950207468880",
+   "warnings": [],
+   "year_buckets": {
+    "2020": {
+     "amount": "410.7883817427385892116182572",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "424.792531120331950207468880",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "c40332714c671094a1317954fc247a3e46d748cfe4e6e8f4b6a86668906cb402",
+  "status": 200,
+  "summary": {
+   "additional_tax": 467.2,
+   "grand_total": 527.99,
+   "ordinary_income": 1237.29,
+   "total_excess_dist": 1687.5,
+   "total_interest": 60.79
+  }
+ },
+ "tiny_and_cents|2022|default": {
+  "full_result": {
+   "current_year_distribution": "0.070000",
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2019-06-15",
+     "grand_total": "0.00",
+     "lot_excess": "0.00",
+     "ordinary_income": "0.00",
+     "total_deferred_tax": "0.00000",
+     "total_interest": "0",
+     "units": "1E-8",
+     "year_results": {
+      "2019": {
+       "allocated_amount": "0.00",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "0.00000",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "0.00",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "0.00000",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "0.00",
+       "classification": "prior_pfic",
+       "interest": "0",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "0.00000",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "0.00",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    },
+    {
+     "acquisition_date": "2019-06-16",
+     "grand_total": "0.02",
+     "lot_excess": "0.07",
+     "ordinary_income": "0.01969088098918083462132921174",
+     "total_deferred_tax": "0.01861437403400309119010819166",
+     "total_interest": "0.001534043627142751455330614760",
+     "units": "3.00000000",
+     "year_results": {
+      "2019": {
+       "allocated_amount": "0.01076506955177743431221020093",
+       "classification": "prior_pfic",
+       "interest": "0.0004621399517488055965406053477",
+       "interest_end": "2023-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "0.003983075734157650695517774344",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "0.01979907264296754250386398764",
+       "classification": "prior_pfic",
+       "interest": "0.0006469158988315788315155515506",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "0.007325656877897990726429675427",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "0.01974497681607418856259659969",
+       "classification": "prior_pfic",
+       "interest": "0.0004249877765623670272744578617",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "0.007305641421947449768160741885",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "0.01969088098918083462132921174",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "excess_distribution": "0.07",
+   "grand_total": "0.02014841766114584264543880642",
+   "interest_end_date": "2023-04-18",
+   "non_excess_ordinary": "0.00",
+   "prior_3yr_average": "0",
+   "tax_year": 2022,
+   "total_deferred_tax": "0.01861437403400309119010819166",
+   "total_interest": "0.001534043627142751455330614760",
+   "total_ordinary_income": "0.01969088098918083462132921174",
+   "warnings": [
+    "Prior PFIC years present but total_interest is zero. Verify interest calculation and filing deadlines."
+   ],
+   "year_buckets": {
+    "2019": {
+     "amount": "0.01076506955177743431221020093",
+     "classification": "prior_pfic",
+     "days": 399
+    },
+    "2020": {
+     "amount": "0.01979907264296754250386398764",
+     "classification": "prior_pfic",
+     "days": 732
+    },
+    "2021": {
+     "amount": "0.01974497681607418856259659969",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2022": {
+     "amount": "0.01969088098918083462132921174",
+     "classification": "current_year",
+     "days": 728
+    }
+   }
+  },
+  "full_result_sha256": "2a70bb26b55c1cd8612b7407f7f1214fd55901b6c7c182f02d3a158471112203",
+  "status": 200,
+  "summary": {
+   "additional_tax": 0.02,
+   "grand_total": 0.02,
+   "ordinary_income": 0.02,
+   "total_excess_dist": 0.07,
+   "total_interest": 0.0
+  }
+ }
+}

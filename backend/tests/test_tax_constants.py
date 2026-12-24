@@ -12,8 +12,8 @@ from pfic_engine.core.tax_constants import (
 )
 
 
-def test_rate_table_has_160_entries():
-    assert len(IRS_6621_RATES) == 160
+def test_rate_table_has_161_entries():
+    assert len(IRS_6621_RATES) == 161
 
 
 def test_rate_table_starts_1987_q1():
@@ -21,10 +21,10 @@ def test_rate_table_starts_1987_q1():
     assert IRS_6621_RATES[0].quarter == 1
 
 
-def test_rate_table_ends_2026_q4():
+def test_rate_table_ends_2027_q1():
     last = IRS_6621_RATES[-1]
-    assert last.year == 2026
-    assert last.quarter == 4
+    assert last.year == 2027
+    assert last.quarter == 1
 
 
 def test_rate_lookup_known_values():
@@ -39,7 +39,7 @@ def test_rate_lookup_known_values():
 
 
 def test_rate_lookup_missing_raises():
-    with pytest.raises(ValueError, match="No §6621 rate"):
+    with pytest.raises(ValueError, match="No IRS interest rate is loaded for 2030 Q1"):
         get_6621_rate(2030, 1)
 
 
@@ -105,7 +105,7 @@ def test_rate_table_covers_current_quarter():
     # Staleness guard: this test goes red the moment a new calendar quarter
     # starts without a published §6621 rate in _RAW_6621, instead of a user
     # hitting "Calculation failed" in the UI (this has happened three times:
-    # 2026 Q2, 2026 Q3, 2026 Q4). Next expected trip: 2027-01-01.
+    # 2026 Q2, 2026 Q3, 2026 Q4). Next expected trip: 2027-04-01.
     today = date.today()
     year = today.year
     quarter = quarter_for_date(today)

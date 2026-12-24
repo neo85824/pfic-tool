@@ -121,9 +121,11 @@ def generate_form8621_workpaper(full_result: dict, holding_name: str, client_cod
     story.append(Paragraph("Method: §1291 Excess Distribution  |  Currency: USD", normal))
     story.append(HRFlowable(width="100%", thickness=2, color=DARK_BLUE, spaceAfter=8))
 
-    if warnings:
+    # Results saved by earlier versions have no notices.
+    notices = [u(f"{n['title']}: {n['text']}") for n in full_result.get("notices") or []]
+    if notices or warnings:
         story.append(Paragraph("WARNINGS", bold))
-        for w in warnings:
+        for w in [*notices, *warnings]:
             story.append(Paragraph(f"• {w}", warn))
         story.append(Spacer(1, 6))
 

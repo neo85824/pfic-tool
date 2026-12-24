@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from typing import Optional
+from sqlalchemy.exc import IntegrityError
+from api._types import Name, Text_, Int4
 from api.db.models import Client, User
 from api.deps import get_db, get_current_user
 
@@ -9,15 +11,15 @@ router = APIRouter(prefix="/clients", tags=["clients"])
 
 
 class ClientCreate(BaseModel):
-    client_code: str
-    tax_year_start: Optional[int] = None
-    notes: Optional[str] = None
+    client_code: Name(50)
+    tax_year_start: Optional[Int4] = None
+    notes: Optional[Text_(100000)] = None
 
 
 class ClientUpdate(BaseModel):
-    client_code: Optional[str] = None
-    tax_year_start: Optional[int] = None
-    notes: Optional[str] = None
+    client_code: Optional[Name(50)] = None
+    tax_year_start: Optional[Int4] = None
+    notes: Optional[Text_(100000)] = None
 
 
 class ClientOut(BaseModel):
@@ -32,7 +34,7 @@ class ClientOut(BaseModel):
 
 @router.get("/", response_model=list[ClientOut])
 def list_clients(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return db.query(Client).filter_by(user_id=user.id).all()
+    return db.query(Client).filter_by(user_id=user.id).order_by(Client.created_at, Client.id).all()
 
 
 @router.post("/", response_model=ClientOut, status_code=201)
@@ -41,7 +43,11 @@ def create_client(req: ClientCreate, db: Session = Depends(get_db), user: User =
         raise HTTPException(400, "Client code already exists")
     c = Client(user_id=user.id, **req.model_dump())
     db.add(c)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(400, "Client code already exists")
     db.refresh(c)
     return c
 
@@ -63,9 +69,9 @@ def update_client(client_id: str, req: ClientUpdate, db: Session = Depends(get_d
         if req.client_code != c.client_code and db.query(Client).filter_by(user_id=user.id, client_code=req.client_code).first():
             raise HTTPException(400, "Client code already exists")
         c.client_code = req.client_code
-    if req.tax_year_start is not None:
+    if "tax_year_start" in req.model_fields_set:
         c.tax_year_start = req.tax_year_start
-    if req.notes is not None:
+    if "notes" in req.model_fields_set:
         c.notes = req.notes
     db.commit()
     db.refresh(c)

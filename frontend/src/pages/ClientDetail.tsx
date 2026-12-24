@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { clientsApi, holdingsApi, type Client, type Holding } from '../api'
+import { errorMessage, expectData, isNotFound, UNREADABLE } from '../lib/errors'
 
 
 export default function ClientDetail() {
@@ -18,36 +19,63 @@ export default function ClientDetail() {
   const [renamingVal, setRenamingVal] = useState('')
   const [renamingClient, setRenamingClient] = useState(false)
   const [clientNameVal, setClientNameVal] = useState('')
+  const [loadError, setLoadError] = useState<{ message: string; gone: boolean } | null>(null)
+  const [problem, setProblem] = useState('') // a delete that did not work
+  const latestLoad = useRef(0)
+  const createBusy = useRef(false)
+  const [creating, setCreating] = useState(false)
+  const renameBusy = useRef(new Set<string>())
 
-  const load = async () => {
-    const [c, h] = await Promise.all([
-      clientsApi.get(clientId!),
-      holdingsApi.list(clientId!),
-    ])
-    setClient(c.data)
-    setHoldings(h.data)
+  // Also run after every change, also a failed one. Gives the holdings, or null when they could not be read.
+  const load = useCallback(() => {
+    const mine = ++latestLoad.current // an older answer that arrives late is dropped
+    return Promise.all([clientsApi.get(clientId!), holdingsApi.list(clientId!)])
+      .then(([c, h]) => {
+        expectData(typeof c.data?.client_code === 'string' && Array.isArray(h.data))
+        if (mine === latestLoad.current) { setClient(c.data); setHoldings(h.data); setLoadError(null) }
+        return h.data
+      })
+      .catch((err) => {
+        if (mine === latestLoad.current) setLoadError({ message: errorMessage(err, UNREADABLE), gone: isNotFound(err) })
+        return null
+      })
+  }, [clientId])
+
+  useEffect(() => { load() }, [load])
+
+  const retry = () => {
+    setClient(null)
+    setLoadError(null)
+    load()
   }
-
-  useEffect(() => { load() }, [clientId])
 
   const createHolding = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (createBusy.current) return
+    createBusy.current = true
+    setCreating(true)
     setError('')
     try {
-      await holdingsApi.create(clientId!, {
+      const r = await holdingsApi.create(clientId!, {
         pfic_name: form.pfic_name,
         currency: 'USD',
         method: '1291',
         first_pfic_year: form.first_pfic_year ? parseInt(form.first_pfic_year) : undefined,
         reference_id: form.reference_id || undefined,
       })
+      expectData(typeof r.data?.id === 'string')
       setShowNew(false)
       setForm({ pfic_name: '', first_pfic_year: '', reference_id: '' })
-      load()
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to create holding')
+    } catch (err) {
+      setError(errorMessage(err, 'Failed to create holding'))
+    } finally {
+      await load()
+      createBusy.current = false
+      setCreating(false)
     }
   }
+
+  const remove = async (id: string) => expectData((await holdingsApi.delete(clientId!, id)).status === 204)
 
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
@@ -64,6 +92,7 @@ export default function ClientDetail() {
   const exitEditMode = () => {
     setEditMode(false)
     setSelected(new Set())
+    setProblem('')
   }
 
   const deleteSelected = async () => {
@@ -71,13 +100,18 @@ export default function ClientDetail() {
     const names = holdings.filter((h) => selected.has(h.id)).map((h) => h.pfic_name).join(', ')
     if (!confirm(`Delete ${selected.size} holding(s)?\n${names}\n\nThis will remove all associated transactions and calculations.`)) return
     setDeleting(true)
-    try {
-      await Promise.all([...selected].map((id) => holdingsApi.delete(clientId!, id)))
-      exitEditMode()
-      load()
-    } finally {
-      setDeleting(false)
+    setProblem('')
+    const ids = [...selected]
+    const results = await Promise.allSettled(ids.map(remove))
+    const now = await load()
+    // The reloaded list says what is gone, also when the answer to a delete was lost.
+    const failed = ids.filter((id, i) => (now ? now.some((h) => h.id === id) : results[i].status === 'rejected'))
+    if (failed.length === 0) exitEditMode()
+    else {
+      setSelected(new Set(failed))
+      setProblem(`${ids.length - failed.length} deleted, ${failed.length} could not be deleted.`)
     }
+    setDeleting(false)
   }
 
   const startRename = (e: React.MouseEvent, h: Holding) => {
@@ -87,27 +121,35 @@ export default function ClientDetail() {
   }
 
   const saveRename = async (h: Holding) => {
+    if (renameBusy.current.has(h.id)) return // Enter, then leaving the field, or Enter twice
     const val = renamingVal.trim()
     if (val && val !== h.pfic_name) {
+      renameBusy.current.add(h.id)
       try {
-        await holdingsApi.update(clientId!, h.id, { pfic_name: val })
-        load()
-      } catch (err: any) {
-        alert(err.response?.data?.detail || 'Rename failed')
+        const r = await holdingsApi.update(clientId!, h.id, { pfic_name: val })
+        expectData(typeof r.data?.id === 'string')
+      } catch (err) {
+        alert(errorMessage(err, 'Rename failed'))
       }
+      await load()
+      renameBusy.current.delete(h.id)
     }
-    setRenamingId(null)
+    setRenamingId((current) => (current === h.id ? null : current))
   }
 
   const saveClientRename = async () => {
+    if (renameBusy.current.has(clientId!)) return
     const val = clientNameVal.trim()
     if (val && client && val !== client.client_code) {
+      renameBusy.current.add(clientId!)
       try {
-        await clientsApi.update(clientId!, { client_code: val })
-        load()
-      } catch (err: any) {
-        alert(err.response?.data?.detail || 'Rename failed')
+        const r = await clientsApi.update(clientId!, { client_code: val })
+        expectData(typeof r.data?.id === 'string')
+      } catch (err) {
+        alert(errorMessage(err, 'Rename failed'))
       }
+      await load()
+      renameBusy.current.delete(clientId!)
     }
     setRenamingClient(false)
   }
@@ -115,8 +157,42 @@ export default function ClientDetail() {
   const deleteSingle = async (e: React.MouseEvent, h: Holding) => {
     e.stopPropagation()
     if (!confirm(`Delete holding "${h.pfic_name}"?\n\nThis will remove all associated transactions and calculations.`)) return
-    await holdingsApi.delete(clientId!, h.id)
-    load()
+    setProblem('')
+    let failure = ''
+    try {
+      await remove(h.id)
+    } catch (err) {
+      failure = errorMessage(err, `Could not delete ${h.pfic_name}`)
+    }
+    const now = await load()
+    if (failure && (!now || now.some((x) => x.id === h.id))) setProblem(failure)
+  }
+
+  if (loadError) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <header className="bg-white border-b border-slate-200 px-6 py-4">
+          <button onClick={() => nav('/')} className="text-slate-400 hover:text-slate-700 text-sm">← Dashboard</button>
+        </header>
+        <main className="max-w-4xl mx-auto px-6 py-8">
+          <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
+            {loadError.gone ? (
+              <>
+                <p className="text-slate-600">This client no longer exists.</p>
+                <Link to="/" className="inline-block mt-4 text-blue-600 text-sm hover:underline">← Back to clients</Link>
+              </>
+            ) : (
+              <>
+                <p role="alert" className="text-slate-600">Could not load this client. {loadError.message}</p>
+                <button onClick={retry} className="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700">
+                  Retry
+                </button>
+              </>
+            )}
+          </div>
+        </main>
+      </div>
+    )
   }
 
   if (!client) return <div className="p-8 text-slate-500">Loading…</div>
@@ -237,12 +313,14 @@ export default function ClientDetail() {
                 />
               </div>
               <p className="text-xs text-slate-400 self-center">Currency: USD (MVP)</p>
-              <button type="submit" className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700">Create</button>
+              <button type="submit" disabled={creating} className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700 disabled:opacity-50">Create</button>
               <button type="button" onClick={() => setShowNew(false)} className="text-sm text-slate-500">Cancel</button>
             </form>
             {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
           </div>
         )}
+
+        {problem && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">{problem}</div>}
 
         {holdings.length === 0 ? (
           <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
