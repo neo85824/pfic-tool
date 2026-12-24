@@ -1,0 +1,3 @@
+# What the tests need on top of the app (pytest is already pinned there).
+-r requirements.txt
+httpx==0.29.0

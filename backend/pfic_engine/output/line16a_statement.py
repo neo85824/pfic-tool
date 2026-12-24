@@ -13,6 +13,7 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable,
 )
 
+from pfic_engine.output import STALE_TEXT
 from pfic_engine.output._unicode import u
 
 DARK_BLUE  = colors.HexColor("#1A365D")
@@ -66,7 +67,7 @@ def _merged_year_results(deferred_tax_results):
     return merged
 
 
-def generate_line16a_statement(full_result: dict, holding_name: str, client_code: str) -> bytes:
+def generate_line16a_statement(full_result: dict, holding_name: str, client_code: str, stale: bool = False) -> bytes:
     buf = BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=letter,
@@ -88,6 +89,9 @@ def generate_line16a_statement(full_result: dict, holding_name: str, client_code
     merged     = _merged_year_results(deferred)
 
     story = []
+    if stale:
+        story.append(Paragraph(STALE_TEXT, ParagraphStyle(
+            "stale", parent=bold, textColor=colors.HexColor("#C0392B"), spaceAfter=8)))
 
     # ── Header ────────────────────────────────────────────────────────────────
     story.append(Paragraph("Form 8621 — Line 16a Attachment", title))

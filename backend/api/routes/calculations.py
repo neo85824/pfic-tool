@@ -2,7 +2,15 @@
 Calculation trigger and retrieval.
 POST /holdings/{id}/calculate  → runs §1291 engine, stores result
 GET  /holdings/{id}/calculations/{tax_year} → retrieve stored result
+
+A tax year is calculated from the transactions dated up to December 31 of that
+year (`rows_through`): what happens later belongs to later returns.
+
+A stored result carries a fingerprint of its inputs, so that it can say when
+they have changed since (`stale`).
 """
+import hashlib
+import json
 import logging
 import os
 import subprocess
@@ -39,6 +47,7 @@ logger = logging.getLogger(__name__)
 
 class HoldingContext(BaseModel):
     pfic_name: str
+    client_id: str
     client_code: str
     rates_through: date  # last day with a published IRS interest rate
 
@@ -50,7 +59,8 @@ def get_holding_info(
     user: User = Depends(get_current_user),
 ):
     h = _get_holding(holding_id, user, db)
-    return HoldingContext(pfic_name=h.pfic_name, client_code=h.client.client_code, rates_through=rates_through())
+    return HoldingContext(pfic_name=h.pfic_name, client_id=h.client_id, client_code=h.client.client_code,
+                          rates_through=rates_through())
 
 
 def _get_holding(holding_id: str, user: User, db: Session) -> PFICHolding:
@@ -77,6 +87,96 @@ def _engine_version() -> str:
         return "dev"
 
 
+def inputs_fingerprint(holding, txns) -> str:
+    """One hash of everything a calculation reads from the database. Notes and ids are not inputs.
+
+    Rows are ordered by what they say: a CSV import gives the same rows new ids.
+    """
+    def number(value):
+        return None if value is None else format(Decimal(str(value)).normalize(), "f")
+
+    rows = sorted(
+        ([t.txn_date.isoformat(), t.txn_type, number(t.units), number(t.total_value_usd)] for t in txns),
+        key=lambda row: [value or "" for value in row],
+    )
+    return hashlib.sha256(json.dumps([holding.first_pfic_year, rows]).encode()).hexdigest()
+
+
+def rows_through(txns, tax_year: int) -> list:
+    """The transactions a calculation of this tax year reads: none dated after it."""
+    return [t for t in txns if t.txn_date <= date(tax_year, 12, 31)]
+
+
+def current_inputs(db: Session, holding_id: str):
+    """The holding and transactions the database holds now, read past any objects already loaded."""
+    holding = db.execute(select(PFICHolding.first_pfic_year).where(PFICHolding.id == holding_id)).one()
+    txns = db.execute(select(
+        Transaction.txn_date, Transaction.txn_type, Transaction.units, Transaction.total_value_usd,
+    ).where(Transaction.holding_id == holding_id)).all()
+    return holding, txns
+
+
+def is_stale(full_result: Optional[dict], inputs, tax_year: int) -> Optional[bool]:
+    """Have the inputs changed since? `inputs` is what `current_inputs` returns.
+
+    None for a result saved before fingerprints: nobody can tell.
+    """
+    used = (full_result or {}).get("inputs_hash")
+    if used is None:
+        return None
+    holding, txns = inputs
+    if used == inputs_fingerprint(holding, rows_through(txns, tax_year)):
+        return False
+    # Earlier versions fingerprinted every row, later years included, and calculated with them:
+    # such a result is current only while all of those rows are as they were.
+    return used != inputs_fingerprint(holding, txns)
+
+
+def _in_utc(stored: Optional[datetime]) -> Optional[datetime]:
+    """The column holds UTC without saying so."""
+    return stored if stored is None or stored.tzinfo else stored.replace(tzinfo=timezone.utc)
+
+
+def _listed(items: list[str]) -> str:
+    shown = "; ".join(items[:3])
+    return shown if len(items) <= 3 else f"{shown} and {len(items) - 3} more"
+
+
+def left_out_notices(txns, lots, tax_year: int, excess: Decimal, first_pfic_year: int) -> list[dict]:
+    """Name the inputs the calculation does not use, where using them could change the result.
+
+    Changes no number.
+    """
+    found = []
+
+    def note(title, text):
+        found.append({"code": "ignored_input", "severity": "warning", "title": title, "text": text})
+
+    sales = [long_date(t.txn_date) for t in txns if t.txn_type == "sale" and t.txn_date.year == tax_year]
+    if sales:
+        note("Sale gain not calculated",
+             f"Sold on {_listed(sales)}. No gain or loss is figured. A gain is treated as an excess distribution "
+             "and is not in these numbers.")
+    # The years the 125% test reads: the tax year and the three before it.
+    returned = [f"{long_date(t.txn_date)} (${t.total_value_usd:,.2f})" for t in txns
+                if t.txn_type == "return_of_capital" and tax_year - 3 <= t.txn_date.year <= tax_year]
+    if returned:
+        note("Return of capital left out", f"Not counted as a distribution: {_listed(returned)}.")
+    if excess <= 0:
+        return found
+    reinvested = [long_date(t.txn_date) for t in txns
+                  if t.txn_type == "reinvestment" and (t.units or 0) > 0 and t.txn_date.year <= tax_year]
+    if reinvested:
+        note("Reinvested units left out",
+             f"Reinvested on {_listed(reinvested)}. The amounts count as distributions, but the units are not added "
+             "to the holding: they get no share of the excess distribution and no holding period of their own.")
+    if first_pfic_year > 1987 and any(lot.acquisition_date.year < first_pfic_year for lot in lots):
+        note("First PFIC year not used",
+             f"First PFIC year {first_pfic_year} is entered for this holding, but the calculation does not use it: "
+             f"the days before {first_pfic_year} are taxed like other PFIC years, not as ordinary income.")
+    return found
+
+
 class CalculateRequest(BaseModel):
     tax_year: Annotated[int, Field(ge=1987, le=2100)]
     marginal_rate_override: Optional[float] = None  # Not used in MVP (engine uses max rate)
@@ -95,6 +195,8 @@ class CalculationSummary(BaseModel):
     ordinary_income: Optional[float]
     grand_total: Optional[float]
     warnings: list[str]
+    stale: Optional[bool] = None  # the inputs have changed since; None if it cannot be told
+    calculated_at: Optional[datetime] = None  # when this result was calculated, in UTC
 
     class Config:
         from_attributes = True
@@ -127,6 +229,9 @@ def run_calculation(
     )
     if not txns:
         raise HTTPException(400, "No transactions found for this holding")
+    txns = rows_through(txns, tax_year)  # nothing below may see a later row
+    # Of the rows read here, which are the ones calculated with: they can change before the save.
+    inputs_hash = inputs_fingerprint(holding, txns)
 
     # Separate distributions and build lot tracker
     tracker = LotTracker(first_pfic_year=first_pfic_year)
@@ -225,7 +330,7 @@ def run_calculation(
     notices = []
     if excess > 0 and not all_deferred_results:
         notices.append({"code": "excess_without_units", "severity": "error", "title": "Excess distribution not allocated",
-                        "text": "Excess distribution found but no units are held after applying all sales, so it was not allocated. Check purchases and sales."})
+                        "text": f"Excess distribution found but no units are held after the sales up to December 31, {tax_year}, so it was not allocated. Check purchases and sales."})
     # Interest that stops before the return is due (April 15, or an earlier filing deadline) is interim.
     due = date(tax_year + 1, 4, 15)
     try:
@@ -235,6 +340,7 @@ def run_calculation(
     if excess > 0 and effective_interest_end < due:
         notices.append({"code": "interim_interest", "severity": "warning", "title": "Interim interest",
                         "text": f"Interest is calculated only through {long_date(effective_interest_end)}. IRS rates are published through {long_date(rates_through())}. Recalculate before filing."})
+    notices += left_out_notices(txns, tracker.lots, tax_year, excess, first_pfic_year)
 
     # Aggregate totals
     total_tax = sum(Decimal(d["total_deferred_tax"]) for d in all_deferred_results)
@@ -264,13 +370,15 @@ def run_calculation(
         "grand_total": str(grand_total),
         "warnings": warnings,
         "notices": notices,
+        "inputs_hash": inputs_hash,
     }
 
     # One row per holding and year: update it in place, and retry when another
     # request got there first.
     values = dict(method="1291", status="draft", engine_version=_engine_version(), total_excess_dist=float(excess),
                   additional_tax=float(total_tax), total_interest=float(total_interest), ordinary_income=float(total_ordinary),
-                  grand_total=float(grand_total), full_result=full_result, created_at=datetime.now(timezone.utc))
+                  grand_total=float(grand_total), full_result=full_result,
+                  created_at=datetime.now(timezone.utc).replace(tzinfo=None))  # UTC in any database time zone
     database_failed = False
     for attempt in range(3):
         try:
@@ -301,6 +409,8 @@ def run_calculation(
                 ordinary_income=calc.ordinary_income,
                 grand_total=calc.grand_total,
                 warnings=warnings,
+                stale=is_stale(full_result, current_inputs(db, holding_id), tax_year),
+                calculated_at=_in_utc(calc.created_at),
                 full_result=full_result,
             )
             db.commit()
@@ -323,6 +433,7 @@ def list_calculations(
 ):
     _get_holding(holding_id, user, db)
     calcs = db.query(Calculation).filter_by(holding_id=holding_id).order_by(Calculation.tax_year).all()
+    inputs = current_inputs(db, holding_id)
     return [
         CalculationSummary(
             id=c.id, tax_year=c.tax_year, method=c.method, status=c.status,
@@ -330,6 +441,8 @@ def list_calculations(
             additional_tax=c.additional_tax, total_interest=c.total_interest,
             ordinary_income=c.ordinary_income, grand_total=c.grand_total,
             warnings=c.full_result.get("warnings", []) if c.full_result else [],
+            stale=is_stale(c.full_result, inputs, c.tax_year),
+            calculated_at=_in_utc(c.created_at),
         )
         for c in calcs
     ]
@@ -352,5 +465,7 @@ def get_calculation(
         additional_tax=c.additional_tax, total_interest=c.total_interest,
         ordinary_income=c.ordinary_income, grand_total=c.grand_total,
         warnings=c.full_result.get("warnings", []) if c.full_result else [],
+        stale=is_stale(c.full_result, current_inputs(db, holding_id), c.tax_year),
+        calculated_at=_in_utc(c.created_at),
         full_result=c.full_result or {},
     )

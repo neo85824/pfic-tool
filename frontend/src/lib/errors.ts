@@ -22,8 +22,12 @@ function fromDetail(detail: unknown): string | null {
   return null
 }
 
-export const SERVER_SILENT =
-  'The server did not answer. After a quiet period it can take up to a minute to start. Try again shortly.'
+const WAKING = 'After a quiet period it can take up to a minute to start.'
+
+export const SERVER_SILENT = `The server did not answer. ${WAKING} Try again shortly.`
+
+/** While a request is still out. */
+export const SERVER_SLOW = `The server has not answered yet. ${WAKING}`
 
 /** For a change that was sent and not answered: nobody knows whether it was carried out. */
 export const NO_ANSWER_SAVE = 'No answer from the server. It may still have been saved: check the list before trying again.'

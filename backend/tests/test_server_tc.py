@@ -223,7 +223,7 @@ def test_tc01_interest_start_2020_is_covid():
 
 
 def test_tc01_interest_end_2021_is_7503():
-    """Tax year 2021 return due = 2022-04-18 (§7503: Apr 15 is Saturday)."""
+    """Tax year 2021 return due = 2022-04-18 (§7503: Apr 15, 2022 was a holiday in D.C., a Friday)."""
     r = run_pipeline(
         purchases=[(date(2020, 1, 1), D("1000"))],
         distributions_by_year={2020: D("500"), 2021: D("2000")},
@@ -490,14 +490,14 @@ def test_export_tc_main_summary():
 
     assert approx(s["15e(2) — Excess distribution"], "1660.21", "0.02"), \
         f"Excess: {s['15e(2) — Excess distribution']}"
-    assert approx(s["15e(1) — Non-excess ordinary income (Line 16b)"], "823.24", "0.02"), \
-        f"Non-excess: {s['15e(1) — Non-excess ordinary income (Line 16b)']}"
-    assert approx(s["16c — Additional tax (prior PFIC years)"], "140.72", "0.05"), \
-        f"Tax: {s['16c — Additional tax (prior PFIC years)']}"
+    assert approx(s["Non-excess ordinary income (no Part V line)"], "823.24", "0.02"), \
+        f"Non-excess: {s['Non-excess ordinary income (no Part V line)']}"
+    assert approx(s["16c — Increase in tax before credits (prior PFIC years)"], "140.72", "0.05"), \
+        f"Tax: {s['16c — Increase in tax before credits (prior PFIC years)']}"
     assert approx(s["16f — §6621 interest"], "8.19", "0.05"), \
         f"Interest: {s['16f — §6621 interest']}"
-    assert approx(s["16c + 16f — Grand total additional liability"], "148.90", "0.10"), \
-        f"Grand total: {s['16c + 16f — Grand total additional liability']}"
+    assert approx(s["Grand total additional liability (tax plus interest)"], "148.90", "0.10"), \
+        f"Grand total: {s['Grand total additional liability (tax plus interest)']}"
 
 
 def test_export_tc04_zero_tax_in_excel():
@@ -508,10 +508,10 @@ def test_export_tc04_zero_tax_in_excel():
         tax_year=2022,
     )
     s = excel_summary(r["full_result"], "TC-04", "TEST")
-    assert approx(s.get("16c — Additional tax (prior PFIC years)", 0), "0", "0.01"), \
-        f"Expected $0 tax, got {s.get('16c — Additional tax (prior PFIC years)')}"
-    assert approx(s.get("16f — §6621 interest", 0), "0", "0.01"), \
-        f"Expected $0 interest, got {s.get('16f — §6621 interest')}"
+    assert approx(s["16c — Increase in tax before credits (prior PFIC years)"], "0", "0.01"), \
+        f"Expected $0 tax, got {s['16c — Increase in tax before credits (prior PFIC years)']}"
+    assert approx(s["16f — §6621 interest"], "0", "0.01"), \
+        f"Expected $0 interest, got {s['16f — §6621 interest']}"
 
 
 def test_export_tc07_full_excess_in_excel():
@@ -524,8 +524,8 @@ def test_export_tc07_full_excess_in_excel():
     s = excel_summary(r["full_result"], "TC-07", "TEST")
     assert approx(s["15e(2) — Excess distribution"], "3000.00", "0.02"), \
         f"Excess: {s['15e(2) — Excess distribution']}"
-    assert approx(s.get("15e(1) — Non-excess ordinary income", 0), "0", "0.01"), \
-        f"Non-excess should be 0, got {s.get('15e(1) — Non-excess ordinary income')}"
+    assert approx(s["Non-excess ordinary income (no Part V line)"], "0", "0.01"), \
+        f"Non-excess should be 0, got {s['Non-excess ordinary income (no Part V line)']}"
 
 
 def test_export_tc06_pre_pfic_in_excel():
@@ -537,7 +537,7 @@ def test_export_tc06_pre_pfic_in_excel():
     )
     s = excel_summary(r["full_result"], "TC-06", "TEST")
     assert approx(s["15e(2) — Excess distribution"], "14000.00", "0.02")
-    assert s["16c — Additional tax (prior PFIC years)"] > 0, "Expected non-zero deferred tax"
+    assert s["16c — Increase in tax before credits (prior PFIC years)"] > 0, "Expected non-zero deferred tax"
     assert s["16f — §6621 interest"] > 0, "Expected non-zero interest"
 
 
@@ -590,11 +590,11 @@ def test_export_matches_fe_display_values():
         fe_ordinary = float(r["non_excess_ordinary"])  # non-excess portion shown in FE
 
         # What the Excel shows (parsed from Summary sheet)
-        xl_excess   = s.get("15e(2) — Excess distribution", 0) or 0
-        xl_tax      = s.get("16c — Additional tax (prior PFIC years)", 0) or 0
-        xl_interest = s.get("16f — §6621 interest", 0) or 0
-        xl_grand    = s.get("16c + 16f — Grand total additional liability", 0) or 0
-        xl_ordinary = s.get("15e(1) — Non-excess ordinary income (Line 16b)", 0) or 0
+        xl_excess   = s["15e(2) — Excess distribution"] or 0
+        xl_tax      = s["16c — Increase in tax before credits (prior PFIC years)"] or 0
+        xl_interest = s["16f — §6621 interest"] or 0
+        xl_grand    = s["Grand total additional liability (tax plus interest)"] or 0
+        xl_ordinary = s["Non-excess ordinary income (no Part V line)"] or 0
 
         tol = 0.02
         assert abs(fe_excess   - xl_excess)   <= tol, f"{label} excess: FE={fe_excess} XL={xl_excess}"
@@ -614,9 +614,9 @@ def test_export_excel_grand_total_equals_tax_plus_interest():
     for purchases, dists, yr in cases:
         r = run_pipeline(purchases, dists, yr)
         s = excel_summary(r["full_result"])
-        tax = D(str(s.get("16c — Additional tax (prior PFIC years)", 0) or 0))
-        interest = D(str(s.get("16f — §6621 interest", 0) or 0))
-        grand = D(str(s.get("16c + 16f — Grand total additional liability", 0) or 0))
+        tax = D(str(s["16c — Increase in tax before credits (prior PFIC years)"] or 0))
+        interest = D(str(s["16f — §6621 interest"] or 0))
+        grand = D(str(s["Grand total additional liability (tax plus interest)"] or 0))
         assert approx(grand, tax + interest, "0.02"), \
             f"Grand total {grand} != tax {tax} + interest {interest}"
 
@@ -839,7 +839,7 @@ def test_unicode_helper_cjk_wraps_font_tag():
     result = u("貝萊德環球")
     assert "貝萊德環球" in result          # original text preserved
     assert "<font" in result               # wrapped in font tag for reportlab
-    assert safe_filename("PILAN YIN-貝萊德") == "PILAN_YIN-"  # ASCII-safe
+    assert safe_filename("SAMPLE CLIENT-測試基金") == "SAMPLE_CLIENT-"  # ASCII-safe
 
 
 def test_pdf_workpaper_cjk_name():

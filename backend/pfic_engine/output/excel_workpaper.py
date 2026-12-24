@@ -15,6 +15,8 @@ from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
+from pfic_engine.output import STALE_TEXT
+
 
 # ── Palette ──────────────────────────────────────────────────────────────────
 DARK_BLUE   = "1A365D"
@@ -112,10 +114,10 @@ def _merged_year_results(deferred_tax_results):
 
 # ── Sheet 1: Summary ──────────────────────────────────────────────────────────
 
-def _sheet_summary(wb, full_result, holding_name, client_code):
+def _sheet_summary(wb, full_result, holding_name, client_code, stale=False):
     ws = wb.active
     ws.title = "Summary"
-    ws.column_dimensions["A"].width = 36
+    ws.column_dimensions["A"].width = 60
     ws.column_dimensions["B"].width = 18
 
     tax_year = full_result.get("tax_year", "")
@@ -129,6 +131,13 @@ def _sheet_summary(wb, full_result, holding_name, client_code):
     ordinary  = _D(full_result.get("total_ordinary_income", "0"))
 
     r = 1
+    if stale:
+        c = ws.cell(r, 1, STALE_TEXT)
+        c.font = Font(bold=True, size=10, color=RED_TEXT)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.merge_cells(f"A{r}:B{r}")
+        ws.row_dimensions[r].height = 28
+        r += 1
     ws.cell(r, 1, "PFIC Form 8621 — Calculation Workpaper").font = Font(bold=True, size=13, color=DARK_BLUE)
     ws.merge_cells(f"A{r}:B{r}")
     r += 1
@@ -159,11 +168,11 @@ def _sheet_summary(wb, full_result, holding_name, client_code):
     ws.cell(r, 2).alignment = Alignment(horizontal="right"); r += 1
 
     test_rows = [
-        ("Current year distribution (15c)", cur_dist, WHITE),
-        ("Prior 3-year average (15b)", prior_avg, WHITE),
-        ("Benchmark — 125% threshold", prior_avg * Decimal("1.25"), GREY),
+        ("Current year distribution (15a)", cur_dist, WHITE),
+        ("Prior 3-year average (15c)", prior_avg, WHITE),
+        ("Benchmark — 125% threshold (15d)", prior_avg * Decimal("1.25"), GREY),
         ("Excess distribution (15e(2))", excess, ORANGE_BG),
-        ("Non-excess ordinary income (15e(1))", non_excess, WHITE),
+        ("Non-excess ordinary income (no Part V line)", non_excess, WHITE),
     ]
     for label, val, bg in test_rows:
         _text(ws, r, 1, label)
@@ -181,12 +190,12 @@ def _sheet_summary(wb, full_result, holding_name, client_code):
     ws.cell(r, 2).alignment = Alignment(horizontal="right"); r += 1
 
     pv_rows = [
-        ("15e(1) — Non-excess ordinary income (Line 16b)", non_excess, WHITE),
+        ("Non-excess ordinary income (no Part V line)", non_excess, WHITE),
         ("15e(2) — Excess distribution", excess, WHITE),
-        ("16c — Additional tax (prior PFIC years)", total_tax, WHITE),
+        ("16c — Increase in tax before credits (prior PFIC years)", total_tax, WHITE),
         ("16f — §6621 interest", total_int, WHITE),
-        ("16c + 16f — Grand total additional liability", grand, ORANGE_BG),
-        ("16b — Total ordinary income (pre-PFIC + current year)", ordinary, GREY),
+        ("Grand total additional liability (tax plus interest)", grand, ORANGE_BG),
+        ("Total ordinary income (non-excess, current year, pre-PFIC)", ordinary, GREY),
     ]
     for label, val, bg in pv_rows:
         bold = bg == ORANGE_BG
@@ -411,10 +420,10 @@ def _sheet_daily_allocation(wb, full_result):
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
-def generate_workpapers(full_result: dict, holding_name: str, client_code: str) -> bytes:
+def generate_workpapers(full_result: dict, holding_name: str, client_code: str, stale: bool = False) -> bytes:
     holding_name, client_code = (ILLEGAL_CHARACTERS_RE.sub("", str(x or "")) for x in (holding_name, client_code))
     wb = openpyxl.Workbook()
-    _sheet_summary(wb, full_result, holding_name, client_code)
+    _sheet_summary(wb, full_result, holding_name, client_code, stale)
     _sheet_lot_summary(wb, full_result)
     _sheet_year_allocation(wb, full_result)
     _sheet_interest_detail(wb, full_result)

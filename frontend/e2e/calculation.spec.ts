@@ -76,10 +76,12 @@ test.describe('results', () => {
 
   // name, data, tax year, interest date (null: leave the default), grand total on screen
   const cases = [
-    ['one lot (CINDY)', CINDY, 2022, '2023-04-18', 281.01],
-    ['one lot, interest to a later date', CINDY, 2022, '2026-10-14', 362.46],
-    ['several lots after a FIFO sale', MULTI_LOT, 2022, '2023-04-18', 3440.37],
-    ['days before 1987', PRE_1987, 1998, '1999-04-15', 3182.25],
+    // Totals with the published rates: 2020 Q2 at 5% (Rev. Rul. 2020-07), and for the lot held since 1984
+    // also the 1987 top rate and the 1987-1989 due dates (Form 8621 and Form 1040 instructions).
+    ['one lot (CINDY)', CINDY, 2022, '2023-04-18', 281.81],
+    ['one lot, interest to a later date', CINDY, 2022, '2026-10-14', 363.5],
+    ['several lots after a FIFO sale', MULTI_LOT, 2022, '2023-04-18', 3451.3],
+    ['days before 1987', PRE_1987, 1998, '1999-04-15', 3193.26],
     ['no excess distribution', CINDY, 2023, '2024-04-15', 0],
   ] as const
 
@@ -155,13 +157,13 @@ test.describe('results', () => {
     await app.interestDate.fill('2023-04-18')
     await app.calculate()
     await expect(app.text(detail)).toBeHidden()
-    expect((await app.results()).summary.grandTotal).toBe(281.01)
+    expect((await app.results()).summary.grandTotal).toBe(281.81) // 2020 Q2 rate corrected: was 281.01
   })
 
   test('a second run replaces the first', async ({ app, api }) => {
     const id = await api.addHolding(await api.addClient('CINDY'), 'BOT Fund', CINDY)
     await app.openHolding(id)
-    for (const [year, end, total] of [['2022', '2023-04-18', 281.01], ['2021', '2022-04-18', 1058.83], ['2022', '2026-10-14', 362.46]] as const) {
+    for (const [year, end, total] of [['2022', '2023-04-18', 281.81], ['2021', '2022-04-18', 1062.34], ['2022', '2026-10-14', 363.5]] as const) {
       await app.goToStep(1)
       await app.taxYear.fill(year)
       await app.goToStep(3)
@@ -169,8 +171,8 @@ test.describe('results', () => {
       await app.calculate()
       expect((await app.results()).summary.grandTotal).toBe(total)
     }
-    expect((await api.calculation(id, 2022)).grand_total).toBe(362.46)
-    expect((await api.calculation(id, 2021)).grand_total).toBe(1058.83)
+    expect((await api.calculation(id, 2022)).grand_total).toBe(363.5)
+    expect((await api.calculation(id, 2021)).grand_total).toBe(1062.34)
   })
 })
 
@@ -359,6 +361,17 @@ test.describe('notices about a result', () => {
     await expect(app.noticeBox('Excess distribution not allocated')).toHaveText(/no units are held/)
     await app.goToStep(5)
     await expect(app.notice('Excess distribution not allocated')).toBeVisible()
+  })
+
+  test('a sale that the calculation does not figure is named on the results and before export', async ({ app, api }) => {
+    const sold = { firstYear: CINDY.firstYear, txns: [...CINDY.txns, { date: '2022-06-30', type: 'sale' as const, units: 1, amount: 50 }] }
+    await app.openHolding(await api.addHolding(await api.addClient('CINDY'), 'BOT Fund', sold))
+    await app.taxYear.fill('2022')
+    await app.goToStep(3)
+    await app.calculate()
+    await expect(app.noticeBox('Sale gain not calculated')).toHaveText(/Sold on June 30, 2022\. No gain or loss is figured/)
+    await app.goToStep(5)
+    await expect(app.notice('Sale gain not calculated')).toBeVisible()
   })
 
   test('a typed date before the due date is explained where it is typed', async ({ app, api }) => {

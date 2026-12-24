@@ -1,15 +1,35 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom'
 import { clientsApi, holdingsApi, type Client, type Holding } from '../api'
 import { errorMessage, expectData, isNotFound, UNREADABLE } from '../lib/errors'
+import { plural } from '../lib/format'
+import { useMediaQuery } from '../lib/useMediaQuery'
+import Button, { IconButton } from '../ui/Button'
+import EmptyState from '../ui/EmptyState'
+import { TextField } from '../ui/Field'
+import Notice from '../ui/Notice'
+import Table from '../ui/Table'
+import ConfirmDelete, { type Deletion } from './records/ConfirmDelete'
+import FundCells, { FundHeads, Steps } from './records/FundCells'
+import PageHeader from './records/PageHeader'
+import RecordName from './records/RecordName'
+import { useFundStates } from './records/useFundStates'
+import HeaderLinks from './workspace/HeaderLinks'
+import Methodology from './workspace/Methodology'
 
-
+/** One page per client: nothing typed or selected is carried to another. */
 export default function ClientDetail() {
   const { clientId } = useParams<{ clientId: string }>()
+  return <ClientPage key={clientId} clientId={clientId} />
+}
+
+function ClientPage({ clientId }: { clientId: string | undefined }) {
   const nav = useNavigate()
+  const location = useLocation()
   const [client, setClient] = useState<Client | null>(null)
   const [holdings, setHoldings] = useState<Holding[]>([])
-  const [showNew, setShowNew] = useState(false)
+  // "Add a fund" on the list of clients arrives here with the form open.
+  const [showNew, setShowNew] = useState(() => location.state?.add === true)
   const [form, setForm] = useState({ pfic_name: '', first_pfic_year: '', reference_id: '' })
   const [error, setError] = useState('')
   const [editMode, setEditMode] = useState(false)
@@ -21,10 +41,20 @@ export default function ClientDetail() {
   const [clientNameVal, setClientNameVal] = useState('')
   const [loadError, setLoadError] = useState<{ message: string; gone: boolean } | null>(null)
   const [problem, setProblem] = useState('') // a delete that did not work
+  const [asking, setAsking] = useState<Deletion | null>(null) // the delete waiting for a yes
+  const [showMethodology, setShowMethodology] = useState(false)
+  const links = useMediaQuery('(min-width: 761px)')
   const latestLoad = useRef(0)
   const createBusy = useRef(false)
   const [creating, setCreating] = useState(false)
   const renameBusy = useRef(new Set<string>())
+  const newButton = useRef<HTMLButtonElement>(null)
+  const { states, retry: retryFund } = useFundStates(holdings.map((h) => h.id))
+
+  // Asked once: coming back to this page later does not open the form again.
+  useEffect(() => {
+    if (location.state?.add) nav(location.pathname, { replace: true, state: null })
+  }, [location, nav])
 
   // Also run after every change, also a failed one. Gives the holdings, or null when they could not be read.
   const load = useCallback(() => {
@@ -66,6 +96,7 @@ export default function ClientDetail() {
       expectData(typeof r.data?.id === 'string')
       setShowNew(false)
       setForm({ pfic_name: '', first_pfic_year: '', reference_id: '' })
+      requestAnimationFrame(() => newButton.current?.focus())
     } catch (err) {
       setError(errorMessage(err, 'Failed to create holding'))
     } finally {
@@ -80,13 +111,16 @@ export default function ClientDetail() {
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
       const next = new Set(prev)
-      next.has(id) ? next.delete(id) : next.add(id)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
       return next
     })
   }
 
+  const chosen = holdings.filter((h) => selected.has(h.id))
+
   const toggleAll = () => {
-    setSelected(selected.size === holdings.length ? new Set() : new Set(holdings.map((h) => h.id)))
+    setSelected(chosen.length === holdings.length ? new Set() : new Set(holdings.map((h) => h.id)))
   }
 
   const exitEditMode = () => {
@@ -95,13 +129,29 @@ export default function ClientDetail() {
     setProblem('')
   }
 
-  const deleteSelected = async () => {
-    if (selected.size === 0) return
-    const names = holdings.filter((h) => selected.has(h.id)).map((h) => h.pfic_name).join(', ')
-    if (!confirm(`Delete ${selected.size} holding(s)?\n${names}\n\nThis will remove all associated transactions and calculations.`)) return
+  // Focus was on something that is gone: give it a place.
+  const keepFocus = () => requestAnimationFrame(() => {
+    if (document.activeElement === document.body) newButton.current?.focus()
+  })
+
+  const askSelected = () => setAsking({
+    ids: chosen.map((h) => h.id),
+    title: `Delete ${chosen.length} holding(s)?`,
+    names: chosen.map((h) => h.pfic_name).join(', '),
+    consequence: 'This will remove all associated transactions and calculations.',
+    confirm: `Delete ${plural(chosen.length, 'holding')}`,
+  })
+
+  const askSingle = (h: Holding) => setAsking({
+    ids: [h.id],
+    title: `Delete holding "${h.pfic_name}"?`,
+    consequence: 'This will remove all associated transactions and calculations.',
+    confirm: 'Delete holding',
+  })
+
+  const deleteSelected = async (ids: string[]) => {
     setDeleting(true)
     setProblem('')
-    const ids = [...selected]
     const results = await Promise.allSettled(ids.map(remove))
     const now = await load()
     // The reloaded list says what is gone, also when the answer to a delete was lost.
@@ -112,10 +162,10 @@ export default function ClientDetail() {
       setProblem(`${ids.length - failed.length} deleted, ${failed.length} could not be deleted.`)
     }
     setDeleting(false)
+    keepFocus()
   }
 
-  const startRename = (e: React.MouseEvent, h: Holding) => {
-    e.stopPropagation()
+  const startRename = (h: Holding) => {
     setRenamingId(h.id)
     setRenamingVal(h.pfic_name)
   }
@@ -154,263 +204,209 @@ export default function ClientDetail() {
     setRenamingClient(false)
   }
 
-  const deleteSingle = async (e: React.MouseEvent, h: Holding) => {
-    e.stopPropagation()
-    if (!confirm(`Delete holding "${h.pfic_name}"?\n\nThis will remove all associated transactions and calculations.`)) return
+  const deleteSingle = async (id: string) => {
+    const name = holdings.find((h) => h.id === id)?.pfic_name ?? 'the holding'
     setProblem('')
     let failure = ''
     try {
-      await remove(h.id)
+      await remove(id)
     } catch (err) {
-      failure = errorMessage(err, `Could not delete ${h.pfic_name}`)
+      failure = errorMessage(err, `Could not delete ${name}`)
     }
     const now = await load()
-    if (failure && (!now || now.some((x) => x.id === h.id))) setProblem(failure)
+    if (failure && (!now || now.some((x) => x.id === id))) setProblem(failure)
+    keepFocus()
   }
 
-  if (loadError) {
-    return (
-      <div className="min-h-screen bg-slate-50">
-        <header className="bg-white border-b border-slate-200 px-6 py-4">
-          <button onClick={() => nav('/')} className="text-slate-400 hover:text-slate-700 text-sm">← Dashboard</button>
-        </header>
-        <main className="max-w-4xl mx-auto px-6 py-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
-            {loadError.gone ? (
-              <>
-                <p className="text-slate-600">This client no longer exists.</p>
-                <Link to="/" className="inline-block mt-4 text-blue-600 text-sm hover:underline">← Back to clients</Link>
-              </>
-            ) : (
-              <>
-                <p role="alert" className="text-slate-600">Could not load this client. {loadError.message}</p>
-                <button onClick={retry} className="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700">
-                  Retry
-                </button>
-              </>
-            )}
-          </div>
-        </main>
-      </div>
-    )
+  const confirmed = ({ ids }: Deletion) => {
+    setAsking(null)
+    if (editMode) deleteSelected(ids)
+    else deleteSingle(ids[0])
   }
 
-  if (!client) return <div className="p-8 text-slate-500">Loading…</div>
+  const closeNew = () => {
+    setShowNew(false)
+    requestAnimationFrame(() => newButton.current?.focus())
+  }
 
-  return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center gap-4">
-        <button onClick={() => nav('/')} className="text-slate-400 hover:text-slate-700 text-sm shrink-0">← Dashboard</button>
-        <div className="group flex items-center gap-2 flex-1">
+  // The client's own name, renamed in place like a record's.
+  const pencil = useRef<HTMLButtonElement>(null)
+  const returnFocus = useRef(false)
+  useEffect(() => {
+    if (renamingClient || !returnFocus.current) return
+    returnFocus.current = false
+    pencil.current?.focus()
+  }, [renamingClient])
+
+  const header = (
+    <>
+      <Link to="/" className="crumb">Clients</Link>
+      {client && !loadError && (
+        <>
+          <i aria-hidden="true" />
           {renamingClient ? (
             <input
               autoFocus
+              className="in rename"
+              aria-label={`New name for ${client.client_code}`}
               value={clientNameVal}
               onChange={(e) => setClientNameVal(e.target.value)}
               onBlur={saveClientRename}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') saveClientRename()
-                if (e.key === 'Escape') setRenamingClient(false)
+                if (e.nativeEvent.isComposing) return
+                if (e.key === 'Enter') { returnFocus.current = true; saveClientRename() }
+                if (e.key === 'Escape') { returnFocus.current = true; setRenamingClient(false) }
               }}
-              className="border border-blue-400 rounded px-2 py-0.5 text-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           ) : (
             <>
-              <h1 className="text-xl font-bold text-slate-800">{client.client_code}</h1>
-              <button
-                onClick={() => { setRenamingClient(true); setClientNameVal(client.client_code) }}
-                className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-blue-600 p-1 rounded transition-all"
-                title="Rename client"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-                </svg>
-              </button>
+              <h1>{client.client_code}</h1>
+              <IconButton ref={pencil} icon="pen" label={`Rename ${client.client_code}`} title="Rename client"
+                onClick={() => { setRenamingClient(true); setClientNameVal(client.client_code) }} />
             </>
           )}
-          {client.tax_year_start && <p className="text-xs text-slate-500">First year: {client.tax_year_start}</p>}
-        </div>
-        <Link
-          to="/manual"
-          className="text-sm text-slate-500 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-300 transition-colors shrink-0"
-        >
-          User Manual
-        </Link>
-      </header>
+        </>
+      )}
+    </>
+  )
 
-      <main className="max-w-4xl mx-auto px-6 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-slate-800">PFIC Holdings</h2>
-          <div className="flex items-center gap-2">
-            {editMode ? (
-              <>
-                <button
-                  onClick={deleteSelected}
-                  disabled={selected.size === 0 || deleting}
-                  className="bg-red-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-red-700 disabled:opacity-40"
-                >
-                  {deleting ? 'Deleting…' : `Delete${selected.size > 0 ? ` (${selected.size})` : ''}`}
-                </button>
-                <button
-                  onClick={exitEditMode}
-                  className="text-sm text-slate-600 px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-100"
-                >
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <>
-                {holdings.length > 0 && (
-                  <button
-                    onClick={() => setEditMode(true)}
-                    className="text-sm text-slate-600 px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-100"
-                  >
-                    Edit
-                  </button>
-                )}
-                <button
-                  onClick={() => setShowNew(true)}
-                  className="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700"
-                >
-                  + New PFIC
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        {showNew && (
-          <div className="bg-white rounded-xl border border-slate-200 p-5 mb-6">
-            <h3 className="font-medium text-slate-800 mb-4">New PFIC Holding</h3>
-            <form onSubmit={createHolding} className="flex gap-3 flex-wrap items-end">
-              <div>
-                <label className="block text-xs text-slate-600 mb-1">PFIC Name *</label>
-                <input
-                  value={form.pfic_name}
-                  onChange={(e) => setForm({ ...form, pfic_name: e.target.value })}
-                  className="border border-slate-300 rounded px-3 py-1.5 text-sm w-56"
-                  placeholder="e.g. Vanguard FTSE All-World"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-slate-600 mb-1">First PFIC Year</label>
-                <input
-                  type="number"
-                  value={form.first_pfic_year}
-                  onChange={(e) => setForm({ ...form, first_pfic_year: e.target.value })}
-                  className="border border-slate-300 rounded px-3 py-1.5 text-sm w-28"
-                  placeholder="e.g. 2018"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-slate-600 mb-1">IRS Reference ID</label>
-                <input
-                  value={form.reference_id}
-                  onChange={(e) => setForm({ ...form, reference_id: e.target.value })}
-                  className="border border-slate-300 rounded px-3 py-1.5 text-sm w-36"
-                  placeholder="optional"
-                />
-              </div>
-              <p className="text-xs text-slate-400 self-center">Currency: USD (MVP)</p>
-              <button type="submit" disabled={creating} className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700 disabled:opacity-50">Create</button>
-              <button type="button" onClick={() => setShowNew(false)} className="text-sm text-slate-500">Cancel</button>
-            </form>
-            {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
-          </div>
-        )}
-
-        {problem && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">{problem}</div>}
-
-        {holdings.length === 0 ? (
-          <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
-            <p className="text-slate-500">No PFIC holdings yet for this client.</p>
-          </div>
-        ) : (
-          <>
-            {editMode && (
-              <div className="flex items-center gap-2 mb-3 px-1">
-                <input
-                  type="checkbox"
-                  checked={selected.size === holdings.length}
-                  onChange={toggleAll}
-                  className="w-4 h-4 accent-blue-600"
-                />
-                <span className="text-xs text-slate-500">Select all</span>
-              </div>
-            )}
-            <div className="space-y-2">
-              {holdings.map((h) => (
-                <div
-                  key={h.id}
-                  onClick={() => {
-                    if (renamingId === h.id) return
-                    editMode ? toggleSelect(h.id) : nav(`/holdings/${h.id}`)
-                  }}
-                  className={`group bg-white rounded-xl border px-5 py-4 flex items-center gap-3 cursor-pointer transition-all
-                    ${editMode && selected.has(h.id)
-                      ? 'border-red-300 bg-red-50'
-                      : 'border-slate-200 hover:border-blue-400 hover:shadow-sm'}`}
-                >
-                  {editMode && (
-                    <input
-                      type="checkbox"
-                      checked={selected.has(h.id)}
-                      onChange={() => toggleSelect(h.id)}
-                      onClick={(e) => e.stopPropagation()}
-                      className="w-4 h-4 accent-blue-600 shrink-0"
-                    />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    {renamingId === h.id ? (
-                      <input
-                        autoFocus
-                        value={renamingVal}
-                        onChange={(e) => setRenamingVal(e.target.value)}
-                        onBlur={() => saveRename(h)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') saveRename(h)
-                          if (e.key === 'Escape') setRenamingId(null)
-                        }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="border border-blue-400 rounded px-2 py-0.5 text-sm font-medium text-slate-800 w-full focus:outline-none focus:ring-2 focus:ring-blue-300"
-                      />
-                    ) : (
-                      <p className="font-medium text-slate-800">{h.pfic_name}</p>
-                    )}
-                    <p className="text-xs text-slate-500">
-                      {h.currency} · §{h.method} · {h.first_pfic_year ? `First PFIC year: ${h.first_pfic_year}` : 'First PFIC year: not set'}
-                    </p>
-                  </div>
-                  {editMode ? null : (
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all">
-                      <button
-                        onClick={(e) => startRename(e, h)}
-                        className="text-slate-400 hover:text-blue-600 p-1 rounded"
-                        title="Rename holding"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                          <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-                        </svg>
-                      </button>
-                      <button
-                        onClick={(e) => deleteSingle(e, h)}
-                        className="text-slate-400 hover:text-red-600 p-1 rounded"
-                        title="Delete holding"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 112 0v6a1 1 0 11-2 0V8z" clipRule="evenodd" />
-                        </svg>
-                      </button>
-                    </div>
-                  )}
-                  {!editMode && <span className="text-slate-400 text-lg">→</span>}
-                </div>
-              ))}
-            </div>
-          </>
+  const page = (children: React.ReactNode) => (
+    <div className="rc">
+      <PageHeader links={links} onMethodology={() => setShowMethodology(true)}>{header}</PageHeader>
+      {showMethodology && <Methodology onClose={() => setShowMethodology(false)} />}
+      {asking && <ConfirmDelete {...asking} onKeep={() => setAsking(null)} onDelete={() => confirmed(asking)} />}
+      <main className="rc-main mx-auto">
+        {children}
+        {!links && (
+          <footer className="foot-links">
+            <HeaderLinks onMethodology={() => setShowMethodology(true)} />
+          </footer>
         )}
       </main>
     </div>
+  )
+
+  if (loadError) {
+    return page(
+      <div className="empty">
+        {loadError.gone ? (
+          <>
+            <p>This client no longer exists.</p>
+            <Link to="/" className="lk mt-4">← Back to clients</Link>
+          </>
+        ) : (
+          <>
+            <p role="alert">Could not load this client. {loadError.message}</p>
+            <Button variant="primary" className="mt-4" onClick={retry}>Retry</Button>
+          </>
+        )}
+      </div>,
+    )
+  }
+
+  if (!client) return page(<p className="sub">Loading…</p>)
+
+  return page(
+    <>
+      <div className="rc-top">
+        <div>
+          <h2 className="h1">PFIC Holdings</h2>
+          {client.tax_year_start && <p className="sub">First year: {client.tax_year_start}</p>}
+        </div>
+        <div className="acts">
+          {editMode ? (
+            <>
+              <Button variant="danger-solid" onClick={askSelected} disabled={chosen.length === 0 || deleting}>
+                {deleting ? 'Deleting…' : `Delete${chosen.length > 0 ? ` (${chosen.length})` : ''}`}
+              </Button>
+              <Button onClick={exitEditMode}>Cancel</Button>
+            </>
+          ) : (
+            <>
+              {holdings.length > 0 && <Button onClick={() => setEditMode(true)}>Edit</Button>}
+              <Button ref={newButton} variant="primary" onClick={() => setShowNew(true)}>+ New PFIC</Button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {showNew && (
+        <div className="rc-new">
+          <h2 className="h2">New PFIC Holding</h2>
+          <form onSubmit={createHolding}>
+            <TextField label="PFIC Name *" value={form.pfic_name} placeholder="e.g. Vanguard FTSE All-World" required
+              autoFocus onChange={(e) => setForm({ ...form, pfic_name: e.target.value })} />
+            <TextField label="First PFIC Year" type="number" value={form.first_pfic_year} placeholder="e.g. 2018"
+              fieldClass="short" onChange={(e) => setForm({ ...form, first_pfic_year: e.target.value })} />
+            <TextField label="IRS Reference ID" value={form.reference_id} placeholder="optional" fieldClass="short"
+              onChange={(e) => setForm({ ...form, reference_id: e.target.value })} />
+            <span className="sub">Currency: USD (MVP)</span>
+            <Button type="submit" variant="primary" disabled={creating}>Create</Button>
+            <Button variant="quiet" onClick={closeNew}>Cancel</Button>
+          </form>
+          {error && <p className="msg e mt-2" role="alert">{error}</p>}
+        </div>
+      )}
+
+      {problem && <div className="mb-4"><Notice kind="error" title={problem} role="alert" /></div>}
+
+      {holdings.length === 0 ? (
+        <EmptyState title="No PFIC holdings yet for this client.">
+          <p>Each PFIC gets its own Form 8621.</p>
+          {!showNew && (
+            <Button variant="primary" className="mt-4" onClick={() => setShowNew(true)}>Add the first fund</Button>
+          )}
+        </EmptyState>
+      ) : (
+        <>
+          {editMode && (
+            <div className="rc-tools">
+              <label className="checkbox">
+                <input type="checkbox" className="check" checked={chosen.length === holdings.length} onChange={toggleAll} />
+                Select all
+              </label>
+            </div>
+          )}
+          <Table className="records">
+            <thead>
+              <tr>
+                <th className="g"><span className="sr-only">Progress</span></th>
+                <th>PFIC name</th>
+                <FundHeads />
+              </tr>
+            </thead>
+            <tbody>
+              {holdings.map((h) => (
+                <tr key={h.id} className={`fund ${editMode && selected.has(h.id) ? 'chosen' : ''}`} data-row
+                  onClick={() => {
+                    if (renamingId === h.id) return
+                    if (editMode) toggleSelect(h.id)
+                    else nav(`/holdings/${h.id}`)
+                  }}>
+                  <td className="g">
+                    {editMode ? (
+                      <label className="checkbox" onClick={(e) => e.stopPropagation()}>
+                        <input type="checkbox" className="check" checked={selected.has(h.id)}
+                          aria-label={`Select ${h.pfic_name}`} onChange={() => toggleSelect(h.id)} />
+                      </label>
+                    ) : <Steps load={states[h.id]} />}
+                  </td>
+                  <td className="c-name">
+                    <RecordName kind="holding" name={h.pfic_name} to={`/holdings/${h.id}`}
+                      editing={renamingId === h.id} value={renamingVal} onValue={setRenamingVal}
+                      onStart={() => startRename(h)} onSave={() => saveRename(h)}
+                      onCancel={() => setRenamingId(null)} onDelete={editMode ? undefined : () => askSingle(h)} />
+                    <span className="meta">
+                      {h.currency} · §{h.method} · {h.first_pfic_year ? `First PFIC year: ${h.first_pfic_year}` : 'First PFIC year: not set'}
+                    </span>
+                  </td>
+                  <FundCells id={h.id} name={h.pfic_name} load={states[h.id]} onRetry={() => retryFund(h.id)} />
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </>
+      )}
+    </>,
   )
 }

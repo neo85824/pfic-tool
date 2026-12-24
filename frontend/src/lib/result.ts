@@ -25,6 +25,7 @@ interface RawLot {
   total_deferred_tax: string
   total_interest: string
   grand_total: string
+  ordinary_income?: string
   year_results?: Record<string, RawYear>
 }
 
@@ -70,16 +71,19 @@ export interface LotRow {
   tax: string
   interest: string
   total: string
+  /** The part of this lot's excess that is ordinary income; null if the result does not say. */
+  ordinaryIncome: string | null
 }
 
 export interface ResultView {
   taxYear: number
   interestEnd: string | null
-  distribution: string
-  priorAverage: string
-  benchmark: number
-  nonExcess: string
-  excess: string
+  // Null where a result saved by an earlier version does not say.
+  distribution: string | null
+  priorAverage: string | null
+  benchmark: number | null
+  nonExcess: string | null
+  excess: string | null
   hasExcess: boolean
   years: YearRow[]
   taxedYears: YearRow[]
@@ -141,11 +145,11 @@ export function readResult(calc: CalculationDetail): ResultView {
     taxYear: fr.tax_year ?? calc.tax_year,
     interestEnd: fr.interest_end_date?.slice(0, 10)
       ?? merged.get(String(taxedYears[0]?.year))?.first.interest_end?.slice(0, 10) ?? null,
-    distribution: fr.current_year_distribution ?? '0',
-    priorAverage: fr.prior_3yr_average ?? '0',
-    benchmark: num(fr.prior_3yr_average) * 1.25,
-    nonExcess: fr.non_excess_ordinary ?? '0',
-    excess: fr.excess_distribution ?? '0',
+    distribution: fr.current_year_distribution ?? null,
+    priorAverage: fr.prior_3yr_average ?? null,
+    benchmark: fr.prior_3yr_average == null ? null : num(fr.prior_3yr_average) * 1.25,
+    nonExcess: fr.non_excess_ordinary ?? null,
+    excess: fr.excess_distribution ?? null,
     hasExcess: excess > 0,
     years,
     taxedYears,
@@ -157,6 +161,7 @@ export function readResult(calc: CalculationDetail): ResultView {
       tax: l.total_deferred_tax,
       interest: l.total_interest,
       total: l.grand_total,
+      ordinaryIncome: l.ordinary_income ?? null,
     })),
     firstYear: years[0]?.year ?? null,
     totalDays,

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { expect, type Dialog, type Locator, type Page, type Request, type Response } from '@playwright/test'
-import type { CalculationDetail } from './api.ts'
+import type { Api, CalculationDetail } from './api.ts'
 import type { Txn } from './data.ts'
 
 /**
@@ -86,6 +86,17 @@ export class App {
     return question
   }
 
+  /** As above, for a question the page asks in a dialog of its own. */
+  private async confirming(answer: Answer, action: () => Promise<void>): Promise<string> {
+    await action()
+    const dialog = this.page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    const question = await dialog.innerText()
+    await dialog.getByRole('button', { name: answer === 'yes' ? /^Delete/ : /^Keep/ }).click()
+    await expect(dialog).toBeHidden()
+    return question
+  }
+
   private async saving(action: () => Promise<void>): Promise<Saved> {
     const download = this.page.waitForEvent('download')
     await action()
@@ -119,11 +130,11 @@ export class App {
 
   /** The names listed, in screen order. */
   recordNames(): Promise<string[]> {
-    return this.page.locator('main div.group p.font-medium').allInnerTexts()
+    return this.page.locator('main [data-record]').allInnerTexts()
   }
 
   private recordRow(name: string) {
-    return this.page.locator('main div.group').filter({ has: this.page.getByText(name, { exact: true }) })
+    return this.page.locator('main [data-row]').filter({ has: this.page.getByText(name, { exact: true }) })
   }
 
   async openRecord(name: string) {
@@ -164,12 +175,11 @@ export class App {
 
   /** Deletes one record. Returns the confirmation question. */
   deleteRecord(name: string, answer: Answer): Promise<string> {
-    return this.answering(answer, async () => {
-      await this.recordRow(name).hover()
-      await this.recordRow(name)
+    return this.confirming(answer, () =>
+      this.recordRow(name)
         .getByTitle(/^Delete/)
-        .click()
-    })
+        .click(),
+    )
   }
 
   async startSelecting() {
@@ -181,7 +191,7 @@ export class App {
   }
 
   async toggleAll() {
-    await this.page.getByText('Select all').locator('xpath=..').getByRole('checkbox').click()
+    await this.page.getByRole('checkbox', { name: 'Select all' }).click()
   }
 
   /** How many records the delete button says it will delete. */
@@ -195,7 +205,7 @@ export class App {
   }
 
   deleteSelected(answer: Answer): Promise<string> {
-    return this.answering(answer, () => this.deleteSelectedButton.click())
+    return this.confirming(answer, () => this.deleteSelectedButton.click())
   }
 
   async stopSelecting() {
@@ -288,7 +298,7 @@ export class App {
   }
 
   async backToDashboard() {
-    await this.button(/Dashboard/).click()
+    await this.page.getByRole('banner').getByRole('link', { name: 'Clients' }).click()
   }
 
   // ── Workspace ─────────────────────────────────────────────────────────────
@@ -308,7 +318,7 @@ export class App {
   }
 
   async backFromWorkspace() {
-    await this.button('←').click()
+    await this.page.getByRole('banner').getByRole('button', { name: 'Back' }).click()
   }
 
   async goToStep(step: Step) {
@@ -336,17 +346,18 @@ export class App {
 
   async expectStep(step: Step) {
     const landmark = {
-      1: this.page.getByRole('heading', { name: 'Step 1: PFIC Information' }),
-      2: this.page.getByRole('heading', { name: 'Manual Entry' }),
-      3: this.page.getByRole('heading', { name: 'Step 3: Confirm Parameters' }),
-      4: this.page.getByRole('heading', { name: /Form 8621 Part V — Summary/ }).or(this.noResultsMessage),
-      5: this.page.getByRole('heading', { name: 'Step 5: Export' }),
+      1: this.page.getByRole('heading', { name: 'PFIC Info', exact: true }),
+      2: this.page.getByRole('heading', { name: /^Transactions \(\d+\)$/ }),
+      3: this.page.getByRole('heading', { name: 'Parameters', exact: true }),
+      4: this.resultHeading.or(this.noResultsMessage),
+      5: this.page.getByRole('heading', { name: 'Export', exact: true }),
     }[step]
     await expect(landmark).toBeVisible()
   }
 
+  /** At the top of the page, on every step. */
   get taxYear() {
-    return this.field(/^Tax Year to Calculate/)
+    return this.page.getByRole('banner').getByLabel('Tax year')
   }
 
   /** The tax year as the parameters step (3) states it. */
@@ -355,7 +366,7 @@ export class App {
   }
 
   private parameter(label: string) {
-    return this.page.getByText(label, { exact: true }).locator('xpath=following-sibling::*[1]')
+    return this.page.getByRole('main').getByText(label, { exact: true }).locator('xpath=following-sibling::*[1]')
   }
 
   // Step 2
@@ -379,6 +390,29 @@ export class App {
     await this.field(label).press('Enter')
   }
 
+  /** A box of the line a new transaction is typed on. */
+  entryBox(name: 'Date' | 'Type' | 'Units' | 'Amount USD' | 'Notes'): Locator {
+    return this.field(new RegExp(`^${name}`))
+  }
+
+  /** Why the typed row was not added, or a remark about it. */
+  get entryMessage() {
+    return this.page.getByRole('form', { name: 'Add a transaction' }).locator('.under')
+  }
+
+  get addButton() {
+    return this.button('Add')
+  }
+
+  /** What pasting cells copied from a spreadsheet into a box does. */
+  async pasteIntoEntry(text: string) {
+    await this.entryBox('Date').evaluate((box, pasted) => {
+      const data = new DataTransfer()
+      data.setData('text/plain', pasted)
+      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+    }, text)
+  }
+
   get loadingMessage() {
     return this.page.getByText('Loading…')
   }
@@ -387,10 +421,13 @@ export class App {
     return this.page.getByText('No transactions yet.')
   }
 
+  private get transactionRows() {
+    return this.page.getByRole('table', { name: 'Transactions' }).locator('tbody tr')
+  }
+
   /** The transaction list as shown. */
   async transactions(): Promise<Required<Txn>[]> {
-    const rows = await this.page
-      .locator('tbody tr')
+    const rows = await this.transactionRows
       .evaluateAll((trs) => trs.map((tr) => [...(tr as HTMLTableRowElement).cells].map((td) => td.innerText)))
     return rows.map(([date, type, units, amount, notes]) => ({
       date: date.trim(),
@@ -404,15 +441,64 @@ export class App {
   /** Waits until the list shows this many transactions, and says so. */
   async expectTransactionCount(n: number) {
     await expect(this.page.getByRole('heading', { name: `Transactions (${n})` })).toBeVisible()
-    if (n) await expect(this.page.locator('tbody tr')).toHaveCount(n)
+    if (n) await expect(this.transactionRows).toHaveCount(n)
     else await expect(this.noTransactionsMessage).toBeVisible()
   }
 
-  /** Deletes the transaction of that date. Returns the confirmation question. */
-  deleteTransaction(date: string, answer: Answer): Promise<string> {
-    return this.answering(answer, () =>
-      this.page.getByRole('row').filter({ hasText: date }).getByRole('button', { name: '✕' }).click(),
-    )
+  /** Rows saved while the list is out of sight behind a review: asked of the server. */
+  async expectTransactionCountBehindReview(api: Api, holding: string, n: number) {
+    await expect.poll(async () => (await api.transactions(holding)).length).toBe(n)
+  }
+
+  /**
+   * Deletes the transaction of that date. The row goes at once and can be taken back for a while:
+   * 'no' takes it back, 'yes' does not wait and has it sent now. Returns what the page said.
+   */
+  async deleteTransaction(date: string, answer: Answer): Promise<string> {
+    await this.transactionRows.filter({ hasText: date }).getByRole('button', { name: /^Delete/ }).click()
+    const toast = this.deletedRows.filter({ hasText: date })
+    const said = await toast.innerText()
+    if (answer === 'no') await toast.getByRole('button', { name: 'Undo' }).click()
+    else await this.sendDeletionsNow()
+    return said
+  }
+
+  /** The messages about rows just deleted, each with its Undo. */
+  get deletedRows() {
+    return this.page.getByRole('status', { name: 'Deleted rows' }).locator('.toast')
+  }
+
+  /** What leaving the page does to the deletions that are waiting. */
+  async sendDeletionsNow() {
+    await this.page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
+  }
+
+  // Editing a row in place
+
+  async editTransaction(date: string) {
+    await this.transactionRows.filter({ hasText: date }).getByRole('button', { name: /^Edit/ }).click()
+  }
+
+  /** The row being edited, if any. */
+  get rowEditor() {
+    return this.page.locator('tbody tr').filter({ has: this.page.getByRole('button', { name: 'Save', exact: true }) })
+  }
+
+  editField(name: 'date' | 'type' | 'units' | 'amount' | 'notes') {
+    return this.rowEditor.getByLabel(`Edit ${name}`)
+  }
+
+  get saveEditButton() {
+    return this.button('Save')
+  }
+
+  get cancelEditButton() {
+    return this.rowEditor.getByRole('button', { name: 'Cancel' })
+  }
+
+  /** The reason a change was not saved. */
+  get editError() {
+    return this.rowEditor.getByRole('alert')
   }
 
   downloadTemplate(): Promise<Saved> {
@@ -428,10 +514,48 @@ export class App {
   }
 
   /** Presses Upload CSV and picks a file. */
-  async chooseCsv(csv: string | Buffer, name = 'transactions.csv') {
+  private async pickCsv(csv: string | Buffer, name: string) {
     const chooser = this.page.waitForEvent('filechooser')
     await this.button('Upload CSV').click()
     await (await chooser).setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv) })
+  }
+
+  /** Rows looked over before they are saved. */
+  get review() {
+    return this.page.getByRole('region', { name: /^Review (import|pasted rows)$/ })
+  }
+
+  /** The button of the review that saves the rows. */
+  get saveRowsButton() {
+    return this.review.getByRole('button', { name: /^(Replace all|Import \d+ rows?|Add \d+ rows?)$/ })
+  }
+
+  /** Picks a file and leaves it on screen for review. */
+  async reviewCsv(csv: string, name = 'transactions.csv') {
+    await this.pickCsv(csv, name)
+    await expect(this.review.getByText(`${name},`)).toBeVisible()
+  }
+
+  /** The row of the review that came from that line of the file. */
+  reviewRow(line: number) {
+    return this.review.locator('tbody tr').filter({ has: this.page.locator('td.g', { hasText: new RegExp(`^${line}$`) }) })
+  }
+
+  /** A cell of the review that can be typed into. */
+  reviewCell(line: number, name: 'date' | 'type' | 'units' | 'amount' | 'notes') {
+    return this.review.getByLabel(`Row ${line}, ${name}`)
+  }
+
+  reviewChoice(name: string | RegExp) {
+    return this.review.getByRole('radio', { name })
+  }
+
+  /** Picks a file and, once it is shown for review, asks for it to be saved. */
+  async chooseCsv(csv: string | Buffer, name = 'transactions.csv') {
+    await this.pickCsv(csv, name)
+    const shown = this.review.getByText(`${name},`)
+    await expect(shown.or(this.importOutcome).first()).toBeVisible()
+    if ((await shown.isVisible()) && (await this.saveRowsButton.isEnabled())) await this.saveRowsButton.click()
   }
 
   get importOutcome() {
@@ -486,7 +610,7 @@ export class App {
   async calculate(): Promise<CalculationDetail> {
     const response = (await this.run())!
     expect(response.status()).toBe(200)
-    await expect(this.page.getByRole('heading', { name: /Form 8621 Part V — Summary/ })).toBeVisible()
+    await expect(this.resultHeading).toBeVisible()
     return response.json()
   }
 
@@ -503,39 +627,54 @@ export class App {
       .last()
   }
 
-  private async table(card: Locator) {
+  private async table(name: string) {
+    const table = this.page.getByRole('table', { name })
+    if (!(await table.count())) return null
     const read = (part: 'tbody' | 'tfoot') =>
-      card
+      table
         .locator(`${part} tr`)
         .evaluateAll((trs) => trs.map((tr) => [...(tr as HTMLTableRowElement).cells].map((td) => td.innerText.trim())))
     return { rows: await read('tbody'), total: (await read('tfoot'))[0] }
   }
 
+  /** A line of the form on the results step, by what it stands for. */
+  formLine(key: string) {
+    return this.page.locator(`main li[data-line="${key}"]`)
+  }
+
+  /** The figure a line reads. */
+  lineFigure(key: string) {
+    return this.formLine(key).locator('.lh .num')
+  }
+
+  async openLine(key: string) {
+    const head = this.formLine(key).locator('.lh')
+    if ((await head.getAttribute('aria-expanded')) !== 'true') await head.click()
+  }
+
+  async openAllLines() {
+    const all = this.button('Open all lines')
+    if (await all.count()) await all.click()
+    await expect(this.button('Close all lines')).toBeVisible()
+  }
+
   async results(): Promise<Results> {
-    const test = this.card(/^125% Test/)
-    const shown = async (card: Locator, label: string) =>
-      card.getByText(label, { exact: true }).locator('xpath=following-sibling::*[1]').innerText()
+    await this.openAllLines()
+    const figure = async (key: string) => money(await this.lineFigure(key).innerText())
+    const fact = async (label: string) =>
+      this.page.getByRole('main').getByText(label, { exact: true }).locator('xpath=following-sibling::*[1]').innerText()
 
-    const lotCard = this.card(/^Excess Distribution by Lot/)
-    const lots = (await lotCard.count()) ? await this.table(lotCard) : null
-
-    const period = this.card(/Holding Period & Daily Rate/)
-    const [from, to] = (await shown(period, 'Period')).split('→')
-
-    const years = await this.table(this.card(/Year-by-Year Allocation & Tax/))
-
-    const interestCard = this.card(/§6621 Interest/)
-    const interest = (await interestCard.count()) ? await this.table(interestCard) : null
-
-    const summary = await this.table(this.card(/^Form 8621 Part V — Summary/))
-    const line = (id: string) => money(summary.rows.find((r) => r[0] === id)![2])
+    const lots = await this.table('Excess distribution by lot')
+    const [from, to] = (await fact('Period')).split('→')
+    const years = (await this.table('Year by year allocation and tax'))!
+    const interest = await this.table('§6621 interest by year')
 
     return {
       distributionTest: {
-        current: money(await shown(test, 'Current Distribution')),
-        priorAverage: money(await shown(test, 'Prior 3-Year Average')),
-        benchmark: money(await shown(test, 'Benchmark (×125%)')),
-        excess: money(await shown(test, 'Excess Distribution')),
+        current: await figure('current'),
+        priorAverage: await figure('average'),
+        benchmark: await figure('benchmark'),
+        excess: await figure('excess'),
       },
       lots: (lots?.rows ?? []).map((r) => ({
         acquired: r[1],
@@ -554,8 +693,8 @@ export class App {
       holdingPeriod: {
         from: Number(from),
         to: Number(to),
-        days: count(await shown(period, 'Total Lot-Days')),
-        dailyRate: /[\d.]+/.exec(await shown(period, 'Daily Rate'))![0],
+        days: count(await fact('Total Lot-Days')),
+        dailyRate: /[\d.]+/.exec(await fact('Daily Rate'))![0],
       },
       years: years.rows.map((r) => ({
         year: Number(r[0]),
@@ -573,13 +712,14 @@ export class App {
         interest: money(r[3]),
       })),
       interestTotal: interest && money(interest.total[1]),
-      interestThrough: interest && (/→ (\S+)/.exec(await interestCard.innerText())?.[1] ?? null),
+      interestThrough:
+        interest && (/→ (\S+)/.exec(await this.formLine('interest').innerText())?.[1] ?? null),
       summary: {
-        ordinaryIncome: line('15e(1)'),
-        excess: line('15e(2)'),
-        additionalTax: line('16c'),
-        interest: line('16f'),
-        grandTotal: line('16c+f'),
+        ordinaryIncome: await figure('ordinary'),
+        excess: await figure('excess'),
+        additionalTax: await figure('tax'),
+        interest: await figure('interest'),
+        grandTotal: await figure('total'),
       },
     }
   }
@@ -610,6 +750,36 @@ export class App {
     return this.notice(title).locator('xpath=..')
   }
 
+  // A saved result, on steps 4 and 5
+
+  /** The warning that the transactions changed after the calculation shown. */
+  get staleNote() {
+    return this.notice('Transactions changed after this calculation. Recalculate before use.').locator('xpath=..')
+  }
+
+  /** Says that the result shown is another year's than the one selected. */
+  get otherYearNote() {
+    return this.page.getByRole('main').getByText(/^This is the result for tax year/)
+  }
+
+  get recalculateButton() {
+    return this.button('Recalculate')
+  }
+
+  /** The saved result could not be asked for: not the same as there being none. */
+  get savedResultError() {
+    return this.page.getByRole('main').getByText(/^Could not load the saved result/)
+  }
+
+  /** The years the shown result covers, as "2019 → 2022". */
+  get resultPeriod() {
+    return this.page.getByText('Period', { exact: true }).locator('xpath=following-sibling::*[1]')
+  }
+
+  get resultHeading() {
+    return this.page.getByRole('heading', { name: 'Part V, line by line' })
+  }
+
   // Step 5
 
   exportButton(type: ExportType) {
@@ -635,11 +805,60 @@ export class App {
   }
 
   async closeMethodology() {
-    await this.methodology.getByRole('button', { name: '✕' }).click()
+    await this.methodology.getByRole('button', { name: 'Close' }).click()
   }
 
   async closeMethodologyByClickingOutside() {
     await this.page.mouse.click(5, 400)
+  }
+
+  // ── The frame of the workspace ────────────────────────────────────────────
+
+  /** The part of the address that says step and year. */
+  addressQuery() {
+    return new URL(this.page.url()).search
+  }
+
+  /** The lines of the form with their figures, beside the page or in the sheet. */
+  get rail() {
+    return this.page.getByRole('complementary', { name: 'Form 8621 lines' })
+  }
+
+  railLine(label: string) {
+    return this.rail.getByRole('button').filter({ hasText: label })
+  }
+
+  /** What the line chosen in the rail points at. */
+  get markedLine() {
+    return this.page.getByRole('main').locator('.marked')
+  }
+
+  /** On a narrow screen, the button that opens the sheet of form lines. */
+  get formLinesBar() {
+    return this.button(/^Form lines/)
+  }
+
+  get formLinesSheet() {
+    return this.page.getByRole('dialog', { name: 'Form lines' })
+  }
+
+  /** Step 1's way to the year box. */
+  get changeYearButton() {
+    return this.button('Change')
+  }
+
+  get methodologyButton() {
+    return this.button(/How we calculate/)
+  }
+
+  /** The holding period table: each row’s name, and its cells left to right. */
+  async holdingPeriod(): Promise<Record<string, string[]>> {
+    const table = this.page.getByRole('table', { name: 'Holding period' })
+    await expect(table).toBeVisible()
+    const rows = await table.getByRole('row').evaluateAll((all) =>
+      all.map((row) => [...row.children].map((cell) => (cell as HTMLElement).innerText.replace(/\s+/g, ' ').trim())),
+    )
+    return Object.fromEntries(rows.map(([name, ...cells]) => [name, cells]))
   }
 
   // ── Manual ────────────────────────────────────────────────────────────────

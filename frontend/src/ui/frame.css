@@ -1,0 +1,171 @@
+/* The frame around a holding: header, stage bar, rail of form lines, main column, holding period. */
+@layer components {
+  html:has(.ws) { scroll-padding-top: calc(var(--head) + var(--stage) + 16px); scroll-padding-bottom: 72px; }
+  .ws { min-height: 100vh; }
+
+  .head {
+    position: sticky; top: 0; z-index: 20; height: var(--head); display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr) auto; background: var(--paper);
+    border-bottom: 1px solid var(--ink-mid);
+  }
+  .brand {
+    background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: center;
+    padding: 0 20px; text-decoration: none; line-height: 1.2;
+  }
+  .brand b { font-weight: 750; font-stretch: var(--w-wide); font-size: 1.0625rem; }
+  .brand span { font-size: var(--t-label); font-stretch: var(--w-cond); color: #d3e4e7; }
+  .brand:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 4px var(--mark); }
+  .who { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s6); min-width: 0; }
+  .who .back { margin-left: -8px; }
+  .who h1 {
+    font-size: 1.25rem; font-weight: 700; font-stretch: 105%; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; min-width: 0;
+  }
+  .who .crumb { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+  .who i { width: 1px; height: 20px; flex: none; background: var(--ink-mid); transform: rotate(18deg); }
+  .util { display: flex; align-items: stretch; }
+  .util .ul, .foot-links .ul {
+    display: flex; align-items: center; padding: 0 var(--s3); font-size: var(--t-data); color: var(--ink);
+    background: none; border: 0; text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .util .ul:hover, .foot-links .ul:hover { text-decoration: underline; }
+  .year {
+    position: relative; display: flex; align-items: center; gap: var(--s3); padding: 0 20px;
+    border-left: 1px solid var(--ink-mid); margin-left: var(--s3);
+  }
+  .year input {
+    width: 6.6ch; border: 1px solid var(--ink-mid); background: var(--field); color: var(--data);
+    font-weight: 750; font-stretch: var(--w-wide); font-size: 1.5rem; line-height: 1; padding: 6px 6px 6px 10px;
+    height: 44px; border-radius: var(--r); font-variant-numeric: tabular-nums; box-sizing: content-box;
+  }
+  .year input[aria-invalid="true"] { border: 2px solid var(--error); }
+  .year-msg {
+    position: absolute; top: calc(100% - 6px); right: 14px; white-space: nowrap; background: var(--error-paper);
+    border: 1px solid var(--error); padding: 3px 8px; border-radius: var(--r);
+  }
+
+  .ws > .stages { position: sticky; top: var(--head); z-index: 19; grid-template-columns: var(--rail) repeat(4, minmax(0, 1fr)); }
+
+  .ws-body { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); align-items: start; }
+  .ws-main { padding: var(--s5) var(--s6) 80px; max-width: 1040px; width: 100%; min-width: 0; }
+
+  /* the rail: the form, always on the desk */
+  .rail {
+    position: sticky; top: calc(var(--head) + var(--stage) + 1px); height: calc(100vh - var(--head) - var(--stage) - 1px);
+    overflow: auto; background: var(--paper-2); border-right: 1px solid var(--ink-mid); display: flex; flex-direction: column;
+  }
+  .rail h2 { font-size: var(--t-body); font-weight: 650; padding: 14px 20px 2px; }
+  .rail > p { padding: 0 20px 10px; }
+  .rail h3 {
+    word-spacing: 0.14em; font-size: var(--t-label); font-stretch: var(--w-cond); font-weight: 600;
+    color: var(--ink); padding: 12px 20px 4px; border-top: 1px solid var(--rule);
+  }
+  .rl {
+    width: 100%; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 4px; align-items: baseline;
+    border: 0; background: none; text-align: left; padding: 6px 16px 6px 20px; min-height: 33px; cursor: pointer;
+  }
+  .rl .no { font-size: var(--t-data); justify-self: start; }
+  .rl .lt { font-size: var(--t-data); font-stretch: 86%; line-height: 1.25; }
+  .rl .no:empty { display: none; }
+  .rl .no:empty + .lt { grid-column: 1 / 3; }
+  .rl .num { font-size: var(--t-data); font-weight: 550; }
+  .rl:hover { background: var(--paper-3); }
+  .rl[aria-current="true"] { background: var(--mark); }
+  .rl:focus-visible { outline-offset: -3px; box-shadow: none; }
+  .rl.tot { border-top: 2px solid var(--ink); margin-top: var(--s2); padding-block: 10px 12px; flex: none; }
+  .rl.tot .lt { font-weight: 650; }
+  .rl.tot .num { font-size: 1.0625rem; font-weight: 750; }
+  .rail .foot { margin-top: auto; padding: 12px 20px 16px; border-top: 1px solid var(--rule); }
+  .rail.stale .rl .num { text-decoration: line-through; color: var(--data-2); font-weight: 400; }
+  .rail.stale > p { color: var(--error); font-weight: 600; }
+
+  /* what a rail line points at */
+  [data-line].marked, tr[data-line].marked td { background: var(--mark); }
+
+  /* holding period: columns are years; on a phone, rows are */
+  .tl-block { min-width: 0; margin-bottom: var(--s5); }
+  .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s2); }
+  .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .tl-legend li { display: flex; align-items: center; gap: 6px; }
+  .tl-scroll { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink-mid); }
+  .tl { display: grid; font-variant-numeric: tabular-nums; }
+  .tr1 { display: contents; }
+  .tr1 + .tr1 > * { border-top: 1px solid var(--rule); }
+  .tl .th { padding: 7px 6px 7px 0; font-size: var(--t-data); line-height: 1.25; min-width: 0; }
+  .tl .tc {
+    border-left: 1px solid var(--rule); padding: 7px 8px 7px 4px; text-align: right; font-size: var(--t-data);
+    line-height: 1.3; min-width: 0;
+  }
+  .tl .tc small { display: block; font-size: 0.75rem; font-stretch: var(--w-cond); color: var(--data-2); white-space: normal; }
+  .tl .t { font-weight: 700; }
+  .tl .tc.t { border-left-color: var(--ink-mid); }
+  .tl .ty { font-weight: 650; font-stretch: var(--w-wide); color: var(--ink); }
+  .tl .ty.cur { background: var(--ink); color: #fff; }
+  .tl .marks { position: relative; min-height: 34px; padding: 0; }
+  .tl.stale .tc.num { text-decoration: line-through; color: var(--data-2); }
+  .tl.down .th { padding-inline: 4px; }
+  .tl.down .tc { padding-inline: 3px; }
+  .tl.down .marks { min-height: 32px; }
+  .mk { display: inline-block; width: 4px; height: 12px; background: var(--data); }
+  .mk.purchase { height: 22px; width: 4px; background: var(--ink); }
+  .mk.sale { height: 22px; width: 4px; background: var(--error); }
+  .mk.distribution { height: 12px; }
+  .mk.other { height: 12px; background: transparent; border: 1px solid var(--data); }
+  .tl-legend .mk { height: 12px; }
+  .marks .mk { position: absolute; bottom: 7px; }
+
+  /* below the rail's width */
+  .mbar {
+    display: flex; position: fixed; inset: auto 0 0; z-index: 18; background: var(--ink); color: #fff; border: 0;
+    width: 100%; align-items: center; justify-content: space-between; min-height: 54px; font-weight: 600; cursor: pointer;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .mbar .num { font-size: 1.125rem; }
+  .mbar:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 4px var(--mark); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s6); border-top: 1px solid var(--ink-mid); }
+  .foot-links .ul { min-height: 44px; padding: 0; text-decoration: underline; }
+
+  .dlg.sheet { padding: 0; margin: auto 0 0; width: 100vw; max-width: none; max-height: 84vh; background: var(--paper-2); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 0 20px; }
+  .sheet .rail { position: static; height: auto; border: 0; }
+  .sheet .rl { min-height: 44px; align-items: center; }
+  .dlg.side {
+    padding: 0; margin: 0 0 0 auto; width: min(672px, 100vw); max-width: none; height: 100vh; height: 100dvh;
+    max-height: none; border-width: 0 0 0 6px; border-color: var(--ink);
+  }
+
+  @media (max-width: 1240px) {
+    .year .lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .year { padding: 0 14px 0 var(--s3); }
+    .who { padding: 0 var(--s4); }
+  }
+  @media (max-width: 1080px) {
+    .ws > .stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ws-body { display: block; }
+    .ws-main { margin: 0 auto; padding-bottom: 110px; }
+  }
+  @media (max-width: 760px) {
+    :root { --head: 58px; --stage: 54px; --gut: 46px; --t-h1: 1.375rem; }
+    .head { grid-template-columns: minmax(0, 1fr) auto; }
+    .brand { display: none; }
+    .who { padding: 0 8px 0 10px; gap: 8px; }
+    .who .back { margin-left: 0; }
+    .who h1 { font-size: 1.0625rem; }
+    /* In a holding, the client goes above the fund so that neither squeezes the other out. */
+    .who:has(.back) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 8px; row-gap: 0; }
+    .who .back { grid-row: 1 / span 2; }
+    .who:has(.back) i { display: none; }
+    .who:has(.back) .crumb { grid-column: 2; max-width: 100%; font-size: var(--t-label); line-height: 1.2; color: var(--data-2); }
+    .who:has(.back) h1 { grid-column: 2; }
+    /* A touch target of 44 px, taking no more room: it reaches over the fund name, which does nothing by itself. */
+    .who:has(.back) a.crumb { position: relative; z-index: 1; padding: 11px 0 19px; margin: -11px 0 -19px; }
+    .who:has(.back):not(:has(.crumb)) h1 { grid-row: 1 / span 2; }
+    .year { padding: 0 10px 0 0; border: 0; margin: 0; }
+    .year input { font-size: 1.25rem; height: 42px; }
+    .ws > .stages { grid-template-columns: .8fr 1.3fr 1.2fr .85fr .75fr; }
+    .ws-main { padding: 16px 14px 110px; }
+    /* Also for the steps not yet rebuilt: nothing smaller than a finger. */
+    .ws-main :is(button, input:not([type="checkbox"], [type="file"]), select) { min-height: 44px; }
+    .ws-main button { min-width: 44px; }
+  }
+}

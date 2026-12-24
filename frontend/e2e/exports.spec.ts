@@ -15,7 +15,8 @@ test.describe('documents', () => {
     expect(workpaper.name).toBe('Form8621_pdf_2022.pdf')
     expect(workpaper.bytes.subarray(0, 5).toString()).toBe('%PDF-')
     const workpaperText = readPdf(workpaper.bytes)
-    for (const fact of ['CINDY', 'BOT Fund', '2022', '$728.69', '$238.74', '$42.26', '$281.01']) {
+    // Interest and total with 2020 Q2 at 5% (Rev. Rul. 2020-07): were $42.26 and $281.01.
+    for (const fact of ['CINDY', 'BOT Fund', '2022', '$728.69', '$238.74', '$43.06', '$281.81']) {
       expect(workpaperText).toContain(fact)
     }
 
@@ -23,7 +24,7 @@ test.describe('documents', () => {
     expect(statement.name).toBe('Form8621_line16a_2022.pdf')
     expect(statement.bytes.subarray(0, 5).toString()).toBe('%PDF-')
     const statementText = readPdf(statement.bytes)
-    for (const fact of ['Line 16a', 'CINDY', 'BOT Fund', '$728.69', '$238.74', '$42.26']) {
+    for (const fact of ['Line 16a', 'CINDY', 'BOT Fund', '$728.69', '$238.74', '$43.06']) {
       expect(statementText).toContain(fact)
     }
 
@@ -37,7 +38,7 @@ test.describe('documents', () => {
     const summary = workbook.Summary.flat()
     expect(summary.some((c) => String(c).includes('CINDY') && String(c).includes('BOT Fund'))).toBe(true)
     const amounts = summary.filter((c) => typeof c === 'number').map((c) => Math.round(c * 100) / 100)
-    expect(amounts).toEqual(expect.arrayContaining([18013.71, 728.69, 238.74, 42.26, 281.01]))
+    expect(amounts).toEqual(expect.arrayContaining([18013.71, 728.69, 238.74, 43.06, 281.81]))
   })
 
   test('are for the year that was calculated, even if the tax year is changed afterwards', async ({ app, api }) => {

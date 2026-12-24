@@ -48,17 +48,17 @@ test.describe('transactions', () => {
     expect(await api.transactions(holding)).toEqual([])
   })
 
-  test('deletes a transaction, only after confirmation', async ({ app, api }) => {
+  test('deletes a transaction, which can be taken back', async ({ app, api }) => {
     await app.importTransactions(toCsv(EVERY_TYPE))
     await app.expectTransactionCount(5)
 
-    expect(await app.deleteTransaction('2020-06-01', 'no')).toMatch(/delete this transaction/i)
+    expect(await app.deleteTransaction('2020-06-01', 'no')).toContain('Deleted return of capital of 2020-06-01, 80.00')
     await app.expectTransactionCount(5)
     expect(await api.transactions(holding)).toHaveLength(5)
 
     await app.deleteTransaction('2020-06-01', 'yes')
     await app.expectTransactionCount(4)
-    expect((await api.transactions(holding)).map((t) => t.txn_date)).not.toContain('2020-06-01')
+    await expect.poll(async () => (await api.transactions(holding)).map((t) => t.txn_date)).not.toContain('2020-06-01')
   })
 
   test('downloads a template that imports as it is', async ({ app }) => {

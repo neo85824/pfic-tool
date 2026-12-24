@@ -37,8 +37,9 @@ test('from an empty dashboard to the filed documents', async ({ app, api }) => {
   await app.expectStep(4)
   const shown = await app.results()
   expect(shown).toEqual(expectedResults(answer))
-  expect(shown.summary.grandTotal).toBe(281.01)
-  expect((await api.calculation(app.holdingId(), 2022)).grand_total).toBe(281.01)
+  // 2020 Q2 at 5% (Rev. Rul. 2020-07): was 281.01.
+  expect(shown.summary.grandTotal).toBe(281.81)
+  expect((await api.calculation(app.holdingId(), 2022)).grand_total).toBe(281.81)
   await app.next()
 
   await app.expectStep(5)

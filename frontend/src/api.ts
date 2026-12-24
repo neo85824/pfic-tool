@@ -33,6 +33,7 @@ export interface Transaction {
 }
 
 export interface CalculationSummary {
+  calculated_at?: string | null // when it was last run, ISO 8601 with time zone
   id: string
   tax_year: number
   method: string
@@ -44,10 +45,21 @@ export interface CalculationSummary {
   ordinary_income?: number
   grand_total?: number
   warnings: string[]
+  /** The transactions changed after this calculation; null for results too old to tell. */
+  stale?: boolean | null
 }
 
 export interface CalculationDetail extends CalculationSummary {
   full_result: Record<string, unknown>
+}
+
+/** Only the fields that are sent change. null clears units or notes. */
+export interface TransactionChange {
+  txn_date?: string
+  txn_type?: string
+  units?: number | null
+  total_value_usd?: number
+  notes?: string | null
 }
 
 // ── Auth ─────────────────────────────────────────────────────────────────────
@@ -91,12 +103,15 @@ export const txnsApi = {
   list: (holdingId: string) => api.get<Transaction[]>(`/holdings/${holdingId}/transactions/`),
   create: (holdingId: string, data: Partial<Transaction>) =>
     api.post<Transaction>(`/holdings/${holdingId}/transactions/`, data),
+  update: (holdingId: string, txnId: string, change: TransactionChange) =>
+    api.patch<Transaction>(`/holdings/${holdingId}/transactions/${txnId}`, change),
   delete: (holdingId: string, txnId: string) =>
     api.delete(`/holdings/${holdingId}/transactions/${txnId}`),
-  importCsv: (holdingId: string, file: File) => {
+  /** Replaces the list, or with `append` adds to it. */
+  importCsv: (holdingId: string, file: File, params?: { mode: 'append'; duplicates?: 'add' | 'skip' }) => {
     const form = new FormData()
     form.append('file', file)
-    return api.post(`/holdings/${holdingId}/transactions/csv-import`, form)
+    return api.post(`/holdings/${holdingId}/transactions/csv-import`, form, { params })
   },
   previewCsv: (holdingId: string, file: File) => {
     const form = new FormData()
@@ -105,10 +120,36 @@ export const txnsApi = {
   },
 }
 
+/** A row of a file as /csv-preview read it. */
+export interface CsvRow {
+  row: number
+  txn_date: string | null
+  txn_type: string | null
+  units: string | null
+  total_value_usd: string | null
+  notes: string | null
+  raw: Partial<Record<'txn_date' | 'txn_type' | 'units' | 'total_value_usd' | 'notes', string>>
+  errors: { field: string; message: string }[]
+  warnings: { field: string; message: string }[]
+  /** The holding has a row with this date, type, units and amount. */
+  exists: boolean
+}
+
+/** What an import of a file would do, as /csv-preview tells it. */
+export interface CsvPreview {
+  valid_rows: number
+  existing_rows: number
+  errors: string[]
+  notes?: string[] // how the file was read, for example its encoding
+  detected_columns?: Record<string, string>
+  rows?: CsvRow[] // absent from an older server, which can only replace
+}
+
 // ── Holding context (name + client) ──────────────────────────────────────────
 
 export interface HoldingContext {
   pfic_name: string
+  client_id?: string // absent from an older server
   client_code: string
   rates_through?: string
 }

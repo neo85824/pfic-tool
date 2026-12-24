@@ -74,6 +74,14 @@ export function integer(v: number): string {
 
 const LONG = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
+const MOMENT = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyle: 'short' })
+
+/** A moment from the server, in the reader's own time: "December 24, 2026 at 12:04 AM". */
+export function dateTime(iso: string | null | undefined): string {
+  const d = new Date(iso ?? '')
+  return Number.isNaN(d.getTime()) ? DASH : MOMENT.format(d)
+}
+
 /** "2022-04-18" becomes "April 18, 2022". Anything else is returned as it came. */
 export function longDate(iso: string | null | undefined): string {
   if (!iso) return DASH

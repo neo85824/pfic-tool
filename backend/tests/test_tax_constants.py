@@ -32,8 +32,8 @@ def test_rate_lookup_known_values():
     assert get_6621_rate(2022, 1) == Decimal("0.03")
     # Post-hike: 2023 Q4 = 8%
     assert get_6621_rate(2023, 4) == Decimal("0.08")
-    # COVID era: 2020 Q2 = 3%
-    assert get_6621_rate(2020, 2) == Decimal("0.03")
+    # 2020 Q2 = 5%: the cut to 3% came with Q3. Rev. Rul. 2020-07.
+    assert get_6621_rate(2020, 2) == Decimal("0.05")
     # High-rate era: 1989 Q2 = 12%
     assert get_6621_rate(1989, 2) == Decimal("0.12")
 
@@ -60,10 +60,71 @@ def test_rate_2026_q4_present():
 
 
 def test_max_tax_rates():
-    assert get_max_tax_rate(1987) == Decimal("0.386")
+    # 1987 = 38.5%: Instructions for Form 8621 (Rev. 12-2025), line 16c table.
+    assert get_max_tax_rate(1987) == Decimal("0.385")
     assert get_max_tax_rate(1993) == Decimal("0.396")
     assert get_max_tax_rate(2018) == Decimal("0.370")
     assert get_max_tax_rate(2025) == Decimal("0.370")
+
+
+# Values corrected on 2026-12-25, each against the IRS publication named.
+@pytest.mark.parametrize("year,quarter,rate", [
+    # Table of underpayment rates in Rev. Rul. 2026-25 (and 2026-15);
+    # 2011 Q1 also Rev. Rul. 2010-31, 2020 Q2 also Rev. Rul. 2020-07.
+    (1994, 3, "0.08"), (1994, 4, "0.09"), (1995, 1, "0.09"), (1995, 2, "0.10"), (1995, 3, "0.09"),
+    (2010, 4, "0.04"), (2011, 1, "0.03"), (2011, 2, "0.04"),
+    (2020, 1, "0.05"), (2020, 2, "0.05"), (2020, 3, "0.03"),
+])
+def test_published_underpayment_rates(year, quarter, rate):
+    assert get_6621_rate(year, quarter) == Decimal(rate)
+
+
+@pytest.mark.parametrize("year,rate", [
+    # Instructions for Form 8621 (Rev. 12-2025), line 16c table.
+    (1987, "0.385"), (1988, "0.28"), (2000, "0.396"), (2001, "0.391"), (2002, "0.386"), (2003, "0.35"),
+])
+def test_published_top_rates(year, rate):
+    assert get_max_tax_rate(year) == Decimal(rate)
+
+
+@pytest.mark.parametrize("tax_year,due", [
+    # "When To File" in the Instructions for Form 1040 of that tax year.
+    (1987, date(1988, 4, 15)), (1988, date(1989, 4, 17)), (1989, date(1990, 4, 16)), (1999, date(2000, 4, 17)),
+])
+def test_published_filing_deadlines(tax_year, due):
+    assert get_filing_deadline(tax_year) == due
+
+
+def test_seeding_brings_stored_reference_data_up_to_date(tmp_path):
+    """A database seeded with the earlier values gets the corrected ones at the next start."""
+    from sqlalchemy.orm import Session
+
+    from api.db.models import FilingDeadline, IRS6621Rate, MaxTaxRate, get_engine
+    from api.db.seed_static import seed, verify
+
+    url = f"sqlite:///{tmp_path}/seeded.db"
+    seed(url)
+    engine = get_engine(url)
+    with Session(engine) as s:
+        for quarter, rate in (((1994, 4), "0.08"), ((1995, 2), "0.09"), ((2011, 1), "0.04"), ((2020, 2), "0.03")):
+            s.get(IRS6621Rate, quarter).rate = Decimal(rate)
+        s.get(MaxTaxRate, 1987).rate = s.get(MaxTaxRate, 2001).rate = Decimal("0.386")
+        for year, due in ((1987, date(1988, 4, 18)), (1999, date(2000, 4, 18))):
+            s.get(FilingDeadline, year).actual_date = due
+            s.get(FilingDeadline, year).adjustment_reason = "weekend_shift"
+        s.commit()
+
+    seed(url)
+
+    with Session(engine) as s:
+        assert [s.get(IRS6621Rate, q).rate for q in ((1994, 4), (1995, 2), (2011, 1), (2020, 2))] == [
+            Decimal("0.09"), Decimal("0.10"), Decimal("0.03"), Decimal("0.05")]
+        assert (s.get(MaxTaxRate, 1987).rate, s.get(MaxTaxRate, 2001).rate) == (Decimal("0.385"), Decimal("0.391"))
+        assert (s.get(FilingDeadline, 1987).actual_date, s.get(FilingDeadline, 1987).adjustment_reason) == (
+            date(1988, 4, 15), "normal")
+        assert s.get(FilingDeadline, 1999).actual_date == date(2000, 4, 17)
+    assert verify(url) == []
+    engine.dispose()
 
 
 def test_max_tax_rate_missing_raises():
@@ -85,7 +146,8 @@ def test_filing_deadline_covid_2020():
 
 
 def test_filing_deadline_weekend_shifts():
-    assert get_filing_deadline(1987) == date(1988, 4, 18)
+    # April 15, 1988 was a Friday: 1987 Instructions for Form 1040, "When To File".
+    assert get_filing_deadline(1987) == date(1988, 4, 15)
     assert get_filing_deadline(2021) == date(2022, 4, 18)
     assert get_filing_deadline(2022) == date(2023, 4, 18)
 

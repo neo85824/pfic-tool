@@ -1,0 +1,19 @@
+@layer components {
+  .c-page { min-height: 100vh; }
+  .gallery { max-width: 1240px; margin: 0 auto; padding: var(--s5) var(--s6) 80px; }
+  .spec { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--ink-mid); }
+  .spec > h2 { font-size: var(--t-body); font-weight: 650; }
+  .spec > div { min-width: 0; }
+  .spec .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .sw { width: 118px; word-spacing: 0.14em; font-size: var(--t-label); font-stretch: 86%; }
+  .sw i { display: block; height: 44px; border: 1px solid var(--ink-mid); margin-bottom: 5px; }
+  .sw code { font: inherit; color: var(--data-2); }
+
+  @media (max-width: 760px) {
+    .c-page .head { grid-template-columns: minmax(0, 1fr); }
+    .c-page .brand { display: none; }
+    .c-page .who { padding: 0 14px; }
+    .gallery { padding: 18px 14px 110px; }
+    .spec { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+}

@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 from api.db.models import Calculation, PFICHolding, Client, User
 from api.deps import get_db, get_current_user
+from api.routes.calculations import current_inputs, is_stale
 from pfic_engine.output.pdf_generator import generate_form8621_workpaper
 from pfic_engine.output.line16a_statement import generate_line16a_statement
 from pfic_engine.output.excel_workpaper import generate_workpapers
@@ -33,6 +34,10 @@ def _get_calc(holding_id: str, tax_year: int, user: User, db: Session) -> tuple[
     return c, h
 
 
+def _stale(db: Session, calc: Calculation) -> bool:
+    return is_stale(calc.full_result, current_inputs(db, calc.holding_id), calc.tax_year) is True
+
+
 @router.get("/export/pdf")
 def export_pdf(
     holding_id: str,
@@ -46,7 +51,7 @@ def export_pdf(
         if not client:
             raise HTTPException(404, "Client not found")
         pdf_bytes = generate_form8621_workpaper(
-            calc.full_result, holding.pfic_name, client.client_code
+            calc.full_result, holding.pfic_name, client.client_code, stale=_stale(db, calc)
         )
         filename = f"Form8621_Workpaper_{safe_filename(client.client_code)}_{tax_year}.pdf"
         return Response(
@@ -74,7 +79,7 @@ def export_line16a(
         if not client:
             raise HTTPException(404, "Client not found")
         pdf_bytes = generate_line16a_statement(
-            calc.full_result, holding.pfic_name, client.client_code
+            calc.full_result, holding.pfic_name, client.client_code, stale=_stale(db, calc)
         )
         filename = f"Form8621_Line16a_{safe_filename(client.client_code)}_{tax_year}.pdf"
         return Response(
@@ -102,7 +107,7 @@ def export_excel(
         if not client:
             raise HTTPException(404, "Client not found")
         xlsx_bytes = generate_workpapers(
-            calc.full_result, holding.pfic_name, client.client_code
+            calc.full_result, holding.pfic_name, client.client_code, stale=_stale(db, calc)
         )
         filename = f"Form8621_Workpapers_{safe_filename(client.client_code)}_{tax_year}.xlsx"
         return Response(

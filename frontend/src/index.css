@@ -1,8 +1,60 @@
 @import "tailwindcss";
+@import "./ui/tokens.css";
+@import "./ui/ui.css";
+@import "./ui/frame.css";
+@import "./ui/records.css";
+@import "./ui/txns.css";
+@import "./ui/results.css";
+@import "./ui/steps.css";
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
+/*
+ * Pages and parts not yet rebuilt use Tailwind's blue and slate: give those the new palette,
+ * so that they sit with the frame around them.
+ */
+@theme {
+  --font-sans: var(--font);
+  /* Figures are tabular in the one typeface; only raw data is set in a monospaced one. */
+  --font-mono: var(--font);
+  --color-slate-50: #f4f8f8;
+  --color-slate-100: #dbe7e8;
+  --color-slate-200: #c3d6d9;
+  --color-slate-300: #8fb0b7;
+  --color-slate-400: #546b70;
+  --color-slate-500: #4a5f64;
+  --color-slate-600: #3b4e53;
+  --color-slate-700: #2a393d;
+  --color-slate-800: #17262a;
+  --color-slate-900: #10191b;
+  --color-blue-50: #e2eeef;
+  --color-blue-100: #d2e4e6;
+  --color-blue-200: #b5cbcf;
+  --color-blue-300: #86b0b8;
+  --color-blue-400: #4d7f8a;
+  --color-blue-500: #2a6a7a;
+  --color-blue-600: #0b5061;
+  --color-blue-700: #073b48;
+  --color-blue-800: #073b48;
+  --color-blue-900: #052a33;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--data);
+    font: 400 var(--t-body)/1.45 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  pre, code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  :focus-visible {
+    outline: 2px solid var(--data);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--field), 0 0 0 6px var(--mark);
+    border-radius: var(--r);
+  }
 }

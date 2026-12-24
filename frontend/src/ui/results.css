@@ -1,0 +1,96 @@
+/* The results: the total, what to know about it, and the lines of the form. */
+@layer components {
+  .res { display: flex; flex-direction: column; gap: var(--s3); }
+  .res-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3) var(--s4); align-items: flex-start; }
+  .res-head .num { font-variant-numeric: tabular-nums; }
+  .res-head.stale .num { text-decoration: line-through; color: var(--data-2); }
+  .res-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); margin-bottom: var(--s3); }
+  .block { margin-top: var(--s4); display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+  .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); }
+  .cite { font-size: var(--t-label); color: var(--data-2); font-weight: 400; font-stretch: var(--w-cond); }
+
+  .txt tr.marked td { background: var(--mark); }
+  .lines { border-top: 2px solid var(--ink); }
+  .ln { border-bottom: 1px solid var(--rule); scroll-margin-block: 80px; }
+  .ln h4 { font: inherit; }
+  .lines .group {
+    padding: 8px 0 4px; font-size: var(--t-label); font-weight: 650; font-stretch: var(--w-cond); color: var(--ink);
+    border-bottom: 1px solid var(--ink-mid);
+  }
+  .lines > div + div .group { padding-top: var(--s4); }
+  .lh {
+    width: 100%; display: grid; grid-template-columns: var(--gut) minmax(0, 1fr) minmax(0, 1.1fr) 140px 20px;
+    grid-template-areas: "no lt how num chev"; gap: 0 12px; align-items: baseline; padding: 11px 0;
+    border: 0; background: none; text-align: left; cursor: pointer; color: var(--data);
+  }
+  .lh .no { grid-area: no; font-size: 1.25rem; line-height: 1; }
+  .lh .lt { grid-area: lt; font-weight: 600; }
+  /* A line with no number is its name alone, from the edge. */
+  .lh .no:empty { display: none; }
+  .lh .no:empty + .lt { grid-column: no / lt; grid-row: 1; }
+  .lh .how { grid-area: how; font-size: var(--t-data); color: var(--data-2); font-variant-numeric: tabular-nums; }
+  .lh .num { grid-area: num; font-size: 1.0625rem; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+  .lh svg { grid-area: chev; align-self: center; color: var(--ink); }
+  .lh[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .lh:hover { background: var(--paper-2); }
+  .lh:focus-visible { outline-offset: -2px; box-shadow: none; }
+  .ln.op { background: var(--paper-2); border-bottom-color: var(--ink-mid); }
+  .ln.sum { border-top: 2px solid var(--ink); margin-top: -1px; border-bottom-color: var(--ink-mid); }
+  .ln.sum .lh .num { font-size: 1.375rem; font-weight: 750; }
+  .ln[data-line].marked { background: var(--mark); }
+  .lines.stale .lh .num, .lines.stale .tape dd, .res-head.stale ~ .block .t td.num { text-decoration: line-through; color: var(--data-2); }
+  .lp {
+    padding: 2px 12px 16px calc(var(--gut) + 12px); display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start;
+  }
+  .lp > .scr, .lp > .behind, .lp > .quarters { align-self: stretch; max-width: 760px; }
+  .gos { display: flex; flex-wrap: wrap; gap: 4px var(--s4); }
+  .gos .lk, .lp > .lk, .behind .lk { font-size: var(--t-data); }
+  .behind h4 { font-size: var(--t-label); font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+  .quarters { display: flex; flex-direction: column; gap: var(--s2); }
+  .quarters .f { max-width: 240px; }
+
+  .tape { width: 100%; max-width: 520px; font-size: var(--t-data); }
+  .tape div { display: flex; justify-content: space-between; gap: var(--s3); padding: 4px 0; border-bottom: 1px solid var(--rule); }
+  .tape dt { display: flex; gap: 8px; }
+  .tape .op { width: 14px; flex: none; text-align: center; color: var(--ink); font-weight: 650; }
+  .tape dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tape div:last-child { border-top: 2px solid var(--data); border-bottom: 0; font-weight: 700; margin-top: -1px; }
+
+  .scr { overflow-x: auto; max-width: 100%; }
+  .t.compact td { height: 28px; padding-block: 3px; }
+  .t.compact td:first-child, .t.compact th:first-child { padding-left: 0; }
+  .tag {
+    display: inline-block; margin-left: 8px; padding: 0 6px; font-size: var(--t-label); font-weight: 650;
+    color: var(--warn); background: var(--warn-paper); border: 1px solid var(--warn);
+  }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); border-top: 2px solid var(--ink); padding-top: var(--s2); }
+  .facts dt { font-size: var(--t-label); font-stretch: var(--w-cond); color: var(--ink); }
+  .facts dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .raw { align-items: flex-start; }
+  .raw pre {
+    align-self: stretch; font-size: 0.8125rem; line-height: 1.5; background: var(--paper-2); padding: 14px;
+    overflow: auto; max-height: 320px;
+  }
+
+  @media (max-width: 760px) {
+    .lh { grid-template-columns: 52px minmax(0, 1fr) auto 18px; grid-template-areas: "no lt num chev" "no how num chev"; gap: 2px 8px; }
+    .lh .no { font-size: 1rem; }
+    .lh .no:empty + .lt { grid-column: no / lt; }
+    .lh .no:empty ~ .how { grid-column: no / how; }
+    .lp { padding: 2px 8px 14px; }
+
+    /* A wide table becomes a small block per row: two columns of figures, each under its name. */
+    .t.stack, .t.stack tbody, .t.stack tfoot { display: block; }
+    .t.stack thead { display: none; }
+    .t.stack tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .t.stack td { display: block; border: 0; height: auto; padding: 0; min-width: 0; }
+    .t.stack td:first-child { grid-column: 1 / -1; font-weight: 700; }
+    .t.stack td::before { content: attr(data-label); display: block; font-size: var(--t-label); color: var(--ink); font-weight: 400; }
+    .t.stack td.num { text-align: left; white-space: normal; }
+    .t.stack td:first-child::before { display: inline; margin-right: 6px; }
+    .t.stack td[data-label=""]::before, .t.stack td:empty { display: none; }
+    .t.stack tfoot tr { border-top: 2px solid var(--ink); }
+    .t.stack .tag { margin-left: 4px; }
+    .behind .t td, .behind .t th { padding-inline: 4px; }
+  }
+}

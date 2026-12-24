@@ -1,0 +1,897 @@
+{
+ "cindy_bot|2019|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "3099.27",
+   "deferred_tax_results/0/total_interest": "356.4931646562537389906627431",
+   "deferred_tax_results/0/year_results/2015/interest": "54.63458381251085407896566727",
+   "deferred_tax_results/0/year_results/2016/interest": "144.5364564306023637903446130",
+   "deferred_tax_results/0/year_results/2017/interest": "104.9130867365921046596980144",
+   "deferred_tax_results/0/year_results/2018/interest": "52.40903767654841646165444838",
+   "grand_total": "3099.267549158804759398826009",
+   "total_interest": "356.4931646562537389906627431"
+  },
+  "full_result_sha256": "9be8f8e876897756109efe1035cc036e321d83dd47b35a635e0b0e7d6d961837",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 3099.27,
+   "total_interest": 356.49
+  }
+ },
+ "cindy_bot|2020|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "1064.97",
+   "deferred_tax_results/0/total_interest": "121.5919857746517608765156811",
+   "deferred_tax_results/0/year_results/2015/interest": "16.65566529531118884588060048",
+   "deferred_tax_results/0/year_results/2016/interest": "45.33092888082206178947811666",
+   "deferred_tax_results/0/year_results/2017/interest": "34.47295125374630766574667408",
+   "deferred_tax_results/0/year_results/2018/interest": "19.72767484626336120836915662",
+   "grand_total": "1064.973565919429423751386416",
+   "total_interest": "121.5919857746517608765156811"
+  },
+  "full_result_sha256": "1859ae1027d8b04f59bab4b76c6aec7e832930db37ed3472d2e3d43e16c1a5d3",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 1064.97,
+   "total_interest": 121.59
+  }
+ },
+ "cindy_bot|2021|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "1062.34",
+   "deferred_tax_results/0/total_interest": "127.8015249491567115721290879",
+   "deferred_tax_results/0/year_results/2015/interest": "15.39934877058315454472285204",
+   "deferred_tax_results/0/year_results/2016/interest": "42.94213486058543276613669258",
+   "deferred_tax_results/0/year_results/2017/interest": "33.89565251341335545454714448",
+   "deferred_tax_results/0/year_results/2018/interest": "21.28714118238642268214163500",
+   "grand_total": "1062.338961017012300958818953",
+   "total_interest": "127.8015249491567115721290879"
+  },
+  "full_result_sha256": "621285cc488a3464bb15e4492ab9281788099ee2a4514163a903607284a8aa3c",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 1062.34,
+   "total_interest": 127.8
+  }
+ },
+ "cindy_bot|2022|2026-10-14": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "363.50",
+   "deferred_tax_results/0/total_interest": "124.7547545427078663810924103",
+   "deferred_tax_results/0/year_results/2015/interest": "8.805466882423568489192324596",
+   "deferred_tax_results/0/year_results/2016/interest": "27.11633275822243835035425019",
+   "deferred_tax_results/0/year_results/2017/interest": "24.41077624663718166626730342",
+   "deferred_tax_results/0/year_results/2018/interest": "19.74811284363861285239319705",
+   "grand_total": "363.4975599706357943090203382",
+   "total_interest": "124.7547545427078663810924103"
+  },
+  "full_result_sha256": "0b6ef2f192bec8508d2038dd20e68d58db2edb0f2f5e0490d1ceeb08911b8a69",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 363.5,
+   "total_interest": 124.75
+  }
+ },
+ "cindy_bot|2022|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "281.81",
+   "deferred_tax_results/0/total_interest": "43.06430180115625429769356702",
+   "deferred_tax_results/0/year_results/2015/interest": "4.197533588362187310331847107",
+   "deferred_tax_results/0/year_results/2016/interest": "12.11282918958019979667666897",
+   "deferred_tax_results/0/year_results/2017/interest": "10.03964761568512560474556625",
+   "deferred_tax_results/0/year_results/2018/interest": "7.008216363080321577009024128",
+   "grand_total": "281.8071072290841822256214949",
+   "total_interest": "43.06430180115625429769356702"
+  },
+  "full_result_sha256": "bba8743f3fd734b4d9dbdb64dc93ec02f03fd6219f0dbc097f442d048b8bee85",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 281.81,
+   "total_interest": 43.06
+  }
+ },
+ "gap_years|2022|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "1090.36",
+   "deferred_tax_results/0/total_interest": "232.8660045081130716665815309",
+   "deferred_tax_results/0/year_results/2012/interest": "37.64972101590407169591605443",
+   "deferred_tax_results/0/year_results/2013/interest": "39.62763099702564125717026156",
+   "deferred_tax_results/0/year_results/2014/interest": "35.81870965600337300382147206",
+   "deferred_tax_results/0/year_results/2015/interest": "32.02596246146624205614219010",
+   "deferred_tax_results/0/year_results/2016/interest": "27.34541346247729100233433324",
+   "deferred_tax_results/0/year_results/2017/interest": "22.66508598211305886022949796",
+   "deferred_tax_results/0/year_results/2018/interest": "15.82145435087837755640898817",
+   "grand_total": "1090.357172172783730349216261",
+   "total_interest": "232.8660045081130716665815309"
+  },
+  "full_result_sha256": "81e769cc37ebe04dbe1e6fc7c68b408f295a9fcddf5288adda000df2f9dc4ff7",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 1090.36,
+   "total_interest": 232.87
+  }
+ },
+ "long_hold_all_rates|2025|2026-12-31": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "131694.06",
+   "deferred_tax_results/0/total_deferred_tax": "35541.05588317888233642235327",
+   "deferred_tax_results/0/total_interest": "96153.00068432509141495612801",
+   "deferred_tax_results/0/year_results/1987/interest": "10739.39660216767974393230652",
+   "deferred_tax_results/0/year_results/1987/interest_start": "1988-04-15",
+   "deferred_tax_results/0/year_results/1987/tax": "986.5557427688851446222971075",
+   "deferred_tax_results/0/year_results/1988/interest": "6968.774599347527821415836931",
+   "deferred_tax_results/0/year_results/1988/interest_start": "1989-04-17",
+   "deferred_tax_results/0/year_results/1989/interest": "6121.900129398969024305609104",
+   "deferred_tax_results/0/year_results/1989/interest_start": "1990-04-16",
+   "deferred_tax_results/0/year_results/1990/interest": "5413.767252586086767138748574",
+   "deferred_tax_results/0/year_results/1991/interest": "5366.282022417672082053575648",
+   "deferred_tax_results/0/year_results/1992/interest": "4936.781448162398883784374190",
+   "deferred_tax_results/0/year_results/1993/interest": "5795.369853847500151275940086",
+   "deferred_tax_results/0/year_results/1994/interest": "5245.547988867631480611735972",
+   "deferred_tax_results/0/year_results/1995/interest": "4698.652575417656346904635938",
+   "deferred_tax_results/0/year_results/1996/interest": "4229.546168686172527216754197",
+   "deferred_tax_results/0/year_results/1997/interest": "3769.502227627255469659553727",
+   "deferred_tax_results/0/year_results/1998/interest": "3412.611764830390634981288443",
+   "deferred_tax_results/0/year_results/1999/interest": "3067.780637295281290466621947",
+   "deferred_tax_results/0/year_results/1999/interest_start": "2000-04-17",
+   "deferred_tax_results/0/year_results/2000/interest": "2726.346810615726896515702978",
+   "deferred_tax_results/0/year_results/2001/interest": "2438.658496269207575320376643",
+   "deferred_tax_results/0/year_results/2001/tax": "1001.930637461387250772254984",
+   "deferred_tax_results/0/year_results/2002/interest": "2218.813293546897253674625242",
+   "deferred_tax_results/0/year_results/2003/interest": "1883.550198576795311095533693",
+   "deferred_tax_results/0/year_results/2004/interest": "1758.418368468839438729716793",
+   "deferred_tax_results/0/year_results/2005/interest": "1584.956480590951337161949667",
+   "deferred_tax_results/0/year_results/2006/interest": "1398.876237871522301514696633",
+   "deferred_tax_results/0/year_results/2007/interest": "1229.774792474006551023573854",
+   "deferred_tax_results/0/year_results/2008/interest": "1120.554697052896852760755094",
+   "deferred_tax_results/0/year_results/2009/interest": "1038.513052819478731696018667",
+   "deferred_tax_results/0/year_results/2010/interest": "966.6072828995020822611072515",
+   "deferred_tax_results/0/year_results/2011/interest": "903.3304044887452084405194633",
+   "deferred_tax_results/0/year_results/2012/interest": "852.7457253446542040659015231",
+   "deferred_tax_results/0/year_results/2013/interest": "903.7600738611663578152270590",
+   "deferred_tax_results/0/year_results/2014/interest": "847.0620329075918788988450018",
+   "deferred_tax_results/0/year_results/2015/interest": "790.6047536651944821048429611",
+   "deferred_tax_results/0/year_results/2016/interest": "721.7919644622530995577057889",
+   "deferred_tax_results/0/year_results/2017/interest": "651.2625855107652832304044871",
+   "deferred_tax_results/0/year_results/2018/interest": "528.7828476225305348852220290",
+   "grand_total": "131694.0565675039737513784813",
+   "total_deferred_tax": "35541.05588317888233642235327",
+   "total_interest": "96153.00068432509141495612801"
+  },
+  "full_result_sha256": "235de33f22cc9aee7db65f2217658403d0173eb221cb3bbb9c528a01061acbec",
+  "reason": [
+   "1994 Q4 rate",
+   "1995 Q2 rate",
+   "2011 Q1 rate",
+   "2020 Q2 rate",
+   "1987 top rate",
+   "2001 top rate",
+   "1987 deadline",
+   "1988 deadline",
+   "1989 deadline",
+   "1999 deadline"
+  ],
+  "summary": {
+   "additional_tax": 35541.06,
+   "grand_total": 131694.06,
+   "total_interest": 96153.0
+  }
+ },
+ "long_hold_all_rates|2025|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "125550.12",
+   "deferred_tax_results/0/total_deferred_tax": "35541.05588317888233642235327",
+   "deferred_tax_results/0/total_interest": "90009.06736672300362198176831",
+   "deferred_tax_results/0/year_results/1987/interest": "10192.34481281269149957714354",
+   "deferred_tax_results/0/year_results/1987/interest_start": "1988-04-15",
+   "deferred_tax_results/0/year_results/1987/tax": "986.5557427688851446222971075",
+   "deferred_tax_results/0/year_results/1988/interest": "6610.094739282941694641123268",
+   "deferred_tax_results/0/year_results/1988/interest_start": "1989-04-17",
+   "deferred_tax_results/0/year_results/1989/interest": "5802.821279303337180111282892",
+   "deferred_tax_results/0/year_results/1989/interest_start": "1990-04-16",
+   "deferred_tax_results/0/year_results/1990/interest": "5127.724982033511080814604594",
+   "deferred_tax_results/0/year_results/1991/interest": "5078.868653155253293668994658",
+   "deferred_tax_results/0/year_results/1992/interest": "4669.304069762426052613609947",
+   "deferred_tax_results/0/year_results/1993/interest": "5477.657113764031913952957933",
+   "deferred_tax_results/0/year_results/1994/interest": "4953.486132074134610682142447",
+   "deferred_tax_results/0/year_results/1995/interest": "4432.105073937656489787544172",
+   "deferred_tax_results/0/year_results/1996/interest": "3984.754224725081088523397626",
+   "deferred_tax_results/0/year_results/1997/interest": "3546.302451379828030557796113",
+   "deferred_tax_results/0/year_results/1998/interest": "3206.062027789464078798642636",
+   "deferred_tax_results/0/year_results/1999/interest": "2877.318334331710285055117613",
+   "deferred_tax_results/0/year_results/1999/interest_start": "2000-04-17",
+   "deferred_tax_results/0/year_results/2000/interest": "2551.683746117871550704810702",
+   "deferred_tax_results/0/year_results/2001/interest": "2278.144417184159659046083776",
+   "deferred_tax_results/0/year_results/2001/tax": "1001.930637461387250772254984",
+   "deferred_tax_results/0/year_results/2002/interest": "2069.153408716630498945069967",
+   "deferred_tax_results/0/year_results/2003/interest": "1753.835086763207361498687099",
+   "deferred_tax_results/0/year_results/2004/interest": "1634.426407119970557229548404",
+   "deferred_tax_results/0/year_results/2005/interest": "1469.171685301705219479626616",
+   "deferred_tax_results/0/year_results/2006/interest": "1291.772658977226906413620997",
+   "deferred_tax_results/0/year_results/2007/interest": "1130.560316789922631400123904",
+   "deferred_tax_results/0/year_results/2008/interest": "1026.321040406955823813167337",
+   "deferred_tax_results/0/year_results/2009/interest": "948.2215263198453295509100582",
+   "deferred_tax_results/0/year_results/2010/interest": "879.6703820151311577142951327",
+   "deferred_tax_results/0/year_results/2011/interest": "819.3455648562989638739259567",
+   "deferred_tax_results/0/year_results/2012/interest": "771.0061820012950925424075985",
+   "deferred_tax_results/0/year_results/2013/interest": "814.2559947248325348417447517",
+   "deferred_tax_results/0/year_results/2014/interest": "760.2030919949323836151571215",
+   "deferred_tax_results/0/year_results/2015/interest": "706.3797187009080708089700800",
+   "deferred_tax_results/0/year_results/2016/interest": "640.6475569732672010300509605",
+   "deferred_tax_results/0/year_results/2017/interest": "573.5382918235317532545322819",
+   "deferred_tax_results/0/year_results/2018/interest": "459.8808510551066650561755826",
+   "grand_total": "125550.1232499018859584041216",
+   "total_deferred_tax": "35541.05588317888233642235327",
+   "total_interest": "90009.06736672300362198176831"
+  },
+  "full_result_sha256": "6e8cd7e0d1d9f9dd4e08117a88edae7ac4118a75323f30ea855398295716dbe8",
+  "reason": [
+   "1994 Q4 rate",
+   "1995 Q2 rate",
+   "2011 Q1 rate",
+   "2020 Q2 rate",
+   "1987 top rate",
+   "2001 top rate",
+   "1987 deadline",
+   "1988 deadline",
+   "1989 deadline",
+   "1999 deadline"
+  ],
+  "summary": {
+   "additional_tax": 35541.06,
+   "grand_total": 125550.12,
+   "total_interest": 90009.07
+  }
+ },
+ "multi_lot_fifo|2019|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "19.28",
+   "deferred_tax_results/0/total_interest": "3.194234191941419824140990529",
+   "deferred_tax_results/0/year_results/2012/interest": "0.3477947001246132242257347365",
+   "deferred_tax_results/0/year_results/2013/interest": "0.7450106538488704582230782608",
+   "deferred_tax_results/0/year_results/2014/interest": "0.6480946335176863093319939669",
+   "deferred_tax_results/0/year_results/2015/interest": "0.5515901559224234044020420891",
+   "deferred_tax_results/0/year_results/2016/interest": "0.4317746708319185815776546730",
+   "deferred_tax_results/0/year_results/2017/interest": "0.3134075278329680153934415257",
+   "deferred_tax_results/0/year_results/2018/interest": "0.1565618498629398309870452770",
+   "deferred_tax_results/1/grand_total": "16.72",
+   "deferred_tax_results/1/total_interest": "1.768951917503535420934527096",
+   "deferred_tax_results/1/year_results/2016/interest": "0.7698986271963542711605051052",
+   "deferred_tax_results/1/year_results/2017/interest": "0.6662366459356070800722534852",
+   "deferred_tax_results/1/year_results/2018/interest": "0.3328166443715740697017685061",
+   "grand_total": "36.00580268787320767289575088",
+   "total_interest": "4.963186109444955245075517625"
+  },
+  "full_result_sha256": "6659ef9d4e89b800541bffd888772e4269124885f4fa1b946a2cc1bcf0bab81d",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 36.01,
+   "total_interest": 4.96
+  }
+ },
+ "multi_lot_fifo|2022|2025-06-15": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "2091.51",
+   "deferred_tax_results/0/total_interest": "683.4063639364688378707523914",
+   "deferred_tax_results/0/year_results/2012/interest": "47.67052868204037269684952350",
+   "deferred_tax_results/0/year_results/2013/interest": "107.8351274739158090745242640",
+   "deferred_tax_results/0/year_results/2014/interest": "100.1024100728562588227142890",
+   "deferred_tax_results/0/year_results/2015/interest": "92.40252876705178677322225807",
+   "deferred_tax_results/0/year_results/2016/interest": "82.97529492903342620513480152",
+   "deferred_tax_results/0/year_results/2017/interest": "73.39845754576577282225356469",
+   "deferred_tax_results/0/year_results/2018/interest": "57.70680786947954222870045508",
+   "deferred_tax_results/1/grand_total": "1974.23",
+   "deferred_tax_results/1/total_interest": "538.5425531739962828528299900",
+   "deferred_tax_results/1/year_results/2016/interest": "116.3974093980453342289433324",
+   "deferred_tax_results/1/year_results/2017/interest": "122.7507496565827398996607261",
+   "deferred_tax_results/1/year_results/2018/interest": "96.50821234016027038599153354",
+   "grand_total": "4065.739610289728548797490910",
+   "total_interest": "1221.948917110465120723582381"
+  },
+  "full_result_sha256": "a67417bb4dccfe7e4ff33b9b99f828ab1db3642b89601e257c9706a88dc1a54f",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 4065.74,
+   "total_interest": 1221.95
+  }
+ },
+ "multi_lot_fifo|2022|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "1775.43",
+   "deferred_tax_results/0/total_interest": "367.3223341310095728308512780",
+   "deferred_tax_results/0/year_results/2012/interest": "30.89692225155466822318590961",
+   "deferred_tax_results/0/year_results/2013/interest": "68.29216211624820637900330869",
+   "deferred_tax_results/0/year_results/2014/interest": "61.72806865003383105872020758",
+   "deferred_tax_results/0/year_results/2015/interest": "55.19184885191578603075337073",
+   "deferred_tax_results/0/year_results/2016/interest": "47.12563840759251797733884109",
+   "deferred_tax_results/0/year_results/2017/interest": "39.05980971674404653079376905",
+   "deferred_tax_results/0/year_results/2018/interest": "27.26585713705936985061497569",
+   "deferred_tax_results/1/grand_total": "1675.87",
+   "deferred_tax_results/1/total_interest": "240.1827367861837594702828086",
+   "deferred_tax_results/1/year_results/2016/interest": "66.10765567708110391248105726",
+   "deferred_tax_results/1/year_results/2017/interest": "65.32318368113172476884773583",
+   "deferred_tax_results/1/year_results/2018/interest": "45.59911087390965869060756510",
+   "grand_total": "3451.295764096456760375042616",
+   "total_interest": "607.5050709171933323011340866"
+  },
+  "full_result_sha256": "a11c552f43966f9196e4035c4d6a8ace4de6dce01a425a1cdfda3f7012ab4771",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 3451.3,
+   "total_interest": 607.51
+  }
+ },
+ "pre_1987_lot|1995|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "85.61",
+   "deferred_tax_results/0/total_deferred_tax": "56.81624793729372937293729374",
+   "deferred_tax_results/0/total_interest": "28.79285169355206020540692747",
+   "deferred_tax_results/0/year_results/1987/interest": "9.214080405905422071291866866",
+   "deferred_tax_results/0/year_results/1987/interest_start": "1988-04-15",
+   "deferred_tax_results/0/year_results/1987/tax": "8.290047442244224422442244225",
+   "deferred_tax_results/0/year_results/1988/interest": "5.431109184281094128898014999",
+   "deferred_tax_results/0/year_results/1988/interest_start": "1989-04-17",
+   "deferred_tax_results/0/year_results/1989/interest": "4.180505730974148623976325350",
+   "deferred_tax_results/0/year_results/1989/interest_start": "1990-04-16",
+   "deferred_tax_results/0/year_results/1990/interest": "3.123427547080356645808923216",
+   "deferred_tax_results/0/year_results/1991/interest": "2.521321149795971917764663393",
+   "deferred_tax_results/0/year_results/1992/interest": "1.865137224126983175589028688",
+   "deferred_tax_results/0/year_results/1993/interest": "1.639013501812123676299622511",
+   "deferred_tax_results/0/year_results/1994/interest": "0.8182569495759599657784824530",
+   "grand_total": "85.60909963084578957834422121",
+   "total_deferred_tax": "56.81624793729372937293729374",
+   "total_interest": "28.79285169355206020540692747"
+  },
+  "full_result_sha256": "89927b7aa0580fe857902eba56ad3d54a755cd0006ad93cf09157ce87909bd7e",
+  "reason": [
+   "1994 Q4 rate",
+   "1995 Q2 rate",
+   "1987 top rate",
+   "1987 deadline",
+   "1988 deadline",
+   "1989 deadline"
+  ],
+  "summary": {
+   "additional_tax": 56.82,
+   "grand_total": 85.61,
+   "total_interest": 28.79
+  }
+ },
+ "pre_1987_lot|1998|2005-04-15": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "4714.15",
+   "deferred_tax_results/0/total_deferred_tax": "1869.155495159235668789808917",
+   "deferred_tax_results/0/total_interest": "2844.992210847106658095513323",
+   "deferred_tax_results/0/year_results/1987/interest": "568.2534969935661162513385018",
+   "deferred_tax_results/0/year_results/1987/interest_start": "1988-04-15",
+   "deferred_tax_results/0/year_results/1987/tax": "188.0044434245035593855376545",
+   "deferred_tax_results/0/year_results/1988/interest": "358.7428122241768984991916843",
+   "deferred_tax_results/0/year_results/1988/interest_start": "1989-04-17",
+   "deferred_tax_results/0/year_results/1989/interest": "304.3719995123522947803870434",
+   "deferred_tax_results/0/year_results/1989/interest_start": "1990-04-16",
+   "deferred_tax_results/0/year_results/1990/interest": "258.7014138569293448182483293",
+   "deferred_tax_results/0/year_results/1991/interest": "245.9471577761395095253624379",
+   "deferred_tax_results/0/year_results/1992/interest": "217.9724100494898593606203824",
+   "deferred_tax_results/0/year_results/1993/interest": "245.8379605599417956302623905",
+   "deferred_tax_results/0/year_results/1994/interest": "210.3775442990784306295534896",
+   "grand_total": "4714.147706006342326885322240",
+   "total_deferred_tax": "1869.155495159235668789808917",
+   "total_interest": "2844.992210847106658095513323"
+  },
+  "full_result_sha256": "bbd51db6c4c213eb4d707b4c350974028192dd53807a8b2c7fbc64d443c1eb92",
+  "reason": [
+   "1994 Q4 rate",
+   "1995 Q2 rate",
+   "1987 top rate",
+   "1987 deadline",
+   "1988 deadline",
+   "1989 deadline"
+  ],
+  "summary": {
+   "additional_tax": 1869.16,
+   "grand_total": 4714.15,
+   "total_interest": 2844.99
+  }
+ },
+ "pre_1987_lot|1998|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "3193.26",
+   "deferred_tax_results/0/total_deferred_tax": "1869.155495159235668789808917",
+   "deferred_tax_results/0/total_interest": "1324.108192595241764631909280",
+   "deferred_tax_results/0/year_results/1987/interest": "324.2686481963049041702521949",
+   "deferred_tax_results/0/year_results/1987/interest_start": "1988-04-15",
+   "deferred_tax_results/0/year_results/1987/tax": "188.0044434245035593855376545",
+   "deferred_tax_results/0/year_results/1988/interest": "198.7717580618935307658125226",
+   "deferred_tax_results/0/year_results/1988/interest_start": "1989-04-17",
+   "deferred_tax_results/0/year_results/1989/interest": "162.0629777526799542224654257",
+   "deferred_tax_results/0/year_results/1989/interest_start": "1990-04-16",
+   "deferred_tax_results/0/year_results/1990/interest": "131.1266915208911832516166969",
+   "deferred_tax_results/0/year_results/1991/interest": "117.7609260402296832833239685",
+   "deferred_tax_results/0/year_results/1992/interest": "98.67762115472774817357353032",
+   "deferred_tax_results/0/year_results/1993/interest": "104.1382232432490821493743320",
+   "deferred_tax_results/0/year_results/1994/interest": "80.11808924231393134222453964",
+   "grand_total": "3193.263687754477433421718197",
+   "total_deferred_tax": "1869.155495159235668789808917",
+   "total_interest": "1324.108192595241764631909280"
+  },
+  "full_result_sha256": "e42c0578e2a87f89468397bb0bf09b3e05a616d917a6fa1fa99ea477b3722f6c",
+  "reason": [
+   "1994 Q4 rate",
+   "1995 Q2 rate",
+   "1987 top rate",
+   "1987 deadline",
+   "1988 deadline",
+   "1989 deadline"
+  ],
+  "summary": {
+   "additional_tax": 1869.16,
+   "grand_total": 3193.26,
+   "total_interest": 1324.11
+  }
+ },
+ "reinvest_and_roc|2020|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "187.46",
+   "deferred_tax_results/0/total_interest": "14.83805856148857988895205582",
+   "deferred_tax_results/0/year_results/2017/interest": "7.513950509457726479135095179",
+   "deferred_tax_results/0/year_results/2018/interest": "5.749048648171520426679159637",
+   "grand_total": "187.4590461638277611755017634",
+   "total_interest": "14.83805856148857988895205582"
+  },
+  "full_result_sha256": "162092dfc7551a81aaf8ceab15c875b9f7600f34ab6075450c5e739dd909266c",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 187.46,
+   "total_interest": 14.84
+  }
+ },
+ "reinvest_and_roc|2021|default": {
+  "changes": {
+   "deferred_tax_results/0/grand_total": "119.25",
+   "deferred_tax_results/0/total_interest": "10.20963902588285064159427103",
+   "deferred_tax_results/0/year_results/2017/interest": "4.249025833472944230214163675",
+   "deferred_tax_results/0/year_results/2018/interest": "3.567737808110543125553922358",
+   "grand_total": "119.2540785873369764350160829",
+   "total_interest": "10.20963902588285064159427103"
+  },
+  "full_result_sha256": "e03effaddbcfaad9ad7c678d52bc94c45bc0598a2fc54fe23660f1257e71c48c",
+  "reason": [
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "grand_total": 119.25,
+   "total_interest": 10.21
+  }
+ },
+ "sale_after_tax_year|2021|default": {
+  "changes": {
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2015-01-05",
+     "grand_total": "935.77",
+     "lot_excess": "2468.75",
+     "ordinary_income": "352.125783699059561128526645",
+     "total_deferred_tax": "810.6167711598746081504702195",
+     "total_interest": "125.1504328923595059466291904",
+     "units": "100.00000000",
+     "year_results": {
+      "2015": {
+       "allocated_amount": "349.2236481191222570532915361",
+       "classification": "prior_pfic",
+       "interest": "39.30999610951929126552450417",
+       "interest_end": "2022-04-18",
+       "interest_start": "2016-04-18",
+       "tax": "138.2925646551724137931034483",
+       "year": 2015
+      },
+      "2016": {
+       "allocated_amount": "354.0605407523510971786833856",
+       "classification": "prior_pfic",
+       "interest": "32.79448617581971713534515262",
+       "interest_end": "2022-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "140.2079741379310344827586207",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "353.0931622257053291536050157",
+       "classification": "prior_pfic",
+       "interest": "25.88577655443488011349415090",
+       "interest_end": "2022-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "139.8248922413793103448275862",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "353.0931622257053291536050157",
+       "classification": "prior_pfic",
+       "interest": "16.25678042079011985611126896",
+       "interest_end": "2022-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "130.6444700235109717868338558",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "353.0931622257053291536050157",
+       "classification": "prior_pfic",
+       "interest": "7.157810935754398406645099682",
+       "interest_end": "2022-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "130.6444700235109717868338558",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "354.0605407523510971786833856",
+       "classification": "prior_pfic",
+       "interest": "3.745582696041099169509014098",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "131.0024000783699059561128527",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "352.125783699059561128526645",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    },
+    {
+     "acquisition_date": "2016-01-05",
+     "grand_total": "882.49",
+     "lot_excess": "2468.75",
+     "ordinary_income": "410.893918609967992684042067",
+     "total_deferred_tax": "782.7438843164151806127114766",
+     "total_interest": "99.74857483024009700453495564",
+     "units": "100.00000000",
+     "year_results": {
+      "2016": {
+       "allocated_amount": "408.6362597165066300868770003",
+       "classification": "prior_pfic",
+       "interest": "37.84950489465879396988551357",
+       "interest_end": "2022-04-18",
+       "interest_start": "2017-04-18",
+       "tax": "161.8199588477366255144032921",
+       "year": 2016
+      },
+      "2017": {
+       "allocated_amount": "412.0227480566986739826245998",
+       "classification": "prior_pfic",
+       "interest": "30.20599074847636673508782491",
+       "interest_end": "2022-04-18",
+       "interest_start": "2018-04-17",
+       "tax": "163.1610082304526748971193415",
+       "year": 2017
+      },
+      "2018": {
+       "allocated_amount": "412.0227480566986739826245998",
+       "classification": "prior_pfic",
+       "interest": "18.96996050930790391988841261",
+       "interest_end": "2022-04-18",
+       "interest_start": "2019-04-15",
+       "tax": "152.4484167809785093735711019",
+       "year": 2018
+      },
+      "2019": {
+       "allocated_amount": "412.0227480566986739826245998",
+       "classification": "prior_pfic",
+       "interest": "8.352415870162425575563920613",
+       "interest_end": "2022-04-18",
+       "interest_start": "2020-07-15",
+       "tax": "152.4484167809785093735711019",
+       "year": 2019
+      },
+      "2020": {
+       "allocated_amount": "413.1515775034293552812071329",
+       "classification": "prior_pfic",
+       "interest": "4.370702807634606804109283939",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "152.8660836762688614540466392",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "410.893918609967992684042067",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "grand_total": "1818.259663198889391714345842",
+   "total_deferred_tax": "1593.360655476289788763181696",
+   "total_interest": "224.8990077225996029511641460",
+   "total_ordinary_income": "825.519702309027553812568712",
+   "year_buckets": {
+    "2015": {
+     "amount": "349.2236481191222570532915361",
+     "classification": "prior_pfic",
+     "days": 361
+    },
+    "2016": {
+     "amount": "762.6968004688577272655603859",
+     "classification": "prior_pfic",
+     "days": 728
+    },
+    "2017": {
+     "amount": "765.1159102824040031362296155",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2018": {
+     "amount": "765.1159102824040031362296155",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2019": {
+     "amount": "765.1159102824040031362296155",
+     "classification": "prior_pfic",
+     "days": 730
+    },
+    "2020": {
+     "amount": "767.2121182557804524598905185",
+     "classification": "prior_pfic",
+     "days": 732
+    },
+    "2021": {
+     "amount": "763.019702309027553812568712",
+     "classification": "current_year",
+     "days": 728
+    }
+   }
+  },
+  "full_result_sha256": "eeca4424e2b07c0c956bacb0bd9c244dc8dfa91c52b7ccbe55e1b7bb78017558",
+  "reason": [
+   "sale",
+   "2020 Q2 rate"
+  ],
+  "summary": {
+   "additional_tax": 1593.36,
+   "grand_total": 1818.26,
+   "ordinary_income": 825.52,
+   "total_interest": 224.9
+  }
+ },
+ "template_csv|2021|default": {
+  "changes": {
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "93.55",
+     "lot_excess": "500.00",
+     "ordinary_income": "254.1899441340782122905027933",
+     "total_deferred_tax": "90.94972067039106145251396648",
+     "total_interest": "2.600408082210665609682518646",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "245.8100558659217877094972067",
+       "classification": "prior_pfic",
+       "interest": "2.600408082210665609682518646",
+       "interest_end": "2022-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "90.94972067039106145251396648",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "254.1899441340782122905027933",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2021
+      }
+     }
+    }
+   ],
+   "grand_total": "93.55012875260172706219648513",
+   "total_deferred_tax": "90.94972067039106145251396648",
+   "total_interest": "2.600408082210665609682518646",
+   "total_ordinary_income": "254.1899441340782122905027933",
+   "year_buckets": {
+    "2020": {
+     "amount": "245.8100558659217877094972067",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "254.1899441340782122905027933",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "34506b72d47629e4293e46c08bbfa55e1ed3997d7e6e781c98fad5f43838c5c2",
+  "reason": [
+   "sale"
+  ],
+  "summary": {
+   "additional_tax": 90.95,
+   "grand_total": 93.55,
+   "ordinary_income": 254.19,
+   "total_interest": 2.6
+  }
+ },
+ "template_csv|2022|default": {
+  "changes": {
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "46.08",
+     "lot_excess": "175.00",
+     "ordinary_income": "58.9269195189639222941720629",
+     "total_deferred_tax": "42.94703977798334875115633674",
+     "total_interest": "3.133725223166931122737547491",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "56.98427382053654024051803887",
+       "classification": "prior_pfic",
+       "interest": "1.861907038912298992087342881",
+       "interest_end": "2023-04-18",
+       "interest_start": "2021-05-17",
+       "tax": "21.08418131359851988899167438",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "59.08880666049953746530989826",
+       "classification": "prior_pfic",
+       "interest": "1.271818184254632130650204610",
+       "interest_end": "2023-04-18",
+       "interest_start": "2022-04-18",
+       "tax": "21.86285846438482886216466236",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "58.9269195189639222941720629",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "grand_total": "46.08076500115027987389388423",
+   "total_deferred_tax": "42.94703977798334875115633674",
+   "total_interest": "3.133725223166931122737547491",
+   "total_ordinary_income": "683.9269195189639222941720629",
+   "year_buckets": {
+    "2020": {
+     "amount": "56.98427382053654024051803887",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "59.08880666049953746530989826",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "58.9269195189639222941720629",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "bf266acbafaf6b00bc1e1f198d723f23a4b0adebc68f11f778ab58b4349ce89f",
+  "reason": [
+   "sale"
+  ],
+  "summary": {
+   "additional_tax": 42.95,
+   "grand_total": 46.08,
+   "ordinary_income": 683.93,
+   "total_interest": 3.13
+  }
+ },
+ "template_csv|2023|default": {
+  "changes": {
+   "deferred_tax_results": [
+    {
+     "acquisition_date": "2020-01-15",
+     "grand_total": "527.99",
+     "lot_excess": "1687.50",
+     "ordinary_income": "424.792531120331950207468880",
+     "total_deferred_tax": "467.2017634854771784232365146",
+     "total_interest": "60.78761888283467321252013948",
+     "units": "100.00000000",
+     "year_results": {
+      "2020": {
+       "allocated_amount": "410.7883817427385892116182572",
+       "classification": "prior_pfic",
+       "interest": "26.31117394902679816708434141",
+       "interest_end": "2024-04-15",
+       "interest_start": "2021-05-17",
+       "tax": "151.9917012448132780082987552",
+       "year": 2020
+      },
+      "2021": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "22.16327185845626525739923058",
+       "interest_end": "2024-04-15",
+       "interest_start": "2022-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2021
+      },
+      "2022": {
+       "allocated_amount": "425.9595435684647302904564315",
+       "classification": "prior_pfic",
+       "interest": "12.31317307535160978803656749",
+       "interest_end": "2024-04-15",
+       "interest_start": "2023-04-18",
+       "tax": "157.6050311203319502074688797",
+       "year": 2022
+      },
+      "2023": {
+       "allocated_amount": "424.792531120331950207468880",
+       "classification": "current_year",
+       "interest": null,
+       "tax": null,
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "grand_total": "527.9893823683118516357566541",
+   "total_deferred_tax": "467.2017634854771784232365146",
+   "total_interest": "60.78761888283467321252013948",
+   "total_ordinary_income": "1237.292531120331950207468880",
+   "year_buckets": {
+    "2020": {
+     "amount": "410.7883817427385892116182572",
+     "classification": "prior_pfic",
+     "days": 352
+    },
+    "2021": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2022": {
+     "amount": "425.9595435684647302904564315",
+     "classification": "prior_pfic",
+     "days": 365
+    },
+    "2023": {
+     "amount": "424.792531120331950207468880",
+     "classification": "current_year",
+     "days": 364
+    }
+   }
+  },
+  "full_result_sha256": "c40332714c671094a1317954fc247a3e46d748cfe4e6e8f4b6a86668906cb402",
+  "reason": [
+   "sale"
+  ],
+  "summary": {
+   "additional_tax": 467.2,
+   "grand_total": 527.99,
+   "ordinary_income": 1237.29,
+   "total_interest": 60.79
+  }
+ }
+}

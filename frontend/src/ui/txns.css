@@ -1,0 +1,103 @@
+/* The transactions step: the line being typed, the list, and rows looked over before saving. */
+@layer components {
+  .tx { display: flex; flex-direction: column; gap: var(--s3); }
+  .tx-top { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: flex-start; justify-content: space-between; }
+  .tx-help code { background: var(--paper-3); padding: 0 4px; }
+  .tx-status { font-weight: 600; font-size: var(--t-data); overflow-wrap: anywhere; }
+
+  .entry {
+    display: grid; grid-template-columns: 140px 156px 112px 128px minmax(90px, 1fr) auto; gap: 4px 8px;
+    align-items: end; padding: 12px 12px 10px; margin-top: var(--s3);
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink-mid); background: var(--paper-2);
+  }
+  .entry .under { grid-column: 1 / -1; min-height: 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  .tx-filter { display: flex; gap: var(--s3); align-items: flex-end; margin-bottom: var(--s2); }
+  .tx-filter .f { width: 140px; }
+  .tx-filter p { padding-bottom: 8px; }
+  .txt .c-date { white-space: nowrap; }
+  .txt .c-note { overflow-wrap: anywhere; color: var(--data-2); }
+  .txt .act { white-space: nowrap; text-align: right; width: 1%; }
+  .txt .act .lk { margin-right: 8px; vertical-align: middle; }
+  .txt .act .ib { vertical-align: middle; }
+  .txt .act .lk:disabled { color: var(--data-2); cursor: not-allowed; }
+  .txt tr.editing td { background: var(--paper-2); vertical-align: top; padding-block: 6px; }
+  .txt tr.editing .c-date .in { min-width: 116px; }
+  .txt tr.editing .c-type .in { min-width: 132px; }
+  .txt tr.editing .c-units .in, .txt tr.editing .c-amt .in { width: 108px; }
+  .txt tr.editing .act { white-space: normal; }
+  .txt tr.editing .msg { max-width: 190px; margin-top: 4px; text-align: left; }
+  .tx-none { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .tx-totals { border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; gap: 4px var(--s6); padding-top: 8px; }
+  .tx-totals div { display: flex; gap: var(--s3); align-items: baseline; }
+  .tx-totals dt { font-size: var(--t-data); }
+  .tx-totals dd { font-weight: 700; }
+  .tx-next { display: flex; justify-content: flex-end; margin-top: var(--s3); }
+
+  .review { display: flex; flex-direction: column; gap: var(--s3); border-top: 2px solid var(--ink); padding-top: var(--s4); }
+  .review-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); }
+  .review-notes:empty { display: none; }
+  .choice { border: 1px solid var(--ink-mid); padding: 4px 14px 8px; display: flex; flex-wrap: wrap; gap: 4px var(--s5); }
+  .choice legend { font-weight: 650; font-size: var(--t-data); padding: 0 4px; }
+  .choice input { width: 18px; height: 18px; accent-color: var(--ink); }
+  .rvt td { vertical-align: top; padding-block: 7px; }
+  .rvt .g { width: 44px; }
+  .rvt .c-date { white-space: nowrap; }
+  .rvt .c-date .in { min-width: 118px; }
+  .rvt td .in { height: 32px; }
+  .rvt td.c-type .in, .rvt td.c-units .in, .rvt td.c-amt .in { min-width: 90px; }
+  .rvt .c-note { overflow-wrap: anywhere; }
+  .rvt .c-check { width: 34%; }
+  .rvt tr.skipped td:not(.c-check) { text-decoration: line-through; color: var(--data-2); }
+
+  .toasts {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex;
+    flex-direction: column; gap: 6px; max-height: 45vh; overflow-y: auto; width: max-content; max-width: calc(100vw - 24px);
+  }
+  .toasts .toast { position: static; transform: none; width: auto; max-width: none; justify-content: space-between; }
+  .toasts .toast button { min-width: 44px; }
+
+  @media (max-width: 1240px) {
+    .entry { grid-template-columns: 1fr 1fr 1fr 1fr auto; }
+    .entry .wide { grid-column: 1 / -2; grid-row: 2; }
+    .entry > .btn { grid-column: -2; grid-row: 2; }
+  }
+  @media (max-width: 1080px) {
+    .toasts { bottom: calc(var(--mbar, 56px) + 12px); }
+  }
+  @media (max-width: 760px) {
+    .entry { grid-template-columns: 1fr 1fr; padding: 12px 10px; }
+    .entry .wide, .entry > .btn { grid-column: 1 / -1; grid-row: auto; }
+
+    .txt, .txt tbody, .rvt, .rvt tbody { display: block; }
+    .txt thead, .rvt thead { display: none; }
+    .txt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 10px; align-content: start; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .txt td, .rvt td { display: block; border: 0; height: auto; padding: 1px 0; }
+    .txt .c-date { grid-area: 1 / 1; font-weight: 600; }
+    .txt .c-amt { grid-area: 1 / 2; font-weight: 600; }
+    .txt .c-type { grid-area: 2 / 1; }
+    .txt .c-units { grid-area: 2 / 2; color: var(--data-2); }
+    .txt .c-note { grid-area: 3 / 1 / auto / span 2; }
+    .txt .c-note:empty { display: none; }
+    .txt .c-amt, .txt .c-units { text-align: right; }
+    .txt .act { grid-area: 1 / 3 / span 3 / auto; width: auto; display: flex; align-items: center; align-self: center; }
+    .txt .act .lk { margin-right: 0; }
+    .txt tr.editing { grid-template-columns: 1fr 1fr; gap: 8px; background: var(--paper-2); padding: 10px 8px; }
+    .txt tr.editing td { grid-area: auto; padding: 0; min-width: 0; align-self: start; }
+    .txt tr.editing td[class] .in { width: 100%; min-width: 0; }
+    .txt tr.editing .c-note, .txt tr.editing .act { grid-column: 1 / -1; }
+    .txt tr.editing .act { flex-direction: column; align-items: flex-end; }
+    .txt tr.editing .msg { max-width: none; }
+
+    .rvt tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--ink-mid); }
+    .rvt .g { grid-area: 1 / 1 / span 3 / auto; width: auto; }
+    .rvt .c-date { grid-area: 1 / 2; }
+    .rvt .c-amt { grid-area: 1 / 3; }
+    .rvt .c-type { grid-area: 2 / 2; }
+    .rvt .c-units { grid-area: 2 / 3; }
+    .rvt .c-note { grid-area: 3 / 2 / auto / -1; }
+    .rvt .c-check { grid-area: 4 / 2 / auto / -1; width: auto; }
+    .rvt td .in { height: 44px; width: 100%; min-width: 0; }
+    .rvt .c-date .in { min-width: 0; }
+  }
+}

@@ -91,10 +91,18 @@ export class Api {
   }
 
   transactions(holdingId: string) {
-    return this.send<{ txn_date: string; txn_type: string; units: number | null; total_value_usd: number; notes: string | null }[]>(
+    return this.send<{ id: string; txn_date: string; txn_type: string; units: number | null; total_value_usd: number; notes: string | null }[]>(
       'GET',
       `/holdings/${holdingId}/transactions/`,
     )
+  }
+
+  deleteTransaction(holdingId: string, id: string) {
+    return this.send<void>('DELETE', `/holdings/${holdingId}/transactions/${id}`)
+  }
+
+  calculate(holdingId: string, taxYear: number) {
+    return this.send<CalculationDetail>('POST', `/holdings/${holdingId}/calculate`, { tax_year: taxYear })
   }
 
   calculation(holdingId: string, taxYear: number) {

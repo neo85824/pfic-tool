@@ -1,286 +1,160 @@
 # PFIC Tool
 
-A web-based §1291 Excess Distribution calculator for tax professionals (CPAs / accounting firms).  
-Computes Form 8621 Part V figures with full §6622 daily compound interest, FIFO lot tracking, and required IRS attachments.
+A web-based §1291 excess distribution calculator for tax professionals (CPAs and accounting firms).
+It computes the Form 8621 Part V figures with §6622 daily compound interest and FIFO lot tracking, and produces a workpaper (PDF and Excel) and the line 16a statement.
 
-> **MVP scope:** USD-denominated PFICs, §1291 Excess Distribution method only.  
-> §1296 MTM and QEF are planned for Phase 2.
+> **Scope:** USD-denominated PFICs, §1291 excess distribution method only.
+> Mark-to-market (§1296) and QEF elections are not covered.
 
----
+## What it does not calculate
+
+Read this before relying on a result, and have a tax professional review it.
+
+- **Gain on a sale** is not figured. A sale only removes units (oldest first).
+- **Return of capital** rows are not counted.
+- **Reinvested** amounts count as distributions, but their units are not added to the holding.
+- **First PFIC Year** and **IRS Reference ID** can be stored for a holding but are not used in the calculation or printed.
+
+A tax year is calculated from the transactions dated up to December 31 of that year. Later sales, purchases and distributions have no effect on it.
+
+When a sale in the tax year, a return of capital, reinvested units or the First PFIC Year could matter, the result says so, on screen and in the workpapers.
 
 ## Requirements
 
 | Tool | Version |
 |------|---------|
-| Python | 3.11+ |
-| Node.js | 18+ |
-| npm | 9+ |
+| Python | 3.11 |
+| Node.js | 20.19+ or 22.12+ |
 
-No database server needed — SQLite runs automatically on your machine.
-
----
+No database server is needed: the backend uses SQLite on your machine.
 
 ## Setup
-
-### 1. Clone / locate the project
-
-```bash
-cd /mnt/d/claude/pfic-tool   # or wherever you put it
-```
-
-### 2. Install Python dependencies
 
 ```bash
 cd backend
 pip install -r requirements.txt
-```
 
-### 3. Install frontend dependencies
-
-```bash
 cd ../frontend
 npm install
 ```
 
----
-
-## Start the servers
-
-From the project root, run both servers with one command:
+## Start
 
 ```bash
-cd /mnt/d/claude/pfic-tool
 ./start.sh
 ```
 
-Or start them separately in two terminals:
+or in two terminals:
 
-**Terminal 1 — Backend:**
 ```bash
-cd backend
-python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-**Terminal 2 — Frontend:**
-```bash
-cd frontend
-npm run dev
+cd backend && python -m uvicorn api.main:app --reload --port 8000
+cd frontend && npm run dev
 ```
 
 | Service | URL |
 |---------|-----|
-| Frontend (app) | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
-| Interactive API docs | http://localhost:8000/docs |
+| App | http://localhost:5173 |
+| API | http://localhost:8000 |
+| API documentation | http://localhost:8000/docs |
 
-> **First run:** The backend automatically creates `backend/pfic_tool_dev.db` (SQLite) and seeds all static IRS data (§6621 rates, max tax rates, filing deadlines). No manual DB setup required.
+On first start the backend creates `backend/pfic_tool_dev.db` and loads the §6621 interest rates.
 
----
+## Using it
 
-## Usage
+The in-app **User Manual** (English and Traditional Chinese) describes every screen. In short:
 
-### Step 1 — Register an account
+1. **+ New Client**, then **+ New PFIC** under that client.
+2. Open the holding. The workspace has five steps: PFIC Info, Transactions, Parameters, Results, Export.
 
-Open http://localhost:5173 → click **Register** → enter email + password.
+### Transactions
 
----
+Enter **every** purchase, sale and distribution of all years, not only the tax year: the 125% test reads the earlier years.
 
-### Step 2 — Create a client
-
-On the Dashboard, click **+ New Client**.
-
-| Field | Description |
-|-------|-------------|
-| Client Code | Your internal identifier, e.g. `SMITH-2024` |
-| First Tax Year | Earliest year you need to calculate (optional) |
-
----
-
-### Step 3 — Add a PFIC holding
-
-Click a client → **+ New PFIC**.
-
-| Field | Description |
-|-------|-------------|
-| PFIC Name | Fund name, e.g. `Vanguard FTSE All-World UCITS` |
-| First PFIC Year | Year the fund first qualified as a PFIC (affects pre-PFIC classification) |
-| IRS Reference ID | Alphanumeric ID from prior filings (optional) |
-
-> MVP supports USD-denominated PFICs only.
-
----
-
-### Step 4 — Open the PFIC Workspace
-
-Click a holding to enter the 5-step workspace.
-
----
-
-#### Workspace Step 1: PFIC Info
-
-Confirm the tax year you are calculating, then click **Next: Transactions**.
-
----
-
-#### Workspace Step 2: Transactions
-
-Add all transactions for the PFIC — purchases, sales, and distributions across **all years**, not just the current tax year. Prior-year distributions are required for the 125% excess distribution test.
-
-**Option A — CSV Upload**
-
-Drag-drop or click **Upload CSV**. Expected columns (header row required, order flexible):
+- Type them one by one, or upload a CSV file.
+- **Edit** changes a row in place. Enter saves, Escape cancels.
+- **A CSV import replaces the holding's transactions; it does not add to them.** When the holding already has rows, or some rows of the file cannot be read, the app first says how many rows will be replaced and which will be left out, and asks you to confirm.
 
 | Column | Required | Description |
 |--------|----------|-------------|
-| `date` | ✅ | ISO format: `2020-03-15` |
-| `type` | ✅ | `purchase`, `sale`, `distribution`, `reinvestment`, `return_of_capital` |
-| `units` | — | Number of shares (required for purchase/sale) |
-| `amount_usd` | ✅ | USD amount |
-| `notes` | — | Optional description |
+| `date` | yes | `2020-03-15` (month/day/year is also read) |
+| `type` | yes | `purchase`, `sale`, `distribution`, `reinvestment`, `return_of_capital` |
+| `units` | for purchase and sale | Number of units |
+| `amount_usd` | yes | USD amount |
+| `notes` | no | Free text |
 
-Example CSV:
 ```csv
 date,type,units,amount_usd,notes
 2020-01-15,purchase,100,10000.00,Initial purchase
 2021-06-30,distribution,,500.00,Annual distribution
 2022-06-30,distribution,,800.00,Annual distribution
 2023-06-30,distribution,,2500.00,Current year distribution
-2024-12-31,sale,100,18000.00,Full exit
 ```
 
-**Option B — Manual Entry**
+### Calculating
 
-Fill in the form fields and click **Add** for each transaction.
+Choose the tax year, check **Interest accrual through**, and click **Run Calculation**.
 
----
+- The date is filled with April 15 of the following year.
+- **Interim interest:** the IRS publishes the §6621 rate one quarter at a time. When rates do not yet reach April 15, the date is set to the last published day, and the result and the workpapers are marked **Interim interest**. Recalculate when the next rate is out. A missing rate is never guessed.
 
-#### Workspace Step 3: Parameters
+### Saved and outdated results
 
-Review the calculation parameters and click **▶ Run Calculation**.
+The latest result of each tax year is saved and comes back when you open the holding again. If transactions dated in that tax year or before have changed since it was calculated, the screen says so and offers **Recalculate**, and the workpapers and the line 16a statement print that they are out of date. A result saved by an earlier version is marked only after a change made on the same screen.
 
-The engine uses:
-- **IRC §1291(b)(2)(A):** 125% of prior 3-year average as the excess threshold
-- **IRC §1291(c)(2):** Historical maximum tax rate for each prior year
-- **IRC §6622:** Daily compound interest on deferred tax
-- **FIFO lot matching:** Required by IRS (no average cost)
-- **§7503 filing deadlines:** Including 2019→2020-07-15 and 2020→2021-05-17 COVID extensions
+### Export
 
----
+| Document | Description |
+|----------|-------------|
+| Form 8621 Workpaper (PDF) | 125% test, allocation, tax, interest and Part V summary |
+| Line 16a Attachment (PDF) | Allocation statement to attach to Form 8621 |
+| Excel Workpapers (XLSX) | Sheets: Summary, Lot Summary, Year Allocation, Interest Detail, Daily Allocation |
 
-#### Workspace Step 4: Results
+Line numbers are those of Form 8621 (Rev. December 2025). The tax figure is line 16c, before the foreign tax credit (line 16d), which the tool does not figure. Ordinary income and the grand total combine amounts and carry no line number.
 
-| Card | What it means |
-|------|---------------|
-| Excess Distribution | Amount above the 125% threshold (Line 15e(2)) |
-| Additional Tax | Deferred tax on prior-year allocations (Line 16c) |
-| §6621 Interest | Daily compound interest on that tax (Line 16f) |
-| **Grand Total** | Tax + interest — total additional liability |
-| Ordinary Income | Non-excess portion + current/pre-PFIC days (Line 16b) — taxed at your rate |
-
-The year-by-year table shows how the excess is allocated across each year of the holding period:
-
-| Classification | Meaning |
-|----------------|---------|
-| `prior pfic` | 1987 or later, before current year — bears deferred tax + interest |
-| `current year` | Current tax year — taxed as ordinary income |
-| `pre pfic` | Before 1987 — taxed as ordinary income |
-
----
-
-#### Workspace Step 5: Export
-
-| Document | Required? | Description |
-|----------|-----------|-------------|
-| **Form 8621 Workpaper** (PDF) | — | Part V summary with all line numbers |
-| **Line 16a Attachment** (PDF) | **⚠ Required** | Daily allocation statement per §6501(c)(8) — without this, the IRS audit statute of limitations never starts |
-| **Excel Workpapers** (XLSX) | — | 3 sheets: Summary, Year Detail, Daily Allocation |
-
-> Attach the **Line 16a PDF** to the filed Form 8621. This is a legal requirement.
-
----
-
-## Running tests
+## Tests
 
 ```bash
 cd backend
-python -m pytest tests/ -v
+pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
-Expected: **71 passed**.
+To run them against PostgreSQL, set `TEST_DATABASE_URL` to an **empty, throwaway** database.
 
----
-
-## Production deployment
-
-Set the following environment variables before starting:
+Browser tests (they start their own servers with a temporary database):
 
 ```bash
-DATABASE_URL=postgresql://user:password@host:5432/pfic_tool
-SECRET_KEY=your-32-character-random-secret-key
+cd frontend
+npx playwright install chromium
+PFIC_PYTHON=/path/to/python npm run e2e    # a Python with backend/requirements.txt installed
 ```
 
-Then run migrations:
+`npm run build` type-checks and builds; `npm run lint` runs ESLint.
 
-```bash
-cd backend
-alembic upgrade head
-python -m api.db.seed_static
-```
+`python -m pfic_engine.core.rate_coverage` (in `backend/`) fails when a quarter that starts within 14 days has no §6621 rate. Add new rates in `pfic_engine/core/tax_constants.py`.
 
-Deploy on Railway or Render by pointing to the `backend/` directory with `uvicorn api.main:app`.
+## Deployment
 
----
+`render.yaml` describes the backend (Render, PostgreSQL through `DATABASE_URL`). The frontend is a static Vite build (`frontend/vercel.json`); set `VITE_API_URL` to the backend's address when building. Extra allowed origins go in `CORS_ORIGINS`. Tables are created and reference data is loaded at startup.
 
-## Project structure
+## Project layout
 
 ```
-pfic-tool/
-├── start.sh                        # Start both servers
-├── backend/
-│   ├── requirements.txt
-│   ├── pfic_engine/
-│   │   ├── core/
-│   │   │   ├── tax_constants.py    # §6621 rates, max tax rates, §7503 deadlines
-│   │   │   ├── date_utils.py
-│   │   │   └── decimal_utils.py
-│   │   ├── section_1291/
-│   │   │   ├── excess_dist.py      # 125% test
-│   │   │   ├── daily_allocation.py # Per-day ratable allocation
-│   │   │   ├── interest.py         # §6622 daily compound interest
-│   │   │   └── deferred_tax.py     # Per-year tax at historical rate
-│   │   ├── lot/
-│   │   │   ├── fifo.py             # FIFO lot matching
-│   │   │   └── lot_tracker.py
-│   │   ├── output/
-│   │   │   ├── pdf_generator.py    # Form 8621 Part V workpaper
-│   │   │   ├── line16a_statement.py
-│   │   │   └── excel_workpaper.py
-│   │   └── verification/
-│   │       └── cross_check.py
-│   ├── api/
-│   │   ├── main.py                 # FastAPI app
-│   │   ├── auth.py                 # JWT register/login
-│   │   ├── deps.py
-│   │   └── routes/
-│   │       ├── clients.py
-│   │       ├── holdings.py
-│   │       ├── transactions.py     # CRUD + CSV import
-│   │       ├── calculations.py     # Engine trigger
-│   │       └── exports.py          # PDF / Excel download
-│   └── tests/                      # 71 tests
-└── frontend/
-    └── src/
-        ├── api.ts                  # Typed API client
-        ├── App.tsx                 # Router
-        └── pages/
-            ├── Login.tsx
-            ├── Dashboard.tsx
-            ├── ClientDetail.tsx
-            └── PFICWorkspace.tsx   # 5-step wizard
+backend/
+  api/                 FastAPI app: routes/, CSV reading, transaction rules, database models
+  pfic_engine/
+    core/              rates and filing deadlines, dates, decimals
+    section_1291/      125% test, lot shares, daily allocation, deferred tax, interest
+    lot/               FIFO lot tracking
+    output/            workpaper PDF, line 16a PDF, Excel
+    verification/      internal cross-checks
+  tests/
+frontend/
+  src/                 React app (pages/, components/, i18n/ for the manual)
+  e2e/                 Playwright tests
+plans/                 method guide and open method questions
 ```
-
----
 
 ## Disclaimer
 
-This tool is for tax calculation assistance only and does not constitute tax advice. All computed figures must be reviewed by a qualified tax professional before filing. The taxpayer and signing preparer remain responsible for the accuracy of all filed returns.
+This tool assists with tax calculations and is not tax advice. A qualified tax professional must review every figure before filing. The taxpayer and the signing preparer remain responsible for the accuracy of filed returns.

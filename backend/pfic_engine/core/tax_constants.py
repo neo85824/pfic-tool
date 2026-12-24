@@ -53,9 +53,9 @@ _RAW_6621 = [
     (1994,  1, "0.07"),
     (1994,  2, "0.07"),
     (1994,  3, "0.08"),
-    (1994,  4, "0.08"),
+    (1994,  4, "0.09"),
     (1995,  1, "0.09"),
-    (1995,  2, "0.09"),
+    (1995,  2, "0.10"),
     (1995,  3, "0.09"),
     (1995,  4, "0.09"),
     (1996,  1, "0.09"),
@@ -118,7 +118,7 @@ _RAW_6621 = [
     (2010,  2, "0.04"),
     (2010,  3, "0.04"),
     (2010,  4, "0.04"),
-    (2011,  1, "0.04"),
+    (2011,  1, "0.03"),  # Rev. Rul. 2010-31
     (2011,  2, "0.04"),
     (2011,  3, "0.04"),
     (2011,  4, "0.03"),
@@ -155,8 +155,8 @@ _RAW_6621 = [
     (2019,  3, "0.05"),
     (2019,  4, "0.05"),
     (2020,  1, "0.05"),
-    (2020,  2, "0.03"),  # COVID-era Fed rate cut
-    (2020,  3, "0.03"),
+    (2020,  2, "0.05"),  # Rev. Rul. 2020-07
+    (2020,  3, "0.03"),  # COVID-era Fed rate cut
     (2020,  4, "0.03"),
     (2021,  1, "0.03"),
     (2021,  2, "0.03"),
@@ -234,15 +234,17 @@ def quarter_for_date(d: date) -> int:
 
 
 # ── Max ordinary income tax rates (IRC §1291(c)(2)) ─────────────────────────
-# Each entry covers a range of years. Source: IRC §1 rate schedules.
+# Each entry covers a range of years. Source: Instructions for Form 8621
+# (Rev. December 2025), line 16c table.
 _MAX_TAX_RATE_TABLE: dict[int, Decimal] = {}
 
 _RAW_MAX_RATES = [
-    (1987, 1987, "0.386"),
+    (1987, 1987, "0.385"),
     (1988, 1990, "0.280"),
     (1991, 1992, "0.310"),
     (1993, 2000, "0.396"),
-    (2001, 2002, "0.386"),
+    (2001, 2001, "0.391"),
+    (2002, 2002, "0.386"),
     (2003, 2012, "0.350"),
     (2013, 2017, "0.396"),
     (2018, 2099, "0.370"),
@@ -263,12 +265,13 @@ def get_max_tax_rate(year: int) -> Decimal:
 # ── §7503 Adjusted filing deadlines ─────────────────────────────────────────
 # Statutory date is April 15 of the following year (for calendar-year taxpayers).
 # Adjusted for weekends and special COVID extensions.
-# Source: IRC §7503, Notice 2020-23, Notice 2021-21.
+# Source: IRC §7503, Notice 2020-23, Notice 2021-21; 1987-1989 and 1999 as printed
+# under "When To File" in that year's Instructions for Form 1040.
 _FILING_DEADLINES: dict[int, date] = {
     # tax_year: actual_due_date
-    1987: date(1988, 4, 18),   # weekend shift
-    1988: date(1989, 4, 18),   # weekend shift
-    1989: date(1990, 4, 17),   # weekend shift
+    1987: date(1988, 4, 15),
+    1988: date(1989, 4, 17),   # weekend shift
+    1989: date(1990, 4, 16),   # weekend shift
     1990: date(1991, 4, 15),
     1991: date(1992, 4, 15),
     1992: date(1993, 4, 15),
@@ -278,7 +281,7 @@ _FILING_DEADLINES: dict[int, date] = {
     1996: date(1997, 4, 15),
     1997: date(1998, 4, 15),
     1998: date(1999, 4, 15),
-    1999: date(2000, 4, 18),   # weekend shift
+    1999: date(2000, 4, 17),   # weekend shift
     2000: date(2001, 4, 16),   # weekend shift
     2001: date(2002, 4, 15),
     2002: date(2003, 4, 15),

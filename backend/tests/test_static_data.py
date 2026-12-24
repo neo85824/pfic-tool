@@ -71,7 +71,7 @@ def test_6621_rates_2019():
 
 def test_6621_rates_2020_covid():
     assert get_6621_rate(2020, 1) == D("0.05")
-    assert get_6621_rate(2020, 2) == D("0.03")
+    assert get_6621_rate(2020, 2) == D("0.05")  # Rev. Rul. 2020-07: the cut to 3% came with Q3
     assert get_6621_rate(2020, 3) == D("0.03")
     assert get_6621_rate(2020, 4) == D("0.03")
 

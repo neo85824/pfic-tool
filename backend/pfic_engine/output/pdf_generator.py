@@ -20,6 +20,7 @@ from reportlab.platypus import (
 )
 from reportlab.lib.enums import TA_RIGHT
 
+from pfic_engine.output import STALE_TEXT
 from pfic_engine.output._unicode import u
 
 MARGIN = 0.75 * inch
@@ -85,7 +86,7 @@ _HDR_STYLE = TableStyle([
 ])
 
 
-def generate_form8621_workpaper(full_result: dict, holding_name: str, client_code: str) -> bytes:
+def generate_form8621_workpaper(full_result: dict, holding_name: str, client_code: str, stale: bool = False) -> bytes:
     buf = BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=letter,
@@ -114,6 +115,9 @@ def generate_form8621_workpaper(full_result: dict, holding_name: str, client_cod
     warnings   = full_result.get("warnings", [])
 
     story = []
+    if stale:
+        story.append(Paragraph(STALE_TEXT, ParagraphStyle(
+            "stale", parent=bold, textColor=colors.HexColor("#C0392B"), spaceAfter=8)))
 
     # ── Header ────────────────────────────────────────────────────────────────
     story.append(Paragraph("PFIC Form 8621 — Calculation Workpaper", title))
@@ -134,11 +138,11 @@ def generate_form8621_workpaper(full_result: dict, holding_name: str, client_cod
     threshold = prior_avg * Decimal("1.25")
     test_data = [
         ["Item", "Amount"],
-        ["15c — Current year distribution",          _fmt(cur_dist)],
-        ["15b — Prior 3-year average",               _fmt(prior_avg)],
-        ["Benchmark — 125% threshold",               _fmt(threshold)],
+        ["15a — Current year distribution",          _fmt(cur_dist)],
+        ["15c — Prior 3-year average",               _fmt(prior_avg)],
+        ["15d — Benchmark — 125% threshold",         _fmt(threshold)],
         ["15e(2) — Excess distribution",             _fmt(excess)],
-        ["15e(1) — Non-excess ordinary income",      _fmt(non_excess)],
+        ["Non-excess ordinary income (no Part V line)", _fmt(non_excess)],
     ]
     t = Table(test_data, colWidths=[4.5 * inch, 1.8 * inch])
     t.setStyle(TableStyle([
@@ -240,12 +244,12 @@ def generate_form8621_workpaper(full_result: dict, holding_name: str, client_cod
     story.append(Paragraph("Form 8621 Part V — Summary", sec))
     sum_data = [
         ["Line", "Description", "Amount"],
-        ["15e(1)", "Non-excess ordinary income (Line 16b)",        _fmt(non_excess)],
+        ["—",      "Non-excess ordinary income",                   _fmt(non_excess)],
         ["15e(2)", "Excess distribution",                          _fmt(excess)],
-        ["16c",    "Additional tax — prior PFIC years",            _fmt(total_tax)],
+        ["16c",    "Increase in tax before credits — prior PFIC years", _fmt(total_tax)],
         ["16f",    "§6621 interest",                               _fmt(total_int)],
-        ["16c+16f","Grand total additional liability",             _fmt(grand)],
-        ["16b",    "Total ordinary income (pre-PFIC + current yr)",_fmt(ordinary)],
+        ["—",      "Grand total additional liability (tax plus interest)", _fmt(grand)],
+        ["—",      "Total ordinary income (non-excess, current year, pre-PFIC)", _fmt(ordinary)],
     ]
     st = Table(sum_data, colWidths=[0.9*inch, 4.0*inch, 1.4*inch])
     st.setStyle(TableStyle([

@@ -17,7 +17,6 @@ test.describe('known issues', () => {
   })
 
   test('saved results are there again after a reload', async ({ app, api, page }) => {
-    test.fail(true, 'The manual promises it, but the workspace never loads a stored calculation.')
     await app.openHolding(await api.addHolding(await api.addClient('CINDY'), 'BOT Fund', CINDY))
     await app.taxYear.fill('2022')
     await app.goToStep(3)
@@ -120,7 +119,6 @@ test.describe('known issues', () => {
   })
 
   test('no screen is wider than a phone', async ({ app, api, page }) => {
-    test.fail(true, 'The workspace scrolls sideways by 60px at 390px.')
     await page.setViewportSize({ width: 390, height: 844 })
     const client = await api.addClient('CINDY')
     const holding = await api.addHolding(client, 'BOT Fund', CINDY)
